@@ -215,6 +215,25 @@ identical plaintext yielding 120 distinct nonces and ciphertexts, short keys
 refused, and message bodies rendered via `textContent` so a hostile decrypted
 payload cannot inject markup.
 
+## The post-quantum handshake
+
+`PQ.HANDSHAKE`, at the bottom of the page, keys the channel without anyone
+carrying a key. One side presses **Start** and sends the `PQX1O.…` offer over
+any public pipe; the other pastes it, which keys their channel as side B and
+produces a `PQX1R.…` reply; the first side pastes that and is keyed as side A.
+Both then read a **safety code** aloud. Matching codes mean no one is in the
+middle; that comparison is the only authentication there is.
+
+The KEM is **X-Wing** (ML-KEM-768 + X25519, draft-connolly-cfrg-xwing-kem),
+bundled unmodified from noble-post-quantum (MIT). Hybrid, so it holds while
+either half holds. Channel key = HKDF-SHA-256 over the X-Wing secret with the
+whole transcript (offer ‖ reply) bound into `info`. A full handshake
+round-trips in the tab at load or the panel disables itself. The initiator's
+secret is overwritten as soon as the reply is processed.
+
+Not Signal: no persistent identity, the initiator's tab must stay open until
+the reply arrives, no post-compromise healing, no metadata protection.
+
 ## What this is not
 
 It measures **coincidence, not meaning**. Run long enough and you *will* cross
