@@ -283,6 +283,13 @@
   html.nofx #rain{display:none}
   html.nofx body::after{animation:none}
   html.nofx .glitch{animation:none}
+  #gauge{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .mxrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mxbig{flex:1 1 140px;min-height:46px;font-size:12px}
+  .mxh{font-size:11px;letter-spacing:.12em;color:var(--grn);text-transform:uppercase;margin-top:12px}
+  .mxsas{font-size:26px;letter-spacing:.12em;color:var(--bright);text-align:center;margin:12px 0 4px;font-family:var(--mono)}
+  #mxPanel .msgs{margin-top:10px}
+  #mxPanel[hidden],#mxCompose[hidden],#mxPasteBox[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -521,7 +528,6 @@
         <li>Check that your <b>fingerprints match</b>. The fingerprint is derived from the key but does not reveal it, so it is safe to compare out loud.</li>
         <li>Type a message, press <b>Encrypt</b>, and send the <code>SYNC3.…</code> blob however you like — it is meaningless without the key.</li>
       </ol>
-      <ul><li><b>Or skip steps 1–3:</b> run <b>PQ.HANDSHAKE</b> at the bottom of the page. It agrees a key over any public pipe with a quantum-resistant exchange, sets your role, and leaves only a safety code to compare.</li></ul>
     </div>
 
     <div class="sdf">
@@ -846,36 +852,20 @@
     <div class="hint">The session survives a reload — only running sums are stored, so a resumed session is numerically identical to one that never stopped. An epoch that arrives late (a throttled background tab) is <em>discarded</em>, not counted: it would fold minutes of stream events into a single "one-second" draw.</div>
   </div>
 
-  <div class="term panel" id="pqPanel">
-    <div class="ptop"><div class="ptitle">> PQ.HANDSHAKE</div><div class="pmeta" id="pqMeta">ML-KEM-768 + X25519 · no server</div></div>
-
-    <div class="vow">
-      <div class="vowh">Key the channel without ever sending a key</div>
-      <ol class="steps">
-        <li><b>You</b> press <b>Start</b>, then copy the <code>PQX1O.…</code> offer and send it to your correspondent any way you like — text, email, any app. It contains no secret.</li>
-        <li><b>They</b> paste it in the box below and press <b>Use pasted</b>. Their channel is now keyed. They copy the <code>PQX1R.…</code> reply back to you.</li>
-        <li><b>You</b> paste the reply and press <b>Use pasted</b>. Your channel is now keyed with the same key — which never crossed the wire.</li>
-        <li><b>Both of you read the safety code aloud</b>, on a call or in person. Match: nobody is in the middle. Mismatch: stop, someone swapped the blobs.</li>
-        <li>Talk in <b>KEYED.CHANNEL</b> above. Roles are set for you — whoever pressed Start is side A.</li>
-      </ol>
+  <div class="term panel" id="mxPanel" hidden>
+    <div class="ptop"><div class="ptitle">> ·</div><div class="pmeta" id="mxMeta">private · no server</div></div>
+    <div id="mxView"></div>
+    <div class="msgs" id="mxLog"></div>
+    <div id="mxCompose" hidden>
+      <textarea id="mxText" class="sdta" rows="3" autocomplete="off" spellcheck="true" placeholder="Write a message…"></textarea>
     </div>
-
-    <div class="ctl">
-      <button id="pqStart" class="cbtn" type="button">⚛ Start</button>
-      <button id="pqGo" class="cbtn" type="button">⇥ Use pasted</button>
-      <button id="pqCopy" class="cbtn" type="button">⧉ Copy to send</button>
-      <button id="pqToChan" class="cbtn" type="button">↑ Go to channel</button>
-      <button id="pqReset" class="cbtn danger" type="button">⌫ Reset</button>
+    <div class="mxrow" id="mxBtns"></div>
+    <div id="mxPasteBox" hidden>
+      <div class="hint">Your browser would not let the page read the clipboard. Long-press below, choose Paste, then press OK.</div>
+      <textarea id="mxPasteIn" class="sdta" rows="3" autocomplete="off" spellcheck="false"></textarea>
+      <div class="mxrow"><button id="mxPasteOk" class="cbtn mxbig" type="button">OK</button></div>
     </div>
-    <div class="stage">send this <b>· public, safe to send anywhere</b></div>
-    <textarea id="pqOut" class="sdta" readonly autocomplete="off" spellcheck="false"
-      placeholder="Your offer or reply appears here."></textarea>
-    <div class="stage">paste here <b>· what your correspondent sent you</b></div>
-    <textarea id="pqIn" class="sdta" autocomplete="off" spellcheck="false"
-      placeholder="Paste a PQX1O.… offer or PQX1R.… reply."></textarea>
-    <div class="fp" id="pqSas"><span>safety code</span> — <span>appears once the handshake completes</span></div>
-    <div class="hint" id="pqStatus">Idle. Either side can start.</div>
-    <div class="hint">Why bother: a quantum computer running Shor's algorithm breaks X25519, RSA and every elliptic-curve exchange — and traffic recorded today can be broken later. This handshake is hybrid, so it holds as long as <em>either</em> ML-KEM-768 (NIST FIPS 203, lattice-based) <em>or</em> X25519 does. The combiner is X-Wing, an IETF draft, from the noble-post-quantum library embedded in this page. Nothing touches the network.</div>
+    <div class="hint" id="mxNote"></div>
   </div>
 
   <details class="term">
@@ -930,11 +920,6 @@
       <p><b>The key travels separately. That is the entire security model.</b> Hand it over in person, read it aloud, use a different app — never down the same pipe as the messages. Compare <b>fingerprints</b> first: the fingerprint is derived from the key but does not reveal it, so it is safe to say out loud, and matching fingerprints mean matching keys.</p>
       <p>There is no server here, no account and no transport, which is why you carry the blob yourself. Nothing about a message is stored: the transcript lives in the tab and dies with it.</p>
       <p class="warn">What it is not: not a secure messenger. <em>No forward secrecy</em> — if the key leaks later, every message ever sent under it opens. No sender identity: anyone with the key can write messages that look like yours. Replays are not detected. Nothing protects a device already compromised. For real conversations needing those properties, use Signal. Use this to hand someone a note with no server in the middle, and rotate keys freely — a new seed is one press. A wrong key and a tampered message fail identically, which is the point of an AEAD.</p>
-      <h4>The post-quantum handshake</h4>
-      <p>The keyed channel's weak point was never AES — it was getting the key to the other person. <b>PQ.HANDSHAKE</b> removes that step. One side publishes an offer, the other answers it, and both end up holding the same 256-bit channel key, which never crosses the wire. The offer and reply are public: send them by text, email, anything.</p>
-      <p>The exchange is <b>X-Wing</b> (IETF draft-connolly-cfrg-xwing-kem): <b>ML-KEM-768</b> (NIST FIPS 203, lattice-based) combined with <b>X25519</b>. It is hybrid on purpose — it stays secure as long as <em>either</em> half does, so a flaw found in the new lattice scheme does not leave you worse off than classical crypto, and a quantum computer that breaks X25519 still has ML-KEM in its way. The implementation is noble-post-quantum, embedded unmodified in this page; nothing is invented here. The channel key is HKDF over the X-Wing secret with the full transcript (offer ‖ reply) bound in, so both sides agree only if they saw identical bytes. A full handshake is round-tripped in the tab at load; if it fails, the panel disables itself.</p>
-      <p><b>The safety code is the authentication.</b> A key exchange with no identities can be intercepted by anyone able to swap both blobs in transit — they end up with one key to each of you. They cannot make your two keys equal, so they cannot make your safety codes match. Read the code aloud on a call or in person. Skip this and the handshake proves only that you share a key with <em>somebody</em>.</p>
-      <p class="warn">What it changes and what it does not. It gives quantum-resistant key agreement and a fresh, unrelated key every handshake — the initiator's secret half is overwritten the moment the reply is processed. It does <em>not</em> make this Signal: no persistent identity (re-check the code every new handshake), no asynchronous first contact (the initiator's tab must stay open until the reply comes back), no healing after a compromise mid-session, and no protection for metadata or a compromised device. The derived key also sits in the channel's key field until you press <b>Clear all</b>. Re-run the handshake whenever you like; it costs milliseconds.</p>
       <h4 class="warn">The one rule, and what this is NOT</h4>
       <p class="warn">Every arm must be an <em>independent draw</em> — never arm B derived from arm A; that single mistake manufactures fake coherence. (Which is why the fly brain is a readout and not an arm, and why each arm's independence is measured on screen rather than assumed.) It measures <em>coincidence, not meaning</em> — Jung's synchronicity is what an observer reads into a coincidence; no instrument supplies that. And run long enough and you <em>will</em> cross p&lt;0.05 ~1 session in 20 by chance — calibration, not a message. The "glitch" is theatre for a spike; the verdict text stays honest.</p>
       <p style="color:var(--faint);margin-top:12px">Sources: crypto.getRandomValues · device timing &amp; motion · drand · Coinbase · Wikimedia · Bluesky · Mastodon (live) · NOAA · USGS · Open-Meteo · NIST · HN · GitHub (context). Readout circuit after the <em>Drosophila</em> mushroom body and central complex (hemibrain / FlyWire connectome literature) — a model of that circuit's shape, not fly data. Independent tool, unaffiliated.</p>
@@ -945,7 +930,7 @@
 </div>
 
 <script>
-/* Post-quantum KEM for PQ.HANDSHAKE — X-Wing (ML-KEM-768 + X25519).
+/* Post-quantum KEM for PQX1 — X-Wing (ML-KEM-768 + X25519).
    Bundled unmodified from @noble/post-quantum 0.7.1, @noble/curves 2.4.0 and @noble/hashes
    (c) Paul Miller, paulmillr.com — MIT License. https://github.com/paulmillr/noble-post-quantum
    Exposes one global, PQXW.xwing = { keygen, encapsulate, decapsulate }. */
@@ -4379,7 +4364,7 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
     var nonce=new Uint8Array(12);crypto.getRandomValues(nonce);
     var pt=padPlain(TE.encode(msg));
     var plan=nL?layerPlan(CHAN.txChain,nL):[];
-    aesKey(mk).then(function(ck){
+    return aesKey(mk).then(function(ck){
       return crypto.subtle.encrypt({name:'AES-GCM',iv:nonce,additionalData:aad,tagLength:128},ck,pt)
       .then(function(ctb){
         var inner=new Uint8Array(ctb);
@@ -4468,7 +4453,7 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
       logLine('channel :: COMMITMENT MISMATCH #'+ctr,'a');return;}
     var hdr=blob.slice(0,15),aad=cat([TE.encode('SYNC3'),hdr,commit]);
     if(nL){var plan=layerPlan(chain,nL);body=stackPeel(plan,nonce,body);planWipe(plan);}
-    aesKey(mk).then(function(ck){
+    return aesKey(mk).then(function(ck){
       return crypto.subtle.decrypt({name:'AES-GCM',iv:nonce,additionalData:aad,tagLength:128},ck,body);
     }).then(function(ptb){
       var txtOut=new TextDecoder().decode(unpadPlain(new Uint8Array(ptb)));
@@ -4516,7 +4501,7 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
     CHAN.keyOrigin=null;
     logLine('channel :: CLEARED · RATCHET RESET');}
   /* ══════════════════════════════════════════════════════════════════════════
-     PQ.HANDSHAKE — PQX1. Agrees a KEYED.CHANNEL key over any public pipe.
+     PQX1 — post-quantum key agreement that keys KEYED.CHANNEL.
 
      KEM:  X-Wing (ML-KEM-768 + X25519, draft-connolly-cfrg-xwing-kem) from
            noble-post-quantum, embedded above. Hybrid on purpose: the result
@@ -4530,17 +4515,17 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
      Key    = HKDF-SHA-256( ikm  = X-Wing shared secret,
                             salt = "SYNCHRONICITY/pqx/v1",
                             info = "PQX1/channel-key|" || SHA-256(offer || reply) )
-              Binding the whole transcript means both sides only agree if they
-              saw byte-identical blobs.
 
-     Authentication is NOT automatic. Anyone who can swap both blobs in flight
-     can sit in the middle. The defence is the safety code: both sides derive
-     it from the key, and a man in the middle ends up with two different keys,
-     so the codes cannot match. Read it aloud over a channel he cannot alter.
+     Authentication is NOT automatic: anyone able to swap both blobs in flight
+     can sit in the middle. The defence is the safety code, derived from the
+     key; a man in the middle holds two different keys, so the codes cannot
+     match. The interface will not open the chat until both sides confirm it.
 
-     Initiator becomes side A, responder side B, so the SYNC3 chains never
-     collide. The initiator's X-Wing secret is overwritten as soon as the
-     reply is processed; the responder never holds one past encapsulation.
+     Initiator becomes side A, responder side B. The initiator's X-Wing secret
+     is overwritten as soon as the reply is processed.
+
+     The interface (MX) is deliberately small and hidden: triple-tap the gauge.
+     Hidden is not secure -- this source is public. The crypto is the security.
      ══════════════════════════════════════════════════════════════════════════ */
   var PQX={sk:null,offer:null,stage:'idle'};
   var PQX_SALT='SYNCHRONICITY/pqx/v1';
@@ -4551,77 +4536,42 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
     var th=sha256(cat([offer,reply]));
     var k=hkdf(ss,TE.encode(PQX_SALT),cat([TE.encode('PQX1/channel-key|'),th]),32);
     th.fill(0);return k;}
-  function pqSasOf(key){   // identical to the channel fingerprint, so the two panels agree
+  function pqSasOf(key){   // identical to the channel fingerprint, so both panels agree
     return toHex(sha256(cat([TE.encode('SYNCFP|'),key]))).slice(0,12).replace(/(.{4})/g,'$1 ').trim().toUpperCase();}
   function pqWipe(){if(PQX.sk)PQX.sk.fill(0);PQX.sk=null;PQX.offer=null;PQX.stage='idle';}
-  function pqStatus(t,warn){var el=document.getElementById('pqStatus');el.innerHTML=t;el.style.color=warn?'var(--amber)':'';}
   function pqKeyChannel(key,role){
     document.getElementById('chKey').value=toHex(key);
     document.getElementById('chRole').value=String(role);
     chWipeKeys();CHAN.keyOrigin='pqx';chFp();chRenderRatchet();
-    var sas=pqSasOf(key);key.fill(0);
-    document.getElementById('pqSas').innerHTML='<span>safety code</span> <b style="font-size:1.25em;letter-spacing:.08em">'+sas+
-      '</b> <span>· read it aloud together · you are side '+(role===0?'A':'B')+'</span>';
-    return sas;}
-  function pqStart(){
-    if(!pqOk())return;
+    var sas=pqSasOf(key);key.fill(0);return sas;}
+  function pqMakeOffer(){
     pqWipe();
     var kp=PQXW.xwing.keygen();          // seeded from crypto.getRandomValues inside the library
-    PQX.sk=kp.secretKey;
-    PQX.offer=cat([new Uint8Array([1]),kp.publicKey]);
-    PQX.stage='offered';
-    document.getElementById('pqOut').value='PQX1O.'+toB64(PQX.offer);
-    document.getElementById('pqSas').innerHTML='<span>safety code</span> — <span>waiting for their reply</span>';
-    pqStatus('Offer ready. <b>Send it</b>, then paste their <code>PQX1R.…</code> reply and press <b>Use pasted</b>. Keep this tab open — reloading destroys the secret half and you would have to start again.');
-    logLine('pq.handshake :: OFFER MADE · X-WING KEYPAIR IN MEMORY ONLY');}
-  function pqAnswer(offer){
-    if(offer.length!==1+PQX_PK||offer[0]!==1){pqStatus('That offer is the wrong size or version — it was probably cut off when copied. Ask for it again.',true);return;}
+    PQX.sk=kp.secretKey;PQX.offer=cat([new Uint8Array([1]),kp.publicKey]);PQX.stage='offered';
+    logLine('pq :: OFFER MADE · X-WING KEYPAIR IN MEMORY ONLY');
+    return 'PQX1O.'+toB64(PQX.offer);}
+  function pqAccept(offer){              // -> {reply,sas} | {err}
+    if(offer.length!==1+PQX_PK||offer[0]!==1)return {err:'That invite is incomplete — it probably got cut off. Ask them to send it again.'};
     var enc;
-    try{enc=PQXW.xwing.encapsulate(offer.slice(1));}
-    catch(e){pqStatus('That offer did not hold a valid public key. Ask for a fresh one.',true);return;}
+    try{enc=PQXW.xwing.encapsulate(offer.slice(1));}catch(e){return {err:'That invite is damaged. Ask them for a new one.'};}
     var reply=cat([new Uint8Array([1]),pqOfferTag(offer),enc.cipherText]);
     var key=pqDerive(enc.sharedSecret,offer,reply);enc.sharedSecret.fill(0);
     pqWipe();PQX.stage='done';
-    document.getElementById('pqOut').value='PQX1R.'+toB64(reply);
-    var sas=pqKeyChannel(key,1);
-    pqStatus('<b>Your channel is keyed (side B).</b> Send the reply above back, then read the safety code <b>'+sas+'</b> together. Only trust it once both screens show the same code.');
-    logLine('pq.handshake :: ANSWERED · CHANNEL KEYED AS B · COMPARE SAFETY CODE');}
-  function pqFinish(reply){
-    if(PQX.stage!=='offered'||!PQX.sk){pqStatus('This is a reply, but this tab has no open offer — it was reset or reloaded. Press <b>Start</b> and run the handshake again.',true);return;}
-    if(reply.length!==1+8+PQX_CT||reply[0]!==1){pqStatus('That reply is the wrong size or version — probably cut off when copied.',true);return;}
+    logLine('pq :: ANSWERED · CHANNEL KEYED AS B');
+    return {reply:'PQX1R.'+toB64(reply),sas:pqKeyChannel(key,1)};}
+  function pqComplete(reply){            // -> {sas} | {err}
+    if(PQX.stage!=='offered'||!PQX.sk)return {err:'This is a reply, but there is no open invite on this page — it was ended or the page reloaded. Start a new chat.'};
+    if(reply.length!==1+8+PQX_CT||reply[0]!==1)return {err:'That reply is incomplete — it probably got cut off. Ask them to send it again.'};
     var tag=pqOfferTag(PQX.offer),i,same=true;
     for(i=0;i<8;i++)if(tag[i]!==reply[1+i])same=false;
-    if(!same){pqStatus('This reply answers a <b>different offer</b> — an older one, or someone else\'s. Ask them to answer the offer currently in the box above.',true);return;}
+    if(!same)return {err:'That reply belongs to a different invite. Ask them to answer the one you sent most recently.'};
     var ss;
-    try{ss=PQXW.xwing.decapsulate(reply.slice(9),PQX.sk);}
-    catch(e){pqStatus('Could not open that reply.',true);return;}
+    try{ss=PQXW.xwing.decapsulate(reply.slice(9),PQX.sk);}catch(e){return {err:'Could not open that reply.'};}
     var key=pqDerive(ss,PQX.offer,reply);ss.fill(0);
     pqWipe();PQX.stage='done';
-    document.getElementById('pqOut').value='';
-    var sas=pqKeyChannel(key,0);
-    pqStatus('<b>Your channel is keyed (side A).</b> Your secret half has been overwritten. Read the safety code <b>'+sas+'</b> together — then talk in KEYED.CHANNEL.');
-    logLine('pq.handshake :: COMPLETE · CHANNEL KEYED AS A · COMPARE SAFETY CODE');}
-  function pqGo(){
-    if(!pqOk())return;
-    var txt=(document.getElementById('pqIn').value||'').trim(),m,bytes;
-    if((m=txt.match(/PQX1([OR])\.([A-Za-z0-9\-_=\s]+)/))){
-      try{bytes=fromB64(m[2]);}catch(e){pqStatus('That blob is damaged — not valid base64.',true);return;}
-      document.getElementById('pqIn').value='';
-      if(m[1]==='O'){
-        if(PQX.stage==='offered'&&PQX.offer&&toB64(PQX.offer)===toB64(bytes)){pqStatus('That is your own offer. Send it to them; paste <em>their</em> reply here.',true);return;}
-        pqAnswer(bytes);}
-      else pqFinish(bytes);
-      return;}
-    if(/SYNC3\./.test(txt)){pqStatus('That is a channel message, not a handshake. Paste it into KEYED.CHANNEL above.',true);return;}
-    pqStatus('Nothing to use — paste a <code>PQX1O.…</code> offer or <code>PQX1R.…</code> reply.',true);}
-  function pqReset(){
-    pqWipe();
-    document.getElementById('pqOut').value='';document.getElementById('pqIn').value='';
-    document.getElementById('pqSas').innerHTML='<span>safety code</span> — <span>appears once the handshake completes</span>';
-    pqStatus('Reset. Handshake secrets overwritten. The channel key, if one was set, stays until you press Clear all in KEYED.CHANNEL.');
-    logLine('pq.handshake :: RESET');}
-  // Run a complete handshake in-process before offering the button. If the
-  // library or the plumbing is wrong, the panel says so instead of misleading.
+    logLine('pq :: COMPLETE · CHANNEL KEYED AS A');
+    return {sas:pqKeyChannel(key,0)};}
+  // A complete handshake round-trips before the interface is offered at all.
   function pqSelfTest(){
     try{
       var a=PQXW.xwing.keygen(),offer=cat([new Uint8Array([1]),a.publicKey]);
@@ -4632,6 +4582,116 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
       var ok=toHex(kA)===toHex(kB)&&toHex(kA)!==toHex(kX)&&a.publicKey.length===PQX_PK&&e.cipherText.length===PQX_CT;
       a.secretKey.fill(0);kA.fill(0);kB.fill(0);kX.fill(0);
       return ok;}catch(err){return false;}}
+
+  /* ---------- MX: the simple face ---------- */
+  var MX={state:'idle',pending:null,invite:null,reply:null,sas:null,ok:false};
+  function mxEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function mxNote(t,warn){var el=document.getElementById('mxNote');el.innerHTML=t||'';el.style.color=warn?'var(--amber)':'';}
+  function mxBtn(id,label,cls){return '<button id="'+id+'" class="cbtn mxbig'+(cls?' '+cls:'')+'" type="button">'+label+'</button>';}
+  function mxInviteLink(offer){return location.origin+location.pathname+'#'+offer;}
+  function mxShare(text,what){
+    // the phone's share sheet where there is one, the clipboard where not
+    if(navigator.share){
+      return navigator.share({text:text}).then(function(){mxNote(what+' handed to your share sheet.');},
+        function(e){if(e&&e.name==='AbortError'){mxNote('Not sent. Tap again when ready.');return;}return mxCopy(text,what);});}
+    return mxCopy(text,what);}
+  function mxCopy(text,what){
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      return navigator.clipboard.writeText(text).then(function(){mxNote('<b>'+what+' copied.</b> Paste it into any texting app and send it.');},
+        function(){mxNote('Could not copy automatically. It is in the box below — select it and copy.',true);mxShowRaw(text);});
+    mxShowRaw(text);mxNote('Select the text below and copy it.',true);return Promise.resolve();}
+  function mxShowRaw(text){
+    var v=document.getElementById('mxView'),t=document.createElement('textarea');
+    t.className='sdta';t.readOnly=true;t.rows=3;t.value=text;v.appendChild(t);t.select();}
+  function mxPaste(){
+    document.getElementById('mxPasteBox').hidden=true;
+    if(navigator.clipboard&&navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(t){
+        if(t&&t.trim())mxRoute(t);else mxNote('Your clipboard is empty. Copy what they sent you first, then tap Paste.',true);},
+        function(){mxManualPaste();});}
+    else mxManualPaste();}
+  function mxManualPaste(){var b=document.getElementById('mxPasteBox');b.hidden=false;
+    var t=document.getElementById('mxPasteIn');t.value='';t.focus();}
+  function mxRoute(txt){
+    var m=txt.match(/PQX1([OR])\.([A-Za-z0-9\-_]+)/),bytes;
+    if(m){
+      try{bytes=fromB64(m[2]);}catch(e){mxNote('That looks damaged. Ask them to send it again.',true);return;}
+      if(m[1]==='O'){
+        if(MX.invite&&MX.invite===('PQX1O.'+m[2])){mxNote('That is your own invite. Send it to them, then paste <em>their</em> reply.',true);return;}
+        MX.pending=bytes;mxSet('invited');return;}
+      var r=pqComplete(bytes);
+      if(r.err){mxNote(r.err,true);return;}
+      MX.sas=r.sas;MX.invite=null;mxSet('verify');return;}
+    if(/SYNC3\./.test(txt)){
+      if(MX.state!=='chat'){mxNote('That is a chat message, but no chat is open here. Start or join a chat first.',true);return;}
+      document.getElementById('chBlob').value=txt.trim();
+      Promise.resolve(chDecrypt()).then(mxRenderLog);return;}
+    mxNote('Nothing to open in what you pasted. Copy the whole invite, reply or message and try again.',true);}
+  function mxSend(){
+    var t=document.getElementById('mxText'),msg=t.value;
+    if(!msg.trim()){mxNote('Type something first.',true);return;}
+    document.getElementById('chMsg').value=msg;document.getElementById('chBlob').value='';
+    Promise.resolve(chEncrypt()).then(function(){
+      var blob=document.getElementById('chBlob').value;
+      mxRenderLog();
+      if(!/^SYNC3\./.test(blob)){mxNote('Could not seal that message.',true);return;}
+      t.value='';return mxShare(blob,'Message');});}
+  function mxEnd(){
+    pqWipe();chClear();
+    MX.state='idle';MX.pending=null;MX.invite=null;MX.reply=null;MX.sas=null;MX.ok=false;
+    mxSet('idle');mxNote('Chat ended. Every key on this page has been wiped.');}
+  function mxRenderLog(){
+    var box=document.getElementById('mxLog'),h='',i,list=MX.state==='chat'?CHAN.msgs:[];
+    for(i=0;i<list.length;i++){var mm=list[i];
+      h+='<div class="msg '+mm.dir+'"><div class="mh"><span>'+(mm.dir==='out'?'you':(mm.dir==='in'?'them':'could not open'))+
+         '</span><span>'+new Date(mm.t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})+'</span></div><div class="mb"></div></div>';}
+    box.innerHTML=h;var nodes=box.querySelectorAll('.mb');
+    for(i=0;i<list.length;i++)nodes[i].textContent=list[i].body;
+    box.style.display=list.length?'':'none';box.scrollTop=box.scrollHeight;}
+  function mxSet(state){
+    MX.state=state;
+    var v=document.getElementById('mxView'),b=document.getElementById('mxBtns'),h='',bh='';
+    document.getElementById('mxCompose').hidden=state!=='chat';
+    document.getElementById('mxPasteBox').hidden=true;
+    document.getElementById('mxMeta').textContent=state==='chat'?'🔒 ML-KEM-768 + X25519':'private · no server';
+    mxNote('');
+    if(state==='idle'){
+      h='<div class="mxh">Private chat</div><div class="hint">Start one and send the invite, or tap Paste if someone sent you something.</div>';
+      bh=mxBtn('mxStart','Start a private chat')+mxBtn('mxPaste','Paste');}
+    else if(state==='inviting'){
+      h='<div class="mxh">1 · Send the invite</div><div class="hint">Text it, email it, anything. It holds no secret.</div>'+
+        '<div class="mxrow">'+mxBtn('mxShareInv','Send invite')+'</div>'+
+        '<div class="mxh">2 · Paste their reply</div><div class="hint">When they send something back, copy it and tap Paste. Keep this page open until then.</div>';
+      bh=mxBtn('mxPaste','Paste')+mxBtn('mxEnd','Cancel','danger');}
+    else if(state==='invited'){
+      h='<div class="mxh">You have been invited to a private chat</div><div class="hint">Joining creates a reply to send back.</div>';
+      bh=mxBtn('mxJoin','Join chat')+mxBtn('mxEnd','Decline','danger');}
+    else if(state==='verify'){
+      h=(MX.reply?'<div class="mxh">1 · Send this reply back</div><div class="mxrow">'+mxBtn('mxShareRep','Send reply')+'</div><div class="mxh">2 · Check the code together</div>'
+                 :'<div class="mxh">Check the code together</div>')+
+        '<div class="mxsas">'+mxEsc(MX.sas)+'</div>'+
+        '<div class="hint">Read it to each other on a call or in person. If both screens show the same code, nobody is in the middle.</div>';
+      bh=mxBtn('mxMatch','✓ Codes match')+mxBtn('mxNoMatch','✗ Different','danger');}
+    else if(state==='chat'){
+      h='<div class="hint">Code <b>'+mxEsc(MX.sas)+'</b> confirmed. Send a message, then paste it into any app. Tap Paste to read what they send back.</div>';
+      bh=mxBtn('mxSend','Send')+mxBtn('mxPaste','Paste')+mxBtn('mxEnd','End chat','danger');}
+    v.innerHTML=h;b.innerHTML=bh;mxRenderLog();
+    function on(id,fn){var el=document.getElementById(id);if(el)el.addEventListener('click',fn);}
+    on('mxStart',function(){MX.invite=pqMakeOffer();mxSet('inviting');});
+    on('mxShareInv',function(){mxShare('Private chat invite — open this link: '+mxInviteLink(MX.invite),'Invite');});
+    on('mxPaste',mxPaste);
+    on('mxJoin',function(){var r=pqAccept(MX.pending);MX.pending=null;
+      if(r.err){mxSet('idle');mxNote(r.err,true);return;}
+      MX.reply=r.reply;MX.sas=r.sas;mxSet('verify');});
+    on('mxShareRep',function(){mxShare(MX.reply,'Reply');});
+    on('mxMatch',function(){MX.ok=true;MX.reply=null;mxSet('chat');document.getElementById('mxText').focus();});
+    on('mxNoMatch',function(){mxEnd();mxNote('<b>Codes did not match — chat ended and keys wiped.</b> Someone may have tampered with the invite or reply. Start again, ideally sending the invite by a different app.',true);});
+    on('mxSend',mxSend);
+    on('mxEnd',mxEnd);}
+  function mxReveal(show){
+    var p=document.getElementById('mxPanel');
+    p.hidden=!show;
+    if(show&&p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'});}
 
   /* ---------- animation loop ----------
      The circuit is repainted on every frame the browser offers, while the model
@@ -4970,30 +5030,31 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
     chFp();chRenderRatchet();
   })();
 
-  // ---- PQ handshake ----
+  // ---- hidden private chat: triple-tap the gauge ----
   (function(){
-    var btns=['pqStart','pqGo','pqCopy','pqToChan','pqReset'];
-    function off(msg){
-      document.getElementById('pqMeta').textContent='unavailable';
-      btns.forEach(function(id){document.getElementById(id).disabled=true;});
-      pqStatus(msg,true);}
-    if(!pqOk()){off('The post-quantum library did not load, so the handshake is disabled.');return;}
-    if(!chHasCrypto()){off('WebCrypto is unavailable, so the channel this handshake feeds is disabled too.');return;}
-    if(!pqSelfTest()){off('Self-test failed: a local handshake did not round-trip. Disabled rather than trusted.');
-      logLine('pq.handshake :: SELF-TEST FAILED · DISABLED','a');return;}
-    document.getElementById('pqStart').addEventListener('click',pqStart);
-    document.getElementById('pqGo').addEventListener('click',pqGo);
-    document.getElementById('pqReset').addEventListener('click',pqReset);
-    document.getElementById('pqToChan').addEventListener('click',function(){
-      var p=document.getElementById('chanPanel');if(p&&p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'});});
-    document.getElementById('pqCopy').addEventListener('click',function(){
-      var v=document.getElementById('pqOut').value;if(!v){pqStatus('Nothing to copy yet — press Start, or paste an offer.',true);return;}
-      if(navigator.clipboard&&navigator.clipboard.writeText)
-        navigator.clipboard.writeText(v).then(function(){logLine('pq.handshake :: COPIED');},
-          function(){document.getElementById('pqOut').select();logLine('pq.handshake :: COPY FAILED — SELECT MANUALLY','a');});
-      else{document.getElementById('pqOut').select();}});
-    ['pqOut','pqIn'].forEach(function(id){document.getElementById(id).value='';});
-    pqStatus('Idle. Either side can start. Self-test passed: a full ML-KEM-768 + X25519 handshake round-tripped in this tab.');
+    var ready=pqOk()&&chHasCrypto()&&pqSelfTest();
+    var g=document.getElementById('gauge'),taps=[];
+    function toggle(){
+      var p=document.getElementById('mxPanel');
+      if(!ready){logLine('pq :: SELF-TEST FAILED · PRIVATE CHAT DISABLED','a');return;}
+      mxReveal(p.hidden);}
+    if(g)g.addEventListener('pointerup',function(){
+      var now=Date.now();taps.push(now);taps=taps.filter(function(t){return now-t<700;});
+      if(taps.length>=3){taps=[];toggle();}});
+    document.getElementById('mxPasteOk').addEventListener('click',function(){
+      var t=document.getElementById('mxPasteIn');var v=t.value;t.value='';
+      document.getElementById('mxPasteBox').hidden=true;if(v.trim())mxRoute(v);});
+    if(!ready)return;
+    mxSet('idle');
+    // an invite link opens straight into "you have been invited". The fragment
+    // never reaches GitHub's servers; it is stripped from the address bar at once.
+    function fromHash(){
+      var h=location.hash||'';
+      if(!/^#PQX1O\./.test(h))return;
+      try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+      mxRoute(h.slice(1));mxReveal(true);}
+    fromHash();
+    window.addEventListener('hashchange',fromHash);   // link opened in a tab already on this page
   })();
 
   startSources();
