@@ -289,6 +289,8 @@
   .mxh{font-size:11px;letter-spacing:.12em;color:var(--grn);text-transform:uppercase;margin-top:12px}
   .mxsas{font-size:26px;letter-spacing:.12em;color:var(--bright);text-align:center;margin:12px 0 4px;font-family:var(--mono)}
   #mxPanel .msgs{margin-top:10px}
+  .mxapp{flex:1 1 100%;margin-top:18px;padding-top:12px;border-top:1px solid var(--hair)}
+  .mxlink{display:flex;align-items:center;justify-content:center;text-decoration:none}
   #mxPanel[hidden],#mxCompose[hidden],#mxPasteBox[hidden]{display:none!important}
 </style>
 </head>
@@ -4657,7 +4659,13 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
     mxNote('');
     if(state==='idle'){
       h='<div class="mxh">Private chat</div><div class="hint">Start one and send the invite, or tap Paste if someone sent you something.</div>';
-      bh=mxBtn('mxStart','Start a private chat')+mxBtn('mxPaste','Paste');}
+      bh=mxBtn('mxStart','Start a private chat')+mxBtn('mxPaste','Paste');
+      bh+='<div class="mxapp"><div class="mxh">Appalachian Network · the app</div>'+
+        '<div class="hint">The same kind of private chat as its own small app you can install on your phone — no monitor, nothing else. '+
+        'Post-quantum key exchange (ML-KEM-768 + X25519), AES-256-GCM messages, six words to compare aloud. '+
+        'No server, no account, no storage: its security policy forbids it from connecting to the internet at all, so your messages never touch this site. '+
+        'It does not hide that you are talking, cannot protect a compromised phone, and has not been independently audited.</div>'+
+        '<div class="mxrow"><a class="cbtn mxbig mxlink" href="appalachian-network/" target="_blank" rel="noopener">Get Appalachian Network</a></div></div>';}
     else if(state==='inviting'){
       h='<div class="mxh">1 · Send the invite</div><div class="hint">Text it, email it, anything. It holds no secret.</div>'+
         '<div class="mxrow">'+mxBtn('mxShareInv','Send invite')+'</div>'+

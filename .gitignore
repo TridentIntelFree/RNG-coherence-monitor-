@@ -1,3 +1,6 @@
 # debug screenshots from browser verification runs
 *.png
 !favicon*.png
+
+# Appalachian Network app icons are real assets
+!appalachian-network/icon-*.png
