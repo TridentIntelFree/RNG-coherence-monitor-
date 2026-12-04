@@ -1,0 +1,16 @@
+<p><b>Appalachian Network</b> is a small, free, private messenger for two people. It runs entirely on your phone. There is no server, no account and no phone number.</p>
+    <ul>
+      <li><b>How it works.</b> One person sends an invite, the other sends back a reply, and both phones arrive at the same secret key without the key ever being sent. You then compare six words out loud. After that you write messages here, and they come out as sealed text you carry through any app you already use — texts, email, anything.</li>
+      <li><b>The cryptography.</b> The key exchange is post-quantum: ML-KEM-768 (NIST FIPS 203) combined with X25519, as the X-Wing hybrid. It stays secure as long as either one holds. Messages are sealed with AES-256-GCM. Each message uses a fresh key, and old keys are destroyed as you go. All of it is standard, published cryptography; none of it was invented here.</li>
+      <li><b>Nothing reaches this site.</b> The app's own security policy forbids it from connecting to the internet at all. Your messages, keys and contacts never touch the website that served it. The invite link's secret part sits after the “#”, which browsers never send to a server.</li>
+      <li><b>Nothing is stored.</b> Keys and messages live in memory only. Ending the chat, closing the app, or leaving it in the background for 10 minutes wipes everything.</li>
+    </ul>
+    <p><b>What it does not do.</b></p>
+    <ul>
+      <li>It does not hide that you are talking, when, or roughly how much. The app you carry the messages through can see that.</li>
+      <li>It cannot protect a phone that is already compromised.</li>
+      <li>It does not keep chats. If the app closes, the chat is gone and you start over.</li>
+      <li>The six words are the only proof you are talking to the right person. Compare them every time, by voice or in person.</li>
+      <li>It has not been independently audited. It is an independent project, offered as is.</li>
+      <li>You are trusting the code you installed. Install it once and update rarely.</li>
+    </ul>

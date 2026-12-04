@@ -1,0 +1,14 @@
+{
+  "name": "Appalachian Network",
+  "short_name": "Appalachian",
+  "description": "A private two-person messenger with post-quantum key exchange. No server, no account, no storage.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#06140b",
+  "theme_color": "#06140b",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
