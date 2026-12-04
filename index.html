@@ -283,7 +283,7 @@
   html.nofx #rain{display:none}
   html.nofx body::after{animation:none}
   html.nofx .glitch{animation:none}
-  #gauge{touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .gaugeCard,.gaugeCard *{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
   .mxrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
   .mxbig{flex:1 1 140px;min-height:46px;font-size:12px}
   .mxh{font-size:11px;letter-spacing:.12em;color:var(--grn);text-transform:uppercase;margin-top:12px}
@@ -5041,14 +5041,31 @@ var PQXW=(()=>{var qt=Object.defineProperty;var zn=Object.getOwnPropertyDescript
   // ---- hidden private chat: triple-tap the gauge ----
   (function(){
     var ready=pqOk()&&chHasCrypto()&&pqSelfTest();
-    var g=document.getElementById('gauge'),taps=[];
+    var g=document.querySelector('.gaugeCard'),taps=[];
     function toggle(){
       var p=document.getElementById('mxPanel');
       if(!ready){logLine('pq :: SELF-TEST FAILED · PRIVATE CHAT DISABLED','a');return;}
       mxReveal(p.hidden);}
-    if(g)g.addEventListener('pointerup',function(){
-      var now=Date.now();taps.push(now);taps=taps.filter(function(t){return now-t<700;});
-      if(taps.length>=3){taps=[];toggle();}});
+    /* The whole gauge card is the trigger. Three taps, each within 500 ms of the
+       last. touchend is cancelled on this card only, so mobile browsers never
+       turn the taps into a double-tap zoom; scrolling and pinch-zoom elsewhere
+       are untouched, and the card holds no buttons or links to break. */
+    function tap(){
+      var now=Date.now();
+      if(taps.length&&now-taps[taps.length-1]>500)taps=[];
+      taps.push(now);
+      if(taps.length>=3){taps=[];toggle();}}
+    if(g){
+      var t0=null,lastTouch=0;
+      g.addEventListener('touchstart',function(e){
+        t0=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now()}:null;},{passive:true});
+      g.addEventListener('touchend',function(e){
+        if(!t0||e.touches.length||e.changedTouches.length!==1)return;  // a pinch, not a tap
+        var c=e.changedTouches[0],moved=Math.abs(c.clientX-t0.x)+Math.abs(c.clientY-t0.y);
+        var quick=Date.now()-t0.t<400;t0=null;
+        if(moved>12||!quick)return;                                      // a scroll or a press, not a tap
+        e.preventDefault();lastTouch=Date.now();tap();},{passive:false});
+      g.addEventListener('click',function(){if(Date.now()-lastTouch<800)return;tap();});}
     document.getElementById('mxPasteOk').addEventListener('click',function(){
       var t=document.getElementById('mxPasteIn');var v=t.value;t.value='';
       document.getElementById('mxPasteBox').hidden=true;if(v.trim())mxRoute(v);});
