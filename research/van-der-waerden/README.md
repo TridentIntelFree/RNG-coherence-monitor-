@@ -35,6 +35,8 @@ A new family of blocks, cubic residues mod p twisted by u mod 3 (size 3p), beats
 block and reading the formula off the picture. See [`three-colour-3p-family/`](three-colour-3p-family/);
 the first result of the day (W(3,10) > 11,278,666) is in [`three-colour-W3-10/`](three-colour-W3-10/).
 
+See [`PAPERS.md`](PAPERS.md) for an index of every paper and its proofs.
+
 ## Proof
 
 Each certificate is the proof. It is a string with one letter per position (a = colour 1, b = colour 2, …).
