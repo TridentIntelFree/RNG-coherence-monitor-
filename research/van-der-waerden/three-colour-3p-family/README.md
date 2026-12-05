@@ -24,12 +24,12 @@ W(3,k) > q·n. Kim's blocks are power-residue colourings of Z_q for a **prime** 
 A cubic-residue colouring mod p, **twisted by u mod 3**. Kim's paper does not combine a residue character mod p
 with u mod 3 (his only composite modulus is 2p, for two colours).
 
-| k | p | block q = 3p | base (Kim's Legendre prime P, n = (k−1)P + 1) |
+| k | p | block q = 3p | Legendre base prime P, n = (k−1)P + 1 (source) |
 |---|---|---|---|
-| 10 | 37 | 111 | P = 11,497, n = 103,474 |
-| 17 | 5,557 | 16,671 | P = 2,899,861, n = 46,397,777 |
-| 26 | 198,259 | 594,777 | P = 2,125,065,391, n = 53,126,634,776 |
-| 27 | 394,549 | 1,183,647 | P = 4,195,501,393, n = 109,083,036,219 |
+| 10 | 37 | 111 | P = 11,497, n = 103,474 (Kim) |
+| 17 | 5,557 | 16,671 | P = 2,899,861, n = 46,397,777 (Monroe/Pouly, via Kim) |
+| 26 | 198,259 | 594,777 | P = 2,125,065,391, n = 53,126,634,776 (Monroe/Pouly, via Kim) |
+| 27 | 394,549 | 1,183,647 | P = 4,195,501,393, n = 109,083,036,219 (Monroe/Pouly, via Kim) |
 
 At every other length from 9 to 28, the family's best block is below Kim's (`family_sweep_k9_to_28.txt`; the k = 27
 and k = 28 sweeps stopped at a 400 s limit, so larger blocks there are not ruled out). Three of the four wins are at
@@ -44,12 +44,15 @@ lengths where Kim reused the previous length's block (10, 17, 26).
 
 ## Verification
 
+All checks were written and run by us with separately written programs. None is an external review.
+
+
 * **Blocks (independent, exhaustive): `orbcheck.c`.** It first checks directly that m(h·x) = m(x) for all x, for a
   multiplier h (h ≡ 1 mod 3, h ≡ g³ mod p). Then progressions with differences d and h·d have the same colours, so
   it checks every start a for one difference in each orbit (orbits built explicitly). All four blocks pass; every
   block fails at length k − 1 (control). For q = 111 and q = 16,671 it agrees with the plain brute force
   `polycheckc.c` (all 277,905,570 progressions for q = 16,671).
-* **Bases (Kim's, re-verified exactly): `legcheck.c`, `legcheck2.c`.** A k-AP in {0, …, (k−1)P} either has
+* **Bases (as used in Kim's Table 1; primes for k ≥ 13 from D. Monroe, arXiv:1603.03301, and B. Pouly, doi:10.5281/zenodo.23337824; re-verified exactly): `legcheck.c`, `legcheck2.c`.** A k-AP in {0, …, (k−1)P} either has
   difference P (only 0, P, …, (k−1)P, which alternate colours) or reduces mod P to a scaled window of k consecutive
   residues, so the base is valid iff no window has constant quadratic character on its nonzero elements. All four
   bases pass (k = 27 takes 5 minutes). The method agrees with a full brute force at k = 10 and rejects a bad prime.
