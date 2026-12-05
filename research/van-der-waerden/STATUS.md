@@ -7,6 +7,7 @@
 | 11 | W(11,3) > 1207 | > 1193 (Mouhib, arXiv:2611.22205) | paired twin moves |
 | 13 | W(13,3) > 2392 | > 2389 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
 | 14 | W(14,3) > 2539 | > 2461 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
+| 15 | W(15,3) > 2782 | > 2776 (arXiv:2611.41715) | paired twin moves from the published 2776 colouring (period 1369) |
 | 17 | W(17,3) > 3654 | > 3620 (Mouhib, arXiv:2611.22205) | paired twin moves |
 
 **Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
@@ -17,7 +18,7 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
 
 2, 3, 4: exact (9, 27, 76) · 5: >170 Heule · 6: >225 Rabung–Lotts · 7: >345 Amaru · 8: >534 Amaru ·
 9: >763 Heule · 10: >940 Amaru · 11: >1207 **ours** · 12: >2329 Heule · 13: >2392 **ours** · 14: >2539 **ours** ·
-15: >2776 arXiv:2611.41715 · 16: >3237 arXiv:2611.41715 · 17: >3654 **ours**
+15: >2782 **ours** · 16: >3237 arXiv:2611.41715 · 17: >3654 **ours**
 
 ## What we learned
 
@@ -26,7 +27,10 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
   `symsat.py`, `orbls.c`): 12 colours (m = 1164, group order 12), 9 colours (m = 381, order 3), 7 colours (m = 171, order 3).
 - Rigid vs extendable: the symmetric starts for 8, 11 and 17 colours extend easily; those for 7, 9 and 12 colours
   could not be extended by even one position (9-minute paired runs on 7 and 9; many methods on 12).
-- 15 and 16 colours: climbing from our 14-colour string reached 2726 and 2964 (records 2776, 3237).
+- 15 colours: twin search from the published 2776 colouring reached 2782 (new record, 5 Dec); climbing from our
+  14-colour string had reached only 2726. 16 colours: neither approach extended the published 3237.
+- Failed on 5 Dec: S(6) ≥ 539 (record 538, McKenna), S(7) ≥ 1779, WS(8) ≥ 7115, W(8,3) ≥ 535 from Amaru's 534.
+  The twin method extends records that leave slack; it does not stretch near-perfect symmetric ones.
 - 10 colours: from Heule's 888-long start, reached 921 (record 940).
 
 ## Starting points saved
