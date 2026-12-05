@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofs: new lower bounds for van der Waerden numbers W(r,3)</title>
+<meta name="description" content="Check, in your own browser, the certificates proving W(8,3) > 533, W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539 and W(17,3) > 3654.">
+<style>
+  :root{--bg:#fbfbf9;--card:#ffffff;--ink:#1b1b1b;--dim:#5d5d5d;--line:#e3e2dc;--ok:#0a7a32;--bad:#b3261e;--acc:#1f5fbf;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1c1c1c;--ink:#ececec;--dim:#a3a3a3;--line:#333;--ok:#4cc46f;--bad:#ff7a70;--acc:#7fb0ff}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  main{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:1.55rem;line-height:1.25;margin:0 0 6px}
+  h2{font-size:1.1rem;margin:34px 0 10px}
+  p{margin:8px 0}
+  .by{color:var(--dim);font-size:.93rem}
+  a{color:var(--acc)}
+  .note{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:.93rem;color:var(--dim)}
+  .rec{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .rec .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+  .rec .claim{font-size:1.15rem;font-weight:650}
+  .rec .prev{color:var(--dim);font-size:.9rem}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  button,.btn{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+  button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+  button:disabled{opacity:.6;cursor:default}
+  .res{margin-top:10px;font-size:.92rem;line-height:1.5}
+  .res b.ok{color:var(--ok)} .res b.bad{color:var(--bad)}
+  .res code{font-family:var(--mono);font-size:.8rem;word-break:break-all}
+  details{margin-top:8px} summary{cursor:pointer;color:var(--dim);font-size:.9rem}
+  pre{font-family:var(--mono);font-size:.72rem;line-height:1.35;white-space:pre-wrap;word-break:break-all;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto;margin:8px 0 0}
+  textarea{width:100%;min-height:110px;font-family:var(--mono);font-size:.8rem;border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);color:var(--ink)}
+  ol li,ul li{margin:4px 0}
+  footer{margin-top:40px;color:var(--dim);font-size:.85rem;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+  <h1>New lower bounds for van der Waerden numbers W(r,3)</h1>
+  <p class="by">John Bowen Horton · research, code and computation with Claude (Anthropic) · December 2026 ·
+    <a href="https://doi.org/10.5281/zenodo.24853406">doi:10.5281/zenodo.24853406</a></p>
+
+  <p><b>The question.</b> Colour the numbers 1, 2, …, N with r colours. W(r,3) is the smallest N for which you can no longer avoid
+    three evenly spaced numbers x, x+d, x+2d of the same colour. Writing down one colouring of length N with no such triple
+    <em>proves</em> W(r,3) &gt; N.</p>
+  <p><b>The proofs.</b> Each record below is one such colouring, written as letters (a = colour 1, b = colour 2, …).
+    Press <b>Check</b> and your own browser tests every evenly spaced triple, from scratch, with nothing sent anywhere.
+    You do not have to trust us, the paper, or this site.</p>
+
+  <div class="row"><button class="primary" id="all">Check all five</button></div>
+  <div id="records"></div>
+
+  <h2>Check any colouring</h2>
+  <p>Paste a colouring (letters a–z, one per position) or load a file. Spaces and line breaks are ignored.</p>
+  <textarea id="own" spellcheck="false" autocomplete="off" placeholder="e.g. aabbaabb"></textarea>
+  <div class="row">
+    <button class="primary" id="ownGo">Check it</button>
+    <label class="btn">Load a file<input id="ownFile" type="file" accept=".cert,.txt,text/plain" hidden></label>
+  </div>
+  <div class="res" id="ownRes"></div>
+
+  <h2>How the check works</h2>
+  <ol>
+    <li>Read the string and count its length N and its number of distinct letters r.</li>
+    <li>For every start x and every step d with x + 2d ≤ N, look at positions x, x+d, x+2d.</li>
+    <li>If any such triple carries one letter three times, the colouring fails. If none does, it proves W(r,3) &gt; N.</li>
+    <li>Separately, compute the file's SHA-256 fingerprint and compare it with the one published on Zenodo, so you know you are
+      checking the published certificate.</li>
+  </ol>
+  <p>The same check runs offline with the Python script <code>verify.py</code> in the
+    <a href="../research/van-der-waerden/">repository folder</a>.</p>
+
+  <h2>Read more</h2>
+  <ul>
+    <li><a href="https://doi.org/10.5281/zenodo.24853406">Publication on Zenodo</a> (report, certificates, code)</li>
+    <li><a href="../research/van-der-waerden/van_der_Waerden_new_bounds_2026-12-04.pdf">Full report (PDF, corrected version)</a></li>
+    <li><a href="../research/van-der-waerden/">Repository folder</a>: certificates, checker, all search code, negative results</li>
+  </ul>
+  <p class="note"><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
+    &gt; 2328; the published value is &gt; 2329 (Heule 2017). None of the results on this page depend on it.</p>
+
+  <footer>Previous bests: Mouhib, arXiv:2611.22205 (8, 11 and 17 colours); arXiv:2611.41715 (13 and 14 colours).
+    Starting colourings: M. J. H. Heule. Report and certificates CC BY 4.0, code MIT.</footer>
+</main>
+<script>
+(function(){
+  'use strict';
+  var BASE='../research/van-der-waerden/certificates/';
+  var RECS=[
+    {r:8, n:533, prev:'522', src:'Mouhib, Nov 2026', file:'W_8_3_len533.cert', sha:'10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4'},
+    {r:11,n:1207,prev:'1193',src:'Mouhib, Nov 2026', file:'W_11_3_len1207.cert',sha:'3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3'},
+    {r:13,n:2392,prev:'2389',src:'arXiv:2611.41715',  file:'W_13_3_len2392.cert',sha:'317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6'},
+    {r:14,n:2539,prev:'2461',src:'arXiv:2611.41715',  file:'W_14_3_len2539.cert',sha:'2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd'},
+    {r:17,n:3654,prev:'3620',src:'Mouhib, Nov 2026', file:'W_17_3_len3654.cert',sha:'b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda'}
+  ];
+  var $=function(id){return document.getElementById(id);};
+  function fmt(x){return x.toLocaleString('en-US');}
+  function clean(t){return String(t).replace(/[^a-z]/g,'');}
+  /* The whole proof check: every (x, d) with x + 2d inside the string. */
+  function check(s){
+    var n=s.length, c=new Uint8Array(n), seen={}, i, d, tested=0, bad=null;
+    for(i=0;i<n;i++){ c[i]=s.charCodeAt(i)-97; seen[s[i]]=1; }
+    outer: for(i=0;i<n;i++){ var ci=c[i];
+      for(d=1;i+2*d<n;d++){ tested++; if(c[i+d]===ci && c[i+2*d]===ci){ bad={x:i+1,d:d,letter:s[i]}; break outer; } } }
+    return {n:n, r:Object.keys(seen).length, tested:tested, bad:bad};
+  }
+  function sha256hex(text){
+    if(!(window.crypto&&crypto.subtle)) return Promise.resolve(null);
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function(b){
+      return Array.prototype.map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2);}).join('');});
+  }
+  function verdict(res, rClaim, nClaim){
+    if(res.n===0) return '<b class="bad">No letters found.</b>';
+    if(res.bad) return '<b class="bad">Fails.</b> Positions '+fmt(res.bad.x)+', '+fmt(res.bad.x+res.bad.d)+' and '+fmt(res.bad.x+2*res.bad.d)+
+      ' all carry “'+res.bad.letter+'”.';
+    var h='<b class="ok">✓ Valid.</b> Length '+fmt(res.n)+', '+res.r+' colours, '+fmt(res.tested)+
+      ' evenly spaced triples tested, none monochromatic. This proves <b>W('+res.r+',3) &gt; '+fmt(res.n)+'</b>.';
+    if(rClaim!==undefined && (res.r!==rClaim || res.n!==nClaim)) h+=' <b class="bad">But it does not match the claim (expected '+rClaim+' colours, length '+nClaim+').</b>';
+    return h;
+  }
+  function render(){
+    var box=$('records'), h='';
+    RECS.forEach(function(R,k){
+      h+='<div class="rec"><div class="top"><span class="claim">W('+R.r+',3) &gt; '+fmt(R.n)+'</span>'+
+         '<span class="prev">'+R.r+' colours · previous best &gt; '+fmt(+R.prev)+' ('+R.src+') · +'+(R.n-R.prev)+'</span></div>'+
+         '<div class="row"><button class="primary" data-k="'+k+'">Check</button>'+
+         '<a class="btn" href="'+BASE+R.file+'" download>Download certificate</a></div>'+
+         '<div class="res" id="res'+k+'"></div>'+
+         '<details><summary>Show the colouring</summary><pre id="pre'+k+'">Loading when checked…</pre></details></div>';
+    });
+    box.innerHTML=h;
+    box.querySelectorAll('button[data-k]').forEach(function(b){ b.addEventListener('click',function(){ run(+b.dataset.k); }); });
+  }
+  function run(k){
+    var R=RECS[k], out=$('res'+k), btn=document.querySelector('button[data-k="'+k+'"]');
+    btn.disabled=true; out.textContent='Fetching and checking…';
+    return fetch(BASE+R.file,{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.text(); })
+    .then(function(text){
+      var s=clean(text); $('pre'+k).textContent=s;
+      var t0=performance.now(), res=check(s), ms=performance.now()-t0;
+      return sha256hex(text).then(function(hex){
+        var hv = hex===null ? ' (Fingerprint check unavailable in this browser.)'
+          : (hex===R.sha ? ' SHA-256 matches the published fingerprint <code>'+hex.slice(0,16)+'…</code>.'
+                         : ' <b class="bad">SHA-256 does not match the published fingerprint.</b> <code>'+hex+'</code>');
+        out.innerHTML=verdict(res,R.r,R.n)+' Took '+ms.toFixed(0)+' ms.'+hv;
+      });
+    }).catch(function(e){ out.innerHTML='<b class="bad">Could not load the certificate</b> ('+e.message+'). You can download it and use “Check any colouring” below.'; })
+    .then(function(){ btn.disabled=false; });
+  }
+  $('all').addEventListener('click',function(){ var p=Promise.resolve(); RECS.forEach(function(_,k){ p=p.then(function(){ return run(k); }); }); });
+  $('ownGo').addEventListener('click',function(){
+    var s=clean($('own').value.toLowerCase());
+    if(!s){ $('ownRes').innerHTML='<b class="bad">Paste a colouring first.</b>'; return; }
+    var t0=performance.now(), res=check(s); $('ownRes').innerHTML=verdict(res)+' Took '+(performance.now()-t0).toFixed(0)+' ms.';
+  });
+  $('ownFile').addEventListener('change',function(){
+    var f=this.files&&this.files[0]; if(!f) return;
+    f.text().then(function(t){ $('own').value=t; $('ownGo').click(); });
+  });
+  render();
+})();
+</script>
+</body>
+</html>
