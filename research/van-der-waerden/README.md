@@ -27,6 +27,12 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 | W(15,3) | > 2776 (arXiv:2611.41715, Nov 2026) | **> 2782** | `certificates/W_15_3_len2782.cert` |
 | W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
 
+## New: three colours, length-10 progressions (5 Dec 2026)
+
+**W(3,10) > 11,278,666**, beating Kim's 10,036,978 (arXiv:2610.32000). A new 109-size polychromatic block,
+found by symmetric SAT search, times Kim's Legendre base. Certificate, independent verifier and
+search code are in [`three-colour-W3-10/`](three-colour-W3-10/).
+
 ## Proof
 
 Each certificate is the proof. It is a string with one letter per position (a = colour 1, b = colour 2, …).
