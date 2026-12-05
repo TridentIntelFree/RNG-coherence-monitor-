@@ -27,7 +27,7 @@ Checkers: `verify.py` and the browser checker at `/proofs/`.
 (not yet on Zenodo; audit first)
 
 **Method:** symmetric SAT search for polychromatic blocks, then *twisted cubic blocks* of size 3p, read off a
-picture of a SAT-found block. Product construction and bases from Kim (arXiv:2610.32000).
+picture of a SAT-found block. Product construction from Kim (arXiv:2610.32000); Legendre base primes as in Kim's Table 1, from Monroe (arXiv:1603.03301) and Pouly (doi:10.5281/zenodo.23337824) for k ≥ 13.
 
 | Bound | Previous best (Kim) | Proof files (in `three-colour-3p-family/`) |
 |---|---|---|
@@ -40,7 +40,13 @@ picture of a SAT-found block. Product construction and bases from Kim (arXiv:261
 W(3,10) > 11,278,666 from a size-109 block. Its README carries a correction: Kim did try grouping six
 residue classes into three colours. The PDF's sentence saying otherwise is wrong.
 
-## Known issues to settle in the audit before a Zenodo entry
+## Audit, 5 Dec 2026
+
+All certificates, blocks, bases and products re-verified from a fresh clone with newly written code
+(no errors found). Fixed after the audit: base-prime credit (Monroe, Pouly) and wording that the checks are
+ours, not an external review. Still open: items 1, 2 and 4 below; the first W(3,10) PDF should not go to Zenodo.
+
+## Known issues
 
 1. The 4 Dec PDF lists W(8,3) > 533 as a record (wrong; see above) and lacks W(15,3) > 2782.
 2. The first W(3,10) PDF says Kim used only one class per colour (wrong; see above).
