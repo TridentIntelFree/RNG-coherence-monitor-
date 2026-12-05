@@ -1,9 +1,13 @@
-# New lower bounds for five van der Waerden numbers
+# New lower bounds for van der Waerden numbers W(r,3)
 
 **Published:** Horton, J. B. (2026). *New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move
 local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
 
 **Check the proofs in your browser:** https://tridentintelfree.github.io/RNG-coherence-monitor-/proofs/
+
+**Correction (5 Dec 2026):** W(8,3) > 533 is valid but not a record — L. Amaru published W(8,3) > 534 on
+25 Nov 2026 (doi:10.5281/zenodo.24538011), which we missed. Our current records are 11, 13, 14 and 17 colours.
+See `STATUS.md` for the full status.
 
 **Correction to version 1 (Zenodo):** the leaderboard table lists Heule's published W(12,3) record as > 2328; the
 published value is > 2329 (Heule 2017). None of our results depend on it. Corrected PDF in this folder.
@@ -16,7 +20,7 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 
 | number | previous best | new bound | certificate |
 |---|---|---|---|
-| W(8,3)  | > 522  (Mouhib, arXiv:2611.22205, Nov 2026) | **> 533**  | `certificates/W_8_3_len533.cert` |
+| W(8,3)  | > 534 (Amaru, Zenodo, 25 Nov 2026) — **not a record** | > 533 (valid colouring) | `certificates/W_8_3_len533.cert` |
 | W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
 | W(13,3) | > 2389 (arXiv:2611.41715, Nov 2026) | **> 2392** | `certificates/W_13_3_len2392.cert` |
 | W(14,3) | > 2461 (same paper) | **> 2539** | `certificates/W_14_3_len2539.cert` |

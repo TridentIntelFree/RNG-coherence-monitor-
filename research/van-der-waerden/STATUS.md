@@ -1,0 +1,41 @@
+# Status — 5 December 2026 (read this first when resuming)
+
+## Records held (best known as of 5 Dec 2026)
+
+| colours | ours | previous best | found by |
+|---|---|---|---|
+| 11 | W(11,3) > 1207 | > 1193 (Mouhib, arXiv:2611.22205) | paired twin moves |
+| 13 | W(13,3) > 2392 | > 2389 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
+| 14 | W(14,3) > 2539 | > 2461 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
+| 17 | W(17,3) > 3654 | > 3620 (Mouhib, arXiv:2611.22205) | paired twin moves |
+
+**Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
+25 Nov 2026 (Zenodo, doi:10.5281/zenodo.24538011), which we missed before publishing. Amaru also has
+W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 2017).
+
+## Leaderboard, three-term progressions (as we know it on 5 Dec 2026)
+
+2, 3, 4: exact (9, 27, 76) · 5: >170 Heule · 6: >225 Rabung–Lotts · 7: >345 Amaru · 8: >534 Amaru ·
+9: >763 Heule · 10: >940 Amaru · 11: >1207 **ours** · 12: >2329 Heule · 13: >2392 **ours** · 14: >2539 **ours** ·
+15: >2776 arXiv:2611.41715 · 16: >3237 arXiv:2611.41715 · 17: >3654 **ours**
+
+## What we learned
+
+- Paired twin moves (`search/pair.c`) went further than the published whole-colouring search on 11 and 17 colours.
+- Heule-style symmetric colourings can be rebuilt from symmetry alone in seconds (`w12-study/starter.py`,
+  `symsat.py`, `orbls.c`): 12 colours (m = 1164, group order 12), 9 colours (m = 381, order 3), 7 colours (m = 171, order 3).
+- Rigid vs extendable: the symmetric starts for 8, 11 and 17 colours extend easily; those for 7, 9 and 12 colours
+  could not be extended by even one position (9-minute paired runs on 7 and 9; many methods on 12).
+- 15 and 16 colours: climbing from our 14-colour string reached 2726 and 2964 (records 2776, 3237).
+- 10 colours: from Heule's 888-long start, reached 921 (record 940).
+
+## Starting points saved
+
+- `starters/W_9_3_symmetric_len762.cert` — rebuilt symmetric 9-colour colouring (record needs length ≥ 764)
+- `starters/W_7_3_symmetric_len342.cert` — rebuilt symmetric 7-colour colouring (record needs length ≥ 346)
+
+## Next ideas
+
+1. Break the 7/9/12 rigidity: start from non-symmetric or differently symmetric colourings, then paired search.
+2. Test paired twin moves on Schur numbers (current: S(7) ≥ 1778, S(8) ≥ 5672, S(9) ≥ 18920, Amaru, Nov 2026).
+3. Before claiming any record, search Zenodo, arXiv and GitHub for the newest bounds.
