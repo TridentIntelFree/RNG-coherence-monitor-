@@ -1,5 +1,9 @@
 # New lower bounds for five van der Waerden numbers
 
+**Published:** Horton, J. B. (2026). *New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move
+local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
+
+
 **John Bowen Horton (Jay), with Claude — 4 December 2026**
 
 W(r,3) is the smallest N such that every colouring of 1..N with r colours contains three evenly spaced
