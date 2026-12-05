@@ -1,4 +1,4 @@
-# New lower bounds for three van der Waerden numbers
+# New lower bounds for five van der Waerden numbers
 
 **John Bowen Horton (Jay), with Claude — 4 December 2026**
 
@@ -9,6 +9,8 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 |---|---|---|---|
 | W(8,3)  | > 522  (Mouhib, arXiv:2611.22205, Nov 2026) | **> 533**  | `certificates/W_8_3_len533.cert` |
 | W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
+| W(13,3) | > 2389 (arXiv:2611.41715, Nov 2026) | **> 2392** | `certificates/W_13_3_len2392.cert` |
+| W(14,3) | > 2461 (same paper) | **> 2539** | `certificates/W_14_3_len2539.cert` |
 | W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
 
 ## Proof
@@ -27,6 +29,8 @@ SHA-256 of the certificates:
     10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4  W_8_3_len533.cert
     3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3  W_11_3_len1207.cert
     b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda  W_17_3_len3654.cert
+    317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6  W_13_3_len2392.cert
+    2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd  W_14_3_len2539.cert
 
 ## How they were found — and what is not new
 
@@ -53,6 +57,14 @@ once). Each step takes the best single or paired move. Same seeds and time limit
 As far as we found, paired twin moves have not been used for these bounds before (Heule imposes symmetry as hard
 SAT constraints; Mouhib's search moves one position at a time). We cannot rule out prior use elsewhere.
 Usage: `pair <start.cert> <colours> <seconds> <seed> <outprefix> <period>`.
+
+## Climbing the alphabet: 13 and 14 colours
+
+Heule's 12-colour colouring (length 2328) is unusually strong next to the published 13- and 14-colour bounds
+(2389 and 2461). Starting from it with one or two extra colours available, the paired search (period 1164) reached
+2392 colours-13 and 2539 colours-14 in 9-minute runs. The same climb toward 15 colours (record 2776) reached 2726
+and toward 16 colours (record 3237) reached 2964. Merging colours down from our 17-colour record and repairing
+(`search/fix.c`) did not reach a valid colouring at 2780 or 3240 either. W(15,3) and W(16,3) stay open for us.
 
 ## Hidden multiplicative symmetry (`search/holo.c`)
 
