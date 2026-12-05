@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proofs: new lower bounds for van der Waerden numbers W(r,3)</title>
-<meta name="description" content="Check, in your own browser, the certificates proving W(8,3) > 533, W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539 and W(17,3) > 3654.">
+<meta name="description" content="Check, in your own browser, the certificates proving W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539 and W(17,3) > 3654, plus a valid W(8,3) colouring.">
 <style>
   :root{--bg:#fbfbf9;--card:#ffffff;--ink:#1b1b1b;--dim:#5d5d5d;--line:#e3e2dc;--ok:#0a7a32;--bad:#b3261e;--acc:#1f5fbf;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   @media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1c1c1c;--ink:#ececec;--dim:#a3a3a3;--line:#333;--ok:#4cc46f;--bad:#ff7a70;--acc:#7fb0ff}}
@@ -77,7 +77,7 @@
     <li><a href="../research/van-der-waerden/van_der_Waerden_new_bounds_2026-12-04.pdf">Full report (PDF, corrected version)</a></li>
     <li><a href="../research/van-der-waerden/">Repository folder</a>: certificates, checker, all search code, negative results</li>
   </ul>
-  <p class="note"><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
+  <p class="note"><b>Correction (5 Dec 2026):</b> W(8,3) &gt; 533 is a valid colouring but not a record: L. Amaru published W(8,3) &gt; 534 on 25 Nov 2026 (<a href="https://doi.org/10.5281/zenodo.24538011">doi:10.5281/zenodo.24538011</a>), which we missed. The current records on this page are 11, 13, 14 and 17 colours.<br><br><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
     &gt; 2328; the published value is &gt; 2329 (Heule 2017). None of the results on this page depend on it.</p>
 
   <footer>Previous bests: Mouhib, arXiv:2611.22205 (8, 11 and 17 colours); arXiv:2611.41715 (13 and 14 colours).
@@ -88,7 +88,7 @@
   'use strict';
   var BASE='../research/van-der-waerden/certificates/';
   var RECS=[
-    {r:8, n:533, prev:'522', src:'Mouhib, Nov 2026', file:'W_8_3_len533.cert', sha:'10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4'},
+    {r:8, n:533, prev:'534', src:'Amaru, 25 Nov 2026', notrec:true, file:'W_8_3_len533.cert', sha:'10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4'},
     {r:11,n:1207,prev:'1193',src:'Mouhib, Nov 2026', file:'W_11_3_len1207.cert',sha:'3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3'},
     {r:13,n:2392,prev:'2389',src:'arXiv:2611.41715',  file:'W_13_3_len2392.cert',sha:'317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6'},
     {r:14,n:2539,prev:'2461',src:'arXiv:2611.41715',  file:'W_14_3_len2539.cert',sha:'2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd'},
@@ -123,7 +123,7 @@
     var box=$('records'), h='';
     RECS.forEach(function(R,k){
       h+='<div class="rec"><div class="top"><span class="claim">W('+R.r+',3) &gt; '+fmt(R.n)+'</span>'+
-         '<span class="prev">'+R.r+' colours · previous best &gt; '+fmt(+R.prev)+' ('+R.src+') · +'+(R.n-R.prev)+'</span></div>'+
+         '<span class="prev">'+R.r+' colours · '+(R.notrec?('<b>valid, but not a record</b>: best known is &gt; '+fmt(+R.prev)+' ('+R.src+')'):('previous best &gt; '+fmt(+R.prev)+' ('+R.src+') · +'+(R.n-R.prev)))+'</span></div>'+
          '<div class="row"><button class="primary" data-k="'+k+'">Check</button>'+
          '<a class="btn" href="'+BASE+R.file+'" download>Download certificate</a></div>'+
          '<div class="res" id="res'+k+'"></div>'+
