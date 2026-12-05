@@ -10,6 +10,12 @@
 | 15 | W(15,3) > 2782 | > 2776 (arXiv:2611.41715) | paired twin moves from the published 2776 colouring (period 1369) |
 | 17 | W(17,3) > 3654 | > 3620 (Mouhib, arXiv:2611.22205) | paired twin moves |
 
+**Long progressions, three colours (new track):**
+
+| | ours | previous best | found by |
+|---|---|---|---|
+| 3 colours, length 10 | W(3,10) > 11,278,666 | > 10,036,978 (Kim, arXiv:2610.32000) | symmetric SAT block search: new q = 109 block (12 classes grouped into 3 colours) × Kim's Legendre base. See `three-colour-W3-10/` |
+
 **Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
 25 Nov 2026 (Zenodo, doi:10.5281/zenodo.24538011), which we missed before publishing. Amaru also has
 W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 2017).
@@ -39,6 +45,10 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
 - `starters/W_7_3_symmetric_len342.cert` — rebuilt symmetric 7-colour colouring (record needs length ≥ 346)
 
 ## Next ideas
+
+- **Grouped-class blocks (top lead, from the W(3,10) result):** colourings of Z_q that depend only on
+  dlog(u) mod e, with the e classes grouped into 3 colours. Only 3^e candidates per (q, e), so exhaustive
+  search is cheap. Kim only used e = number of colours. Try every k from 9 to 28 and prime q above Kim's.
 
 1. Break the 7/9/12 rigidity: start from non-symmetric or differently symmetric colourings, then paired search.
 2. Test paired twin moves on Schur numbers (current: S(7) ≥ 1778, S(8) ≥ 5672, S(9) ≥ 18920, Amaru, Nov 2026).
