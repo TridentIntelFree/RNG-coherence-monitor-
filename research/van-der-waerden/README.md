@@ -32,7 +32,7 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 A new family of blocks, cubic residues mod p twisted by u mod 3 (size 3p), beats Kim's published bounds
 (arXiv:2610.32000) at four lengths: **W(3,10) > 11,485,614**, **W(3,17) > 773,497,340,367** (2.4×),
 **W(3,26) > 31,598,500,452,164,952** and **W(3,27) > 129,115,808,571,510,693**. Found by drawing a SAT-found
-block and reading the formula off the picture. See [`three-colour-3p-family/`](three-colour-3p-family/);
+block and reading the formula off the picture. Published on Zenodo: doi:10.5281/zenodo.24872105. See [`three-colour-3p-family/`](three-colour-3p-family/);
 the first result of the day (W(3,10) > 11,278,666) is in [`three-colour-W3-10/`](three-colour-W3-10/).
 
 See [`PAPERS.md`](PAPERS.md) for an index of every paper and its proofs.

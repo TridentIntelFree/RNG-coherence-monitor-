@@ -24,7 +24,7 @@ Checkers: `verify.py` and the browser checker at `/proofs/`.
 ## 2. Three colours, long progressions: W(3,k)
 
 **Paper:** [`three-colour-3p-family/W3k_twisted_cubic_blocks_2026-12-05.pdf`](three-colour-3p-family/W3k_twisted_cubic_blocks_2026-12-05.pdf)
-(not yet on Zenodo; audit first)
+(published on Zenodo 5 Dec 2026: doi:10.5281/zenodo.24872105)
 
 **Method:** symmetric SAT search for polychromatic blocks, then *twisted cubic blocks* of size 3p, read off a
 picture of a SAT-found block. Product construction from Kim (arXiv:2610.32000); Legendre base primes as in Kim's Table 1, from Monroe (arXiv:1603.03301) and Pouly (doi:10.5281/zenodo.23337824) for k ≥ 13.
@@ -44,7 +44,7 @@ residue classes into three colours. The PDF's sentence saying otherwise is wrong
 
 All certificates, blocks, bases and products re-verified from a fresh clone with newly written code
 (no errors found). Fixed after the audit: base-prime credit (Monroe, Pouly) and wording that the checks are
-ours, not an external review. Still open: items 1, 2 and 4 below; the first W(3,10) PDF should not go to Zenodo.
+ours, not an external review. Still open: items 1, 2 and 4 below; the first W(3,10) PDF was not sent to Zenodo.
 
 ## Known issues
 
