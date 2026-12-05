@@ -51,7 +51,9 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
 
 - **Done 5 Dec:** grouped-class blocks (dlog mod e, e ≤ 24, prime q) found nothing beyond Kim at k = 10 (q ≤ 6000),
   11 (≤ 7069), 12 (≤ 9433), 13 (≤ 10909), 17 (≤ 7321). Twisted cubic 3p family won at k = 10, 17, 26, 27.
-- **Next:** other twists (q = 9p with u mod 9, q = 3pp', twisting quartic/sextic classes), finish k = 27, 28 sweeps,
+- **Tried 5 Dec, no record:** W(2,7) > 3703. 387 symmetric block cases (q = 618–720) proved impossible, 9 open;
+  ~477k twisted 2-colour blocks fail; index-of-coincidence study. See `two-colour-W2-7-attempt/`.
+- **Next:** two-colour bounds at k = 10–27 (also raise W(3,k) as better bases); other twists (q = 9p with u mod 9, q = 3pp', twisting quartic/sextic classes), finish k = 27, 28 sweeps,
   and the k = 10 non-prime SAT scan above q = 251.
 
 1. Break the 7/9/12 rigidity: start from non-symmetric or differently symmetric colourings, then paired search.
