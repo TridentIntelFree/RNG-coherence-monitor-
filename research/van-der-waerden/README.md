@@ -9,7 +9,7 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 |---|---|---|---|
 | W(8,3)  | > 522  (Mouhib, arXiv:2611.22205, Nov 2026) | **> 533**  | `certificates/W_8_3_len533.cert` |
 | W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
-| W(17,3) | > 3620 (same paper) | **> 3651** | `certificates/W_17_3_len3651.cert` |
+| W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
 
 ## Proof
 
@@ -26,7 +26,7 @@ SHA-256 of the certificates:
 
     10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4  W_8_3_len533.cert
     3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3  W_11_3_len1207.cert
-    ffc67160fda036ab3fb609916c57d6399e614e6951508cd39f671558580492a1  W_17_3_len3651.cert
+    b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda  W_17_3_len3654.cert
 
 ## How they were found — and what is not new
 
@@ -48,11 +48,19 @@ once). Each step takes the best single or paired move. Same seeds and time limit
 
 - 8 colours: 533 in 3 seconds, against 73 seconds for the baseline to reach 521.
 - 11 colours: 1207 within 3 minutes, past 1196 where the baseline stalled for two 9-minute runs.
-- 17 colours: 3651.
+- 17 colours: 3651, then 3654 after a further 9-minute paired run.
 
 As far as we found, paired twin moves have not been used for these bounds before (Heule imposes symmetry as hard
 SAT constraints; Mouhib's search moves one position at a time). We cannot rule out prior use elsewhere.
 Usage: `pair <start.cert> <colours> <seconds> <seed> <outprefix> <period>`.
+
+## Hidden multiplicative symmetry (`search/holo.c`)
+
+Counting positions from 1, Heule's colourings are exactly symmetric under multiplication: for a group of
+multipliers g (4 for 8 colours, 28 for 11, 14 for 17, 12 for 12 colours, including the identity), the colour at
+g·x mod m is a fixed relabelling of the colour at x. Our records keep 83–89% of these relations on average.
+`holo.c` adds "holographic" moves that recolour x and its image g·x together under the matching relabelling.
+In 9-minute runs it moved neither W(12,3) nor W(11,3) further. Negative so far.
 
 ## Negative results: three new methods that did not work
 
