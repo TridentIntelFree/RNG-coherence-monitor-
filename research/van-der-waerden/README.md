@@ -3,6 +3,11 @@
 **Published:** Horton, J. B. (2026). *New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move
 local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
 
+**Check the proofs in your browser:** https://tridentintelfree.github.io/RNG-coherence-monitor-/proofs/
+
+**Correction to version 1 (Zenodo):** the leaderboard table lists Heule's published W(12,3) record as > 2328; the
+published value is > 2329 (Heule 2017). None of our results depend on it. Corrected PDF in this folder.
+
 
 **John Bowen Horton (Jay), with Claude — 4 December 2026**
 
@@ -100,8 +105,8 @@ and all current certificates.
 
 ## Negative results: three new methods that did not work
 
-We tried to move **W(12,3)**, where the method above makes no progress at all from Heule's length-2328
-colouring. All three failed. They are recorded so nobody has to repeat them blind.
+We tried to move **W(12,3)** (published record > 2329, Heule 2017), where the method above makes no progress at
+all from Heule's periodic length-2328 colouring. All three failed. They are recorded so nobody has to repeat them blind.
 
 1. **Cyclic insertion** (`search/cyc.c`). Keep the colouring as one block written twice, insert a new
    position inside the block, and repair both copies together (+2 length per success). It could not grow the
@@ -113,7 +118,7 @@ colouring. All three failed. They are recorded so nobody has to repeat them blin
    3-colouring of Z_12 with Heule's cyclic 4-colouring of Z_37 (colour = 4·a + b), giving an AP-free seed of
    length 888, then grow it with the local search. It reached 1113 in 9 minutes — far below 2328.
 
-Paired moves do not move it either. W(12,3) > 2328 (Heule 2017) stands. Moving it needs a genuinely different idea.
+Paired moves do not move it either. The published record W(12,3) > 2329 (Heule 2017) stands. Moving it needs a genuinely different idea.
 
 ## Note
 
