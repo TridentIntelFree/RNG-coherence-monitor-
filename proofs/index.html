@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proofs: new lower bounds for van der Waerden numbers W(r,3)</title>
-<meta name="description" content="Check, in your own browser, the certificates proving W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539 and W(17,3) > 3654, plus a valid W(8,3) colouring.">
+<meta name="description" content="Check, in your own browser, the certificates proving W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539, W(15,3) > 2782 and W(17,3) > 3654, plus a valid W(8,3) colouring.">
 <style>
   :root{--bg:#fbfbf9;--card:#ffffff;--ink:#1b1b1b;--dim:#5d5d5d;--line:#e3e2dc;--ok:#0a7a32;--bad:#b3261e;--acc:#1f5fbf;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
   @media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1c1c1c;--ink:#ececec;--dim:#a3a3a3;--line:#333;--ok:#4cc46f;--bad:#ff7a70;--acc:#7fb0ff}}
@@ -48,7 +48,7 @@
     Press <b>Check</b> and your own browser tests every evenly spaced triple, from scratch, with nothing sent anywhere.
     You do not have to trust us, the paper, or this site.</p>
 
-  <div class="row"><button class="primary" id="all">Check all five</button></div>
+  <div class="row"><button class="primary" id="all">Check all six</button></div>
   <div id="records"></div>
 
   <h2>Check any colouring</h2>
@@ -77,10 +77,10 @@
     <li><a href="../research/van-der-waerden/van_der_Waerden_new_bounds_2026-12-04.pdf">Full report (PDF, corrected version)</a></li>
     <li><a href="../research/van-der-waerden/">Repository folder</a>: certificates, checker, all search code, negative results</li>
   </ul>
-  <p class="note"><b>Correction (5 Dec 2026):</b> W(8,3) &gt; 533 is a valid colouring but not a record: L. Amaru published W(8,3) &gt; 534 on 25 Nov 2026 (<a href="https://doi.org/10.5281/zenodo.24538011">doi:10.5281/zenodo.24538011</a>), which we missed. The current records on this page are 11, 13, 14 and 17 colours.<br><br><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
+  <p class="note"><b>Correction (5 Dec 2026):</b> W(8,3) &gt; 533 is a valid colouring but not a record: L. Amaru published W(8,3) &gt; 534 on 25 Nov 2026 (<a href="https://doi.org/10.5281/zenodo.24538011">doi:10.5281/zenodo.24538011</a>), which we missed. The current records on this page are 11, 13, 14, 15 and 17 colours.<br><br><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
     &gt; 2328; the published value is &gt; 2329 (Heule 2017). None of the results on this page depend on it.</p>
 
-  <footer>Previous bests: Mouhib, arXiv:2611.22205 (8, 11 and 17 colours); arXiv:2611.41715 (13 and 14 colours).
+  <footer>Previous bests: Mouhib, arXiv:2611.22205 (8, 11 and 17 colours); arXiv:2611.41715 (13, 14 and 15 colours).
     Starting colourings: M. J. H. Heule. Report and certificates CC BY 4.0, code MIT.</footer>
 </main>
 <script>
@@ -92,6 +92,7 @@
     {r:11,n:1207,prev:'1193',src:'Mouhib, Nov 2026', file:'W_11_3_len1207.cert',sha:'3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3'},
     {r:13,n:2392,prev:'2389',src:'arXiv:2611.41715',  file:'W_13_3_len2392.cert',sha:'317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6'},
     {r:14,n:2539,prev:'2461',src:'arXiv:2611.41715',  file:'W_14_3_len2539.cert',sha:'2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd'},
+    {r:15,n:2782,prev:'2776',src:'arXiv:2611.41715',  file:'W_15_3_len2782.cert',sha:'9544abb19f5ff1447d8dafaed0a0e13bc88fabddbfb57598a303cf7ab6361146'},
     {r:17,n:3654,prev:'3620',src:'Mouhib, Nov 2026', file:'W_17_3_len3654.cert',sha:'b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda'}
   ];
   var $=function(id){return document.getElementById(id);};

@@ -6,7 +6,7 @@ local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
 **Check the proofs in your browser:** https://tridentintelfree.github.io/RNG-coherence-monitor-/proofs/
 
 **Correction (5 Dec 2026):** W(8,3) > 533 is valid but not a record — L. Amaru published W(8,3) > 534 on
-25 Nov 2026 (doi:10.5281/zenodo.24538011), which we missed. Our current records are 11, 13, 14 and 17 colours.
+25 Nov 2026 (doi:10.5281/zenodo.24538011), which we missed. Our current records are 11, 13, 14, 15 and 17 colours.
 See `STATUS.md` for the full status.
 
 **Correction to version 1 (Zenodo):** the leaderboard table lists Heule's published W(12,3) record as > 2328; the
@@ -24,6 +24,7 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 | W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
 | W(13,3) | > 2389 (arXiv:2611.41715, Nov 2026) | **> 2392** | `certificates/W_13_3_len2392.cert` |
 | W(14,3) | > 2461 (same paper) | **> 2539** | `certificates/W_14_3_len2539.cert` |
+| W(15,3) | > 2776 (arXiv:2611.41715, Nov 2026) | **> 2782** | `certificates/W_15_3_len2782.cert` |
 | W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
 
 ## Proof
@@ -44,6 +45,7 @@ SHA-256 of the certificates:
     b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda  W_17_3_len3654.cert
     317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6  W_13_3_len2392.cert
     2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd  W_14_3_len2539.cert
+    9544abb19f5ff1447d8dafaed0a0e13bc88fabddbfb57598a303cf7ab6361146  W_15_3_len2782.cert
 
 ## How they were found — and what is not new
 
@@ -78,6 +80,14 @@ Heule's 12-colour colouring (length 2328) is unusually strong next to the publis
 2392 colours-13 and 2539 colours-14 in 9-minute runs. The same climb toward 15 colours (record 2776) reached 2726
 and toward 16 colours (record 3237) reached 2964. Merging colours down from our 17-colour record and repairing
 (`search/fix.c`) did not reach a valid colouring at 2780 or 3240 either. W(15,3) and W(16,3) stay open for us.
+
+## Fifteen colours (5 Dec 2026)
+
+Starting from the published W(15,3) > 2776 colouring of Roldán-Pensado, Raggi and Garibay (arXiv:2611.41715;
+certificates at github.com/mraggi/sidon-ramsey-verification), which is 97% periodic with period 1369, the paired
+twin-move search (`search/pair.c`, period 1369) reached **2782** in under 8 minutes. The authors report that their
+own local search, from the same colouring, "reached 2776 and then stopped improving." A further 9-minute run from
+2782 did not extend it. The same approach did not extend their W(16,3) > 3237 colouring.
 
 ## Hidden multiplicative symmetry (`search/holo.c`)
 
