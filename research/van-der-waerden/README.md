@@ -27,11 +27,13 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 | W(15,3) | > 2776 (arXiv:2611.41715, Nov 2026) | **> 2782** | `certificates/W_15_3_len2782.cert` |
 | W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
 
-## New: three colours, length-10 progressions (5 Dec 2026)
+## New: three colours, long progressions (5 Dec 2026)
 
-**W(3,10) > 11,278,666**, beating Kim's 10,036,978 (arXiv:2610.32000). A new 109-size polychromatic block,
-found by symmetric SAT search, times Kim's Legendre base. Certificate, independent verifier and
-search code are in [`three-colour-W3-10/`](three-colour-W3-10/).
+A new family of blocks, cubic residues mod p twisted by u mod 3 (size 3p), beats Kim's published bounds
+(arXiv:2610.32000) at four lengths: **W(3,10) > 11,485,614**, **W(3,17) > 773,497,340,367** (2.4×),
+**W(3,26) > 31,598,500,452,164,952** and **W(3,27) > 129,115,808,571,510,693**. Found by drawing a SAT-found
+block and reading the formula off the picture. See [`three-colour-3p-family/`](three-colour-3p-family/);
+the first result of the day (W(3,10) > 11,278,666) is in [`three-colour-W3-10/`](three-colour-W3-10/).
 
 ## Proof
 

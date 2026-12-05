@@ -1,5 +1,8 @@
 # W(3,10) > 11,278,666
 
+> **Superseded the same day** by W(3,10) > 11,485,614 (block of size 111 = 3 × 37); see `../three-colour-3p-family/`.
+> This certificate is still valid.
+
 A 3-colouring of {0, …, 11,278,665} with no monochromatic 10-term arithmetic progression.
 The previous best published bound was W(3,10) > 10,036,978 (S. Kim, arXiv:2610.32000, 22 Oct 2026),
 which a 17 Nov 2026 paper (arXiv:2611.22205) still cites as current. The new bound is about 12% higher.
@@ -21,12 +24,12 @@ has no monochromatic k-AP on {0, …, qn−1}. So W(3,k) > q·n.
   for p ∤ i, and β(jp) = j mod 2.
 * **Product:** 109 × 103,474 = 11,278,666.
 
-### The block is a new kind of block
+### The block
 
-The block's colour depends only on the discrete logarithm of u modulo **12**: twelve multiplicative
-classes of Z_109^×, grouped into three colours. Kim's blocks are power-residue colourings with exactly
-h = 3, 4, 5 or 6 classes, one class per colour. His exhaustive search of cubic blocks did not give a
-10-polychromatic block at q = 109, and ours is not constant on cubic classes.
+The block's colour depends only on the discrete logarithm of u modulo **12**: twelve multiplicative classes of
+Z_109^× grouped into three colours. **Correction (5 Dec 2026):** an earlier version of this note said Kim only used
+one class per colour. That was wrong: Kim's Section 3 also tried grouping six classes into three colours (e = 6 → h = 3)
+and reports that such groupings never beat the plain power-residue blocks. Our block uses e = 12.
 
 ## How it was found
 

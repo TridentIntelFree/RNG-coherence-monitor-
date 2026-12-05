@@ -14,7 +14,10 @@
 
 | | ours | previous best | found by |
 |---|---|---|---|
-| 3 colours, length 10 | W(3,10) > 11,278,666 | > 10,036,978 (Kim, arXiv:2610.32000) | symmetric SAT block search: new q = 109 block (12 classes grouped into 3 colours) × Kim's Legendre base. See `three-colour-W3-10/` |
+| 3 colours, length 10 | W(3,10) > 11,485,614 | > 10,036,978 (Kim, arXiv:2610.32000) | twisted cubic block q = 111 = 3·37 × Kim's base. See `three-colour-3p-family/` (first found: 11,278,666, `three-colour-W3-10/`) |
+| 3 colours, length 17 | W(3,17) > 773,497,340,367 | > 322,418,152,373 (Kim) | twisted cubic block q = 16,671 = 3·5557 (2.4× Kim) |
+| 3 colours, length 26 | W(3,26) > 31,598,500,452,164,952 | > 30,639,564,694,458,152 (Kim) | twisted cubic block q = 594,777 = 3·198259 |
+| 3 colours, length 27 | W(3,27) > 129,115,808,571,510,693 | > 125,953,055,019,377,007 (Kim) | twisted cubic block q = 1,183,647 = 3·394549 |
 
 **Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
 25 Nov 2026 (Zenodo, doi:10.5281/zenodo.24538011), which we missed before publishing. Amaru also has
@@ -46,9 +49,10 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
 
 ## Next ideas
 
-- **Grouped-class blocks (top lead, from the W(3,10) result):** colourings of Z_q that depend only on
-  dlog(u) mod e, with the e classes grouped into 3 colours. Only 3^e candidates per (q, e), so exhaustive
-  search is cheap. Kim only used e = number of colours. Try every k from 9 to 28 and prime q above Kim's.
+- **Done 5 Dec:** grouped-class blocks (dlog mod e, e ≤ 24, prime q) found nothing beyond Kim at k = 10 (q ≤ 6000),
+  11 (≤ 7069), 12 (≤ 9433), 13 (≤ 10909), 17 (≤ 7321). Twisted cubic 3p family won at k = 10, 17, 26, 27.
+- **Next:** other twists (q = 9p with u mod 9, q = 3pp', twisting quartic/sextic classes), finish k = 27, 28 sweeps,
+  and the k = 10 non-prime SAT scan above q = 251.
 
 1. Break the 7/9/12 rigidity: start from non-symmetric or differently symmetric colourings, then paired search.
 2. Test paired twin moves on Schur numbers (current: S(7) ≥ 1778, S(8) ≥ 5672, S(9) ≥ 18920, Amaru, Nov 2026).
