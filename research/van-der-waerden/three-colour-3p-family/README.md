@@ -2,6 +2,8 @@
 
 John Bowen Horton (Jay), with Claude (Anthropic) doing the search, computation and verification. 5 December 2026.
 
+Published: **doi:10.5281/zenodo.24872105** (Zenodo, 5 Dec 2026).
+
 | | new bound | previous best (Kim, arXiv:2610.32000) | gain |
 |---|---|---|---|
 | W(3,10) | **> 11,485,614** | > 10,036,978 | 1.14× |
