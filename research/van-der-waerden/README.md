@@ -8,8 +8,8 @@ numbers x, x+d, x+2d of the same colour. A colouring of length N with no such tr
 | number | previous best | new bound | certificate |
 |---|---|---|---|
 | W(8,3)  | > 522  (Mouhib, arXiv:2611.22205, Nov 2026) | **> 533**  | `certificates/W_8_3_len533.cert` |
-| W(11,3) | > 1193 (same paper) | **> 1196** | `certificates/W_11_3_len1196.cert` |
-| W(17,3) | > 3620 (same paper) | **> 3650** | `certificates/W_17_3_len3650.cert` |
+| W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
+| W(17,3) | > 3620 (same paper) | **> 3651** | `certificates/W_17_3_len3651.cert` |
 
 ## Proof
 
@@ -25,16 +25,34 @@ The results were also confirmed with a second, separately written checker that e
 SHA-256 of the certificates:
 
     10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4  W_8_3_len533.cert
-    787f7b9e2c86138a5a10aaf5faa5a134d6db28ecd25c87d18dac88e359940da5  W_11_3_len1196.cert
-    0dde717747c441a65a8ceae4d572aa4fb43c0a04c7883b4225e2c99ea6f7d44b  W_17_3_len3650.cert
+    3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3  W_11_3_len1207.cert
+    ffc67160fda036ab3fb609916c57d6399e614e6951508cd39f671558580492a1  W_17_3_len3651.cert
 
 ## How they were found — and what is not new
 
 The method is **not ours**. It is the whole-colouring local search of Mouhib (arXiv:2611.22205): start from
 Heule's published colourings (github.com/marijnheule/vdWaerden), append one position with a random colour,
 and repair with tabu search over monochromatic 3-term progressions. Our implementation (`search/ext.c`)
-keeps the list of bad progressions incrementally and was run longer. The gains come from that, not from a
-new idea. Runs: two CPU cores, minutes each (W(11,3) > 1196 appeared within 16 seconds).
+keeps the list of bad progressions incrementally and was run longer. On its own it gave > 533, > 1196 and > 3650. Runs: two CPU cores, minutes each (W(11,3) > 1196 appeared within 16 seconds).
+
+## New method: paired twin moves (`search/pair.c`)
+
+Folding the records at Heule's period m shows they stay 89–95% periodic, far above what leftover structure
+explains (about 30%, 64% and 74% if changes ignored the period), and changes come in twin pairs: in the
+8-colour record, 112 of 119 changed positions changed together with their twin x + m, 101 of them to the same
+colour. A one-position search has to pass through a worse state between changing one twin and the other.
+
+So we added a **paired move**: recolour x and its twin x ± m in one step, scored exactly (bad triples through
+each, excluding those containing both, plus the shared triples (x, x+m/2, x+m), (x, x+m, x+2m), (x−m, x, x+m)
+once). Each step takes the best single or paired move. Same seeds and time limits:
+
+- 8 colours: 533 in 3 seconds, against 73 seconds for the baseline to reach 521.
+- 11 colours: 1207 within 3 minutes, past 1196 where the baseline stalled for two 9-minute runs.
+- 17 colours: 3651.
+
+As far as we found, paired twin moves have not been used for these bounds before (Heule imposes symmetry as hard
+SAT constraints; Mouhib's search moves one position at a time). We cannot rule out prior use elsewhere.
+Usage: `pair <start.cert> <colours> <seconds> <seed> <outprefix> <period>`.
 
 ## Negative results: three new methods that did not work
 
@@ -51,7 +69,7 @@ colouring. All three failed. They are recorded so nobody has to repeat them blin
    3-colouring of Z_12 with Heule's cyclic 4-colouring of Z_37 (colour = 4·a + b), giving an AP-free seed of
    length 888, then grow it with the local search. It reached 1113 in 9 minutes — far below 2328.
 
-W(12,3) > 2328 (Heule 2017) stands. Moving it needs a genuinely different idea.
+Paired moves do not move it either. W(12,3) > 2328 (Heule 2017) stands. Moving it needs a genuinely different idea.
 
 ## Note
 
