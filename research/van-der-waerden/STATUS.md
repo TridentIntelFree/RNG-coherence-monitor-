@@ -18,6 +18,7 @@
 | 3 colours, length 17 | W(3,17) > 773,497,340,367 | > 322,418,152,373 (Kim) | twisted cubic block q = 16,671 = 3·5557 (2.4× Kim) |
 | 3 colours, length 26 | W(3,26) > 31,598,500,452,164,952 | > 30,639,564,694,458,152 (Kim) | twisted cubic block q = 594,777 = 3·198259 |
 | 3 colours, length 27 | W(3,27) > 129,115,808,571,510,693 | > 125,953,055,019,377,007 (Kim) | twisted cubic block q = 1,183,647 = 3·394549 |
+| 4–6 colours (10 bounds) | e.g. W(4,17) > 1.006·10^15, W(6,17) > 1.678·10^19 (×5.76) | Kim's Tables 2–3 | our W(3,k) and 3p blocks through Kim's Corollary 2.2. See `multicolour-cascade/` |
 
 **Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
 25 Nov 2026 (Zenodo, doi:10.5281/zenodo.24538011), which we missed before publishing. Amaru also has

@@ -36,6 +36,9 @@ picture of a SAT-found block. Product construction from Kim (arXiv:2610.32000); 
 | W(3,26) > 31,598,500,452,164,952 | 30,639,564,694,458,152 | block `block_k26_q594777.txt.gz`, `orbcheck.c`, `legcheck2.c` |
 | W(3,27) > 129,115,808,571,510,693 | 125,953,055,019,377,007 | block `block_k27_q1183647.txt.gz`, `orbcheck.c`, `legcheck2.c` |
 
+**Follow-on (6 Dec 2026, not yet on Zenodo):** ten 4-, 5- and 6-colour bounds from the same blocks via Kim's
+Corollary 2.2, e.g. W(6,17) > 16,776,361,383,796,992,357 (×5.76). See [`multicolour-cascade/`](multicolour-cascade/).
+
 **Earlier the same day (superseded, still valid):** [`three-colour-W3-10/W_3_10_new_bound_2026-12-05.pdf`](three-colour-W3-10/W_3_10_new_bound_2026-12-05.pdf),
 W(3,10) > 11,278,666 from a size-109 block. Its README carries a correction: Kim did try grouping six
 residue classes into three colours. The PDF's sentence saying otherwise is wrong.
