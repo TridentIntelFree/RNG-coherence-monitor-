@@ -34,6 +34,8 @@ A new family of blocks, cubic residues mod p twisted by u mod 3 (size 3p), beats
 **W(3,26) > 31,598,500,452,164,952** and **W(3,27) > 129,115,808,571,510,693**. Found by drawing a SAT-found
 block and reading the formula off the picture. Published on Zenodo: doi:10.5281/zenodo.24872105. See [`three-colour-3p-family/`](three-colour-3p-family/);
 the first result of the day (W(3,10) > 11,278,666) is in [`three-colour-W3-10/`](three-colour-W3-10/).
+On 6 Dec these carried through Kim's recurrence to **twelve 4-, 5- and 6-colour bounds** (one with a new 5-colour block), including W(6,17) > 1.678·10^19
+(5.76× Kim). See [`multicolour-cascade/`](multicolour-cascade/).
 
 See [`PAPERS.md`](PAPERS.md) for an index of every paper and its proofs.
 
