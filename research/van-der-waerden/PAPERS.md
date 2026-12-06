@@ -39,6 +39,9 @@ picture of a SAT-found block. Product construction from Kim (arXiv:2610.32000); 
 **Follow-on (6 Dec 2026, not yet on Zenodo):** twelve 4-, 5- and 6-colour bounds (plus a new twisted quintic block, q = 3155) from the same blocks via Kim's
 Corollary 2.2, e.g. W(6,17) > 16,776,361,383,796,992,357 (×5.76). See [`multicolour-cascade/`](multicolour-cascade/).
 
+**Hales–Jewett (6 Dec 2026):** HJ(3,11) ≥ 604, HJ(3,17) ≥ 1,827 and HJ(10,3) ≥ 1,276,180 from our van der Waerden
+bounds via Mouhib's reduction. See [`hales-jewett/`](hales-jewett/).
+
 **Earlier the same day (superseded, still valid):** [`three-colour-W3-10/W_3_10_new_bound_2026-12-05.pdf`](three-colour-W3-10/W_3_10_new_bound_2026-12-05.pdf),
 W(3,10) > 11,278,666 from a size-109 block. Its README carries a correction: Kim did try grouping six
 residue classes into three colours. The PDF's sentence saying otherwise is wrong.
