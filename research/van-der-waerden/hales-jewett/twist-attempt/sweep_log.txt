@@ -1,0 +1,21 @@
+HJ(4,2) Mouhib >= 14 | twist m=2, p in [8,13]: none found in p=[8,13]
+HJ(4,2) Mouhib >= 14 | twist m=3, p in [7,13]: none found in p=[7,13]
+HJ(4,2) Mouhib >= 14 | twist m=4, p in [7,13]: none found in p=[7,13]
+HJ(4,2) Mouhib >= 14 | twist m=5, p in [7,13]: none found in p=[7,13]
+HJ(4,3) Mouhib >= 164 | twist m=2, p in [83,163]: none found in p=[83,163]
+HJ(4,3) Mouhib >= 164 | twist m=3, p in [55,163]: none found in p=[55,163]
+HJ(4,3) Mouhib >= 164 | twist m=4, p in [42,163]: none found in p=[42,163]
+HJ(4,3) Mouhib >= 164 | twist m=5, p in [33,163]: timeout (150 s)
+HJ(5,2) Mouhib >= 84 | twist m=2, p in [43,83]: none found in p=[43,83]
+HJ(5,2) Mouhib >= 84 | twist m=3, p in [29,83]: none found in p=[29,83]
+HJ(5,2) Mouhib >= 84 | twist m=4, p in [22,83]: none found in p=[22,83]
+HJ(5,2) Mouhib >= 84 | twist m=5, p in [17,83]: timeout (150 s)
+HJ(6,2) Mouhib >= 504 | twist m=2, p in [253,503]: none found in p=[253,503]
+HJ(6,2) Mouhib >= 504 | twist m=3, p in [169,503]: none found in p=[169,503]
+HJ(6,2) Mouhib >= 504 | twist m=4, p in [127,503]: none found in p=[127,503]
+HJ(6,2) Mouhib >= 504 | twist m=5, p in [101,503]: timeout (150 s)
+HJ(4,4) Mouhib >= 762 | twist m=2, p in [382,761]: none found in p=[382,761]
+HJ(4,4) Mouhib >= 762 | twist m=3, p in [255,761]: none found in p=[255,761]
+HJ(4,4) Mouhib >= 762 | twist m=4, p in [191,761]: timeout (150 s)
+
+[killed]
