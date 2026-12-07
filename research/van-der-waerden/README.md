@@ -3,6 +3,8 @@
 **Published:** Horton, J. B. (2026). *New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move
 local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
 
+**Master record (all three days, one place):** Horton, J. B. (2026). *Twin moves, twisted blocks and their consequences: 24 new lower bounds for van der Waerden and Hales–Jewett numbers* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24899245 — master PDF plus the full proofs zip (md5 c75b6581… and 390ad97f…, matching `vdW_HJ_master_2026-12-06.pdf` and `vdW_HJ_proofs_2026-12-06.zip`).
+
 **Check the proofs in your browser:** https://tridentintelfree.github.io/RNG-coherence-monitor-/proofs/
 
 **Correction (5 Dec 2026):** W(8,3) > 533 is valid but not a record — L. Amaru published W(8,3) > 534 on

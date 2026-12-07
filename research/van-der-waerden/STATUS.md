@@ -1,5 +1,7 @@
 # Status — 5 December 2026 (read this first when resuming)
 
+**Published (7 Dec 2026 check):** W(r,3) paper doi:10.5281/zenodo.24853406; twisted cubic blocks doi:10.5281/zenodo.24872105; master compendium (24 bounds, all proofs) doi:10.5281/zenodo.24899245 — file checksums verified against the local build.
+
 ## Records held (best known as of 5 Dec 2026)
 
 | colours | ours | previous best | found by |

@@ -1,7 +1,10 @@
 # Papers and proofs: index
 
 John Bowen Horton (Jay), with Claude (Anthropic) as research assistant. Every claim below has a certificate
-and a checker in this folder. Status as of 5 December 2026.
+and a checker in this folder. Status as of 7 December 2026.
+
+**Master record (everything below in one PDF + proofs zip):** Horton, J. B. (2026). *Twin moves, twisted blocks and their consequences: 24 new lower bounds for van der Waerden and Hales–Jewett numbers* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24899245 — master PDF plus the full proofs zip (md5 c75b6581… and 390ad97f…, matching `vdW_HJ_master_2026-12-06.pdf` and `vdW_HJ_proofs_2026-12-06.zip`).
+
 
 ## 1. Three-term progressions, many colours: W(r,3)
 
