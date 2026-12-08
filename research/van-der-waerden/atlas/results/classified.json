@@ -1,0 +1,262 @@
+[
+ {
+  "k": 8,
+  "q": 9,
+  "factors": "3\u00b73",
+  "sym": 1,
+  "units": 6,
+  "type": "tiny (q<=20)",
+  "anomaly": false,
+  "block": "022211100"
+ },
+ {
+  "k": 8,
+  "q": 11,
+  "factors": "11",
+  "sym": 1,
+  "units": 10,
+  "type": "tiny (q<=20)",
+  "anomaly": false,
+  "block": "01221210000"
+ },
+ {
+  "k": 8,
+  "q": 13,
+  "factors": "13",
+  "sym": 1,
+  "units": 12,
+  "type": "family: M=1, p=13, index mod 3",
+  "anomaly": false,
+  "block": "0212210121000"
+ },
+ {
+  "k": 8,
+  "q": 15,
+  "factors": "3\u00b75",
+  "sym": 1,
+  "units": 8,
+  "type": "family: M=3, p=5, index mod 2",
+  "anomaly": false,
+  "block": "000212221011102"
+ },
+ {
+  "k": 8,
+  "q": 19,
+  "factors": "19",
+  "sym": 1,
+  "units": 18,
+  "type": "family: M=1, p=19, index mod 6",
+  "anomaly": false,
+  "block": "0120112221201210000"
+ },
+ {
+  "k": 8,
+  "q": 21,
+  "factors": "3\u00b77",
+  "sym": 1,
+  "units": 12,
+  "type": "family: M=3, p=7, index mod 3",
+  "anomaly": false,
+  "block": "012101110021222210200"
+ },
+ {
+  "k": 8,
+  "q": 25,
+  "factors": "5\u00b75",
+  "sym": 1,
+  "units": 20,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0211012112012022202110000"
+ },
+ {
+  "k": 8,
+  "q": 43,
+  "factors": "43",
+  "sym": 1,
+  "units": 42,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0202110120011112120222201210212000201001121"
+ },
+ {
+  "k": 9,
+  "q": 9,
+  "factors": "3\u00b73",
+  "sym": 1,
+  "units": 6,
+  "type": "tiny (q<=20)",
+  "anomaly": false,
+  "block": "022211100"
+ },
+ {
+  "k": 9,
+  "q": 11,
+  "factors": "11",
+  "sym": 1,
+  "units": 10,
+  "type": "tiny (q<=20)",
+  "anomaly": false,
+  "block": "01122210000"
+ },
+ {
+  "k": 9,
+  "q": 13,
+  "factors": "13",
+  "sym": 1,
+  "units": 12,
+  "type": "family: M=1, p=13, index mod 3",
+  "anomaly": false,
+  "block": "0211221000000"
+ },
+ {
+  "k": 9,
+  "q": 15,
+  "factors": "3\u00b75",
+  "sym": 1,
+  "units": 8,
+  "type": "family: M=3, p=5, index mod 2",
+  "anomaly": false,
+  "block": "002021211121020"
+ },
+ {
+  "k": 9,
+  "q": 17,
+  "factors": "17",
+  "sym": 1,
+  "units": 16,
+  "type": "tiny (q<=20)",
+  "anomaly": false,
+  "block": "01201221212100000"
+ },
+ {
+  "k": 9,
+  "q": 19,
+  "factors": "19",
+  "sym": 1,
+  "units": 18,
+  "type": "family: M=1, p=19, index mod 3",
+  "anomaly": false,
+  "block": "0212121120021000000"
+ },
+ {
+  "k": 9,
+  "q": 21,
+  "factors": "3\u00b77",
+  "sym": 1,
+  "units": 12,
+  "type": "family: M=3, p=7, index mod 3",
+  "anomaly": false,
+  "block": "010222220211111210000"
+ },
+ {
+  "k": 9,
+  "q": 23,
+  "factors": "23",
+  "sym": 1,
+  "units": 22,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "02121221021110021000000"
+ },
+ {
+  "k": 9,
+  "q": 25,
+  "factors": "5\u00b75",
+  "sym": 1,
+  "units": 20,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0212122102111220021000000"
+ },
+ {
+  "k": 9,
+  "q": 29,
+  "factors": "29",
+  "sym": 1,
+  "units": 28,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "02121112201122212100021000000"
+ },
+ {
+  "k": 9,
+  "q": 31,
+  "factors": "31",
+  "sym": 1,
+  "units": 30,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0212201111121202112200021000000"
+ },
+ {
+  "k": 9,
+  "q": 33,
+  "factors": "3\u00b711",
+  "sym": 1,
+  "units": 20,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "022210121101000212022121110201002"
+ },
+ {
+  "k": 9,
+  "q": 35,
+  "factors": "5\u00b77",
+  "sym": 1,
+  "units": 24,
+  "type": "family: M=5, p=7, index mod 2",
+  "anomaly": false,
+  "block": "02121201222012221120111100021000000"
+ },
+ {
+  "k": 9,
+  "q": 37,
+  "factors": "37",
+  "sym": 1,
+  "units": 36,
+  "type": "family: M=1, p=37, index mod 3",
+  "anomaly": false,
+  "block": "0210222111101012120212222100021000000"
+ },
+ {
+  "k": 9,
+  "q": 41,
+  "factors": "41",
+  "sym": 1,
+  "units": 40,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "02101220120112121021110122222100021000000"
+ },
+ {
+  "k": 9,
+  "q": 43,
+  "factors": "43",
+  "sym": 1,
+  "units": 42,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0212111010212222100211210212212100021000000"
+ },
+ {
+  "k": 9,
+  "q": 47,
+  "factors": "47",
+  "sym": 1,
+  "units": 46,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "00122000112111102212010001221101220221222010020"
+ },
+ {
+  "k": 9,
+  "q": 49,
+  "factors": "7\u00b77",
+  "sym": 1,
+  "units": 42,
+  "type": "not explained by twisted power-residue families",
+  "anomaly": true,
+  "block": "0022212201202110210111021012220000210010102121120"
+ }
+]
