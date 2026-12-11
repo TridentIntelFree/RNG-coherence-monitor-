@@ -21,7 +21,7 @@ jobs:
   search:
     needs: plan
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 130
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -33,10 +33,10 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install python-sat
-      - name: Search (up to 5h40)
+      - name: Search one piece (up to 2h)
         run: |
           mkdir -p results
-          python farm/engine.py "${{ matrix.job }}" 20400 || true
+          python farm/engine.py "${{ matrix.job }}" 7000 || true
           test -f "results/${{ matrix.job }}.json" || echo "{\"id\":\"${{ matrix.job }}\",\"status\":\"undecided\",\"note\":\"engine stopped without a result\"}" > "results/${{ matrix.job }}.json"
       - uses: actions/upload-artifact@v4
         with:

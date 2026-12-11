@@ -18,7 +18,7 @@ def group(moduli):
     neg = lambda a: tuple((-x) % m for x, m in zip(a, moduli))
     return els, add, neg
 
-def build(job, use_cap=False):
+def build(job, use_cap=False, use_order=False):
     k = job.get('colours', 4); nb = job['blocks']; G, add, neg = group(job['group']); m = len(G)
     gi = {g: i for i, g in enumerate(G)}; nex = job['extras']
     V = [(b, i) for b in range(nb) for i in range(m)] + [('x', e) for e in range(nex)]
@@ -59,6 +59,23 @@ def build(job, use_cap=False):
                 lits = [X(kk, c) for kk in inc[u]]
                 enc = CardEnc.atmost(lits=lits, bound=cap, vpool=pool, encoding=EncType.seqcounter)
                 cl.extend(enc.clauses)
+    # trick: free points are interchangeable, so require their edges to point 0 to be in non-decreasing colour order
+    if use_order and nex > 1:
+        xs = [u for u in range(n) if V[u][0] == 'x']
+        for e, f in zip(xs, xs[1:]):
+            ke, kf = key(0, e), key(0, f)
+            for c1 in range(k):
+                for c2 in range(c1):
+                    cl.append([-X(ke, c1), -X(kf, c2)])
+    # trick: cube and conquer. Fix the colours of a few edge classes; each of the k^m settings is its own job,
+    # and the shape is impossible only if every piece is.
+    cube = job.get('cube')
+    if cube:
+        start = 0 if job.get('forbid') else 1
+        ck = [kk for kk in keys if kk[0] == 'b'][start:start + cube['m']]
+        idx = cube['index']
+        for kk in ck:
+            cl.append([X(kk, idx % k)]); idx //= k
     # trick: colours are interchangeable when nothing singles one out, so fix the first class's colour
     if not forbid and job.get('symbreak', True): cl.append([X(keys[0], 0)])
     return n, k, E, X, cl, len(keys), pool.top
@@ -91,16 +108,17 @@ def main():
     job = next(j for j in jobs if j['id'] == jid)
     os.makedirs('results', exist_ok=True); t0 = time.time()
     # the race: different solvers, with and without the degree cap; first definite answer wins
-    entrants = job.get('entrants', [['cadical195', False], ['glucose4', False], ['maplechrono', False], ['cadical195', True]])
+    entrants = [e + [False] * (3 - len(e)) for e in job.get('entrants', [['cadical195', False, False], ['glucose4', False, True], ['maplechrono', False, False], ['cadical195', True, True]])]
     built = {}
-    for _, cap in entrants:
-        if cap not in built: built[cap] = build(job, cap)
-    n, k, E, X, cl, nclass, nvar = built[False] if False in built else built[True]
+    for _, cap, order in entrants:
+        if (cap, order) not in built: built[(cap, order)] = build(job, cap, order)
+    n, k, E, X, cl, nclass, nvar = next(iter(built.values()))
     info = dict(id=jid, n=n, colours=k, classes=nclass, clauses=len(cl), build_s=round(time.time() - t0, 1))
     print(json.dumps(info), flush=True)
     q = mp.Queue(); procs = []
-    for name, cap in entrants:
-        p = mp.Process(target=run_solver, args=(name + ('+cap' if cap else ''), built[cap][4], q)); p.start(); procs.append(p)
+    for name, cap, order in entrants:
+        tag = name + ('+cap' if cap else '') + ('+order' if order else '')
+        p = mp.Process(target=run_solver, args=(tag, built[(cap, order)][4], q)); p.start(); procs.append(p)
     res = None; deadline = time.time() + budget; errors = []
     while time.time() < deadline and any(p.is_alive() for p in procs) or not q.empty():
         try:
@@ -114,7 +132,7 @@ def main():
     if res is None: info['status'] = 'undecided'; info['errors'] = errors
     elif res[1] is False: info.update(status='impossible', solver=res[0])
     else:
-        b = built[res[0].endswith('+cap')]; E, X = b[2], b[3]
+        b = built[('+cap' in res[0], '+order' in res[0])]; E, X = b[2], b[3]
         mset = set(x for x in res[2] if x > 0)
         col = [[0] * n for _ in range(n)]
         for (u, v), kk in E.items():

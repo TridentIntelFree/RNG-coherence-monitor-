@@ -10,96 +10,903 @@
   "note": "control: rebuilds a valid K50"
  },
  {
-  "id": "control-4x12-Z12",
-  "blocks": 4,
-  "group": [
-   12
-  ],
-  "extras": 0,
-  "note": "control: impossible (order-3 elements)"
- },
- {
-  "id": "r4-3x17-Z17",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
    17
   ],
   "extras": 0,
-  "note": "three blocks of 17, no free points"
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece00",
+  "cube": {
+   "m": 3,
+   "index": 0
+  }
  },
  {
-  "id": "r4-3x16+3-Z4xZ4",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   4,
-   4
+   17
   ],
-  "extras": 3,
-  "note": "Chung's group, 3 free points"
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece01",
+  "cube": {
+   "m": 3,
+   "index": 1
+  }
  },
  {
-  "id": "r4-3x16+3-Z4xZ4-chungpattern",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   4,
-   4
+   17
   ],
-  "extras": 3,
-  "forbid": [
-   [
-    3
-   ],
-   [
-    0
-   ],
-   [
-    2
-   ]
-  ],
-  "note": "each block misses a different colour (the record's pattern)"
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece02",
+  "cube": {
+   "m": 3,
+   "index": 2
+  }
  },
  {
-  "id": "r4-3x16+3-Z16",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   16
+   17
   ],
-  "extras": 3,
-  "note": "cyclic group of 16"
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece03",
+  "cube": {
+   "m": 3,
+   "index": 3
+  }
  },
  {
-  "id": "r4-3x16+3-Z2xZ8",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   2,
-   8
+   17
   ],
-  "extras": 3
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece04",
+  "cube": {
+   "m": 3,
+   "index": 4
+  }
  },
  {
-  "id": "r4-3x16+3-Z2xZ2xZ4",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   2,
-   2,
-   4
+   17
   ],
-  "extras": 3
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece05",
+  "cube": {
+   "m": 3,
+   "index": 5
+  }
  },
  {
-  "id": "r4-3x16+3-Z2^4",
+  "shape": "r4-3x17-Z17",
   "blocks": 3,
   "group": [
-   2,
-   2,
-   2,
-   2
+   17
   ],
-  "extras": 3,
-  "note": "the group of the classic K16 colouring"
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece06",
+  "cube": {
+   "m": 3,
+   "index": 6
+  }
  },
  {
-  "id": "r4-4x11+7-Z11-balanced",
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece07",
+  "cube": {
+   "m": 3,
+   "index": 7
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece08",
+  "cube": {
+   "m": 3,
+   "index": 8
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece09",
+  "cube": {
+   "m": 3,
+   "index": 9
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece10",
+  "cube": {
+   "m": 3,
+   "index": 10
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece11",
+  "cube": {
+   "m": 3,
+   "index": 11
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece12",
+  "cube": {
+   "m": 3,
+   "index": 12
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece13",
+  "cube": {
+   "m": 3,
+   "index": 13
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece14",
+  "cube": {
+   "m": 3,
+   "index": 14
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece15",
+  "cube": {
+   "m": 3,
+   "index": 15
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece16",
+  "cube": {
+   "m": 3,
+   "index": 16
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece17",
+  "cube": {
+   "m": 3,
+   "index": 17
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece18",
+  "cube": {
+   "m": 3,
+   "index": 18
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece19",
+  "cube": {
+   "m": 3,
+   "index": 19
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece20",
+  "cube": {
+   "m": 3,
+   "index": 20
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece21",
+  "cube": {
+   "m": 3,
+   "index": 21
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece22",
+  "cube": {
+   "m": 3,
+   "index": 22
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece23",
+  "cube": {
+   "m": 3,
+   "index": 23
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece24",
+  "cube": {
+   "m": 3,
+   "index": 24
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece25",
+  "cube": {
+   "m": 3,
+   "index": 25
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece26",
+  "cube": {
+   "m": 3,
+   "index": 26
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece27",
+  "cube": {
+   "m": 3,
+   "index": 27
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece28",
+  "cube": {
+   "m": 3,
+   "index": 28
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece29",
+  "cube": {
+   "m": 3,
+   "index": 29
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece30",
+  "cube": {
+   "m": 3,
+   "index": 30
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece31",
+  "cube": {
+   "m": 3,
+   "index": 31
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece32",
+  "cube": {
+   "m": 3,
+   "index": 32
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece33",
+  "cube": {
+   "m": 3,
+   "index": 33
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece34",
+  "cube": {
+   "m": 3,
+   "index": 34
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece35",
+  "cube": {
+   "m": 3,
+   "index": 35
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece36",
+  "cube": {
+   "m": 3,
+   "index": 36
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece37",
+  "cube": {
+   "m": 3,
+   "index": 37
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece38",
+  "cube": {
+   "m": 3,
+   "index": 38
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece39",
+  "cube": {
+   "m": 3,
+   "index": 39
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece40",
+  "cube": {
+   "m": 3,
+   "index": 40
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece41",
+  "cube": {
+   "m": 3,
+   "index": 41
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece42",
+  "cube": {
+   "m": 3,
+   "index": 42
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece43",
+  "cube": {
+   "m": 3,
+   "index": 43
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece44",
+  "cube": {
+   "m": 3,
+   "index": 44
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece45",
+  "cube": {
+   "m": 3,
+   "index": 45
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece46",
+  "cube": {
+   "m": 3,
+   "index": 46
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece47",
+  "cube": {
+   "m": 3,
+   "index": 47
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece48",
+  "cube": {
+   "m": 3,
+   "index": 48
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece49",
+  "cube": {
+   "m": 3,
+   "index": 49
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece50",
+  "cube": {
+   "m": 3,
+   "index": 50
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece51",
+  "cube": {
+   "m": 3,
+   "index": 51
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece52",
+  "cube": {
+   "m": 3,
+   "index": 52
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece53",
+  "cube": {
+   "m": 3,
+   "index": 53
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece54",
+  "cube": {
+   "m": 3,
+   "index": 54
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece55",
+  "cube": {
+   "m": 3,
+   "index": 55
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece56",
+  "cube": {
+   "m": 3,
+   "index": 56
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece57",
+  "cube": {
+   "m": 3,
+   "index": 57
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece58",
+  "cube": {
+   "m": 3,
+   "index": 58
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece59",
+  "cube": {
+   "m": 3,
+   "index": 59
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece60",
+  "cube": {
+   "m": 3,
+   "index": 60
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece61",
+  "cube": {
+   "m": 3,
+   "index": 61
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece62",
+  "cube": {
+   "m": 3,
+   "index": 62
+  }
+ },
+ {
+  "shape": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17",
+  "id": "r4-3x17-Z17-piece63",
+  "cube": {
+   "m": 3,
+   "index": 63
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
   "blocks": 4,
   "group": [
    11
@@ -119,91 +926,1775 @@
     3
    ]
   ],
-  "note": "Horton balanced design: every block misses a different colour"
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece00",
+  "cube": {
+   "m": 3,
+   "index": 0
+  }
  },
  {
-  "id": "r4-4x11+7-Z11",
+  "shape": "r4-4x11+7-Z11-balanced",
   "blocks": 4,
   "group": [
    11
   ],
   "extras": 7,
-  "note": "4 blocks of 11, no balance rule"
- },
- {
-  "id": "r4-3x14+9-Z14",
-  "blocks": 3,
-  "group": [
-   14
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
   ],
-  "extras": 9
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece01",
+  "cube": {
+   "m": 3,
+   "index": 1
+  }
  },
  {
-  "id": "r4-3x13+12-Z13",
-  "blocks": 3,
-  "group": [
-   13
-  ],
-  "extras": 12
- },
- {
-  "id": "r4-4x10+11-Z10",
+  "shape": "r4-4x11+7-Z11-balanced",
   "blocks": 4,
   "group": [
-   10
+   11
   ],
-  "extras": 11
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece02",
+  "cube": {
+   "m": 3,
+   "index": 2
+  }
  },
  {
-  "id": "r4-5x10+1-Z10",
-  "blocks": 5,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   10
+   11
   ],
-  "extras": 1
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece03",
+  "cube": {
+   "m": 3,
+   "index": 3
+  }
  },
  {
-  "id": "r4-2x25+1-Z25",
-  "blocks": 2,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   25
+   11
   ],
-  "extras": 1
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece04",
+  "cube": {
+   "m": 3,
+   "index": 4
+  }
  },
  {
-  "id": "r4-2x25+1-Z5xZ5",
-  "blocks": 2,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   5,
-   5
+   11
   ],
-  "extras": 1
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece05",
+  "cube": {
+   "m": 3,
+   "index": 5
+  }
  },
  {
-  "id": "r4-6x8+3-Z8",
-  "blocks": 6,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   8
+   11
   ],
-  "extras": 3
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece06",
+  "cube": {
+   "m": 3,
+   "index": 6
+  }
  },
  {
-  "id": "r4-6x8+3-Z2xZ4",
-  "blocks": 6,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   2,
-   4
+   11
   ],
-  "extras": 3
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece07",
+  "cube": {
+   "m": 3,
+   "index": 7
+  }
  },
  {
-  "id": "r4-2x16+19-Z4xZ4",
-  "blocks": 2,
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
   "group": [
-   4,
-   4
+   11
   ],
-  "extras": 19,
-  "note": "mostly free: closest to plain brute force"
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece08",
+  "cube": {
+   "m": 3,
+   "index": 8
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece09",
+  "cube": {
+   "m": 3,
+   "index": 9
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece10",
+  "cube": {
+   "m": 3,
+   "index": 10
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece11",
+  "cube": {
+   "m": 3,
+   "index": 11
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece12",
+  "cube": {
+   "m": 3,
+   "index": 12
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece13",
+  "cube": {
+   "m": 3,
+   "index": 13
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece14",
+  "cube": {
+   "m": 3,
+   "index": 14
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece15",
+  "cube": {
+   "m": 3,
+   "index": 15
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece16",
+  "cube": {
+   "m": 3,
+   "index": 16
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece17",
+  "cube": {
+   "m": 3,
+   "index": 17
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece18",
+  "cube": {
+   "m": 3,
+   "index": 18
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece19",
+  "cube": {
+   "m": 3,
+   "index": 19
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece20",
+  "cube": {
+   "m": 3,
+   "index": 20
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece21",
+  "cube": {
+   "m": 3,
+   "index": 21
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece22",
+  "cube": {
+   "m": 3,
+   "index": 22
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece23",
+  "cube": {
+   "m": 3,
+   "index": 23
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece24",
+  "cube": {
+   "m": 3,
+   "index": 24
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece25",
+  "cube": {
+   "m": 3,
+   "index": 25
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece26",
+  "cube": {
+   "m": 3,
+   "index": 26
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece27",
+  "cube": {
+   "m": 3,
+   "index": 27
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece28",
+  "cube": {
+   "m": 3,
+   "index": 28
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece29",
+  "cube": {
+   "m": 3,
+   "index": 29
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece30",
+  "cube": {
+   "m": 3,
+   "index": 30
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece31",
+  "cube": {
+   "m": 3,
+   "index": 31
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece32",
+  "cube": {
+   "m": 3,
+   "index": 32
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece33",
+  "cube": {
+   "m": 3,
+   "index": 33
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece34",
+  "cube": {
+   "m": 3,
+   "index": 34
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece35",
+  "cube": {
+   "m": 3,
+   "index": 35
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece36",
+  "cube": {
+   "m": 3,
+   "index": 36
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece37",
+  "cube": {
+   "m": 3,
+   "index": 37
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece38",
+  "cube": {
+   "m": 3,
+   "index": 38
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece39",
+  "cube": {
+   "m": 3,
+   "index": 39
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece40",
+  "cube": {
+   "m": 3,
+   "index": 40
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece41",
+  "cube": {
+   "m": 3,
+   "index": 41
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece42",
+  "cube": {
+   "m": 3,
+   "index": 42
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece43",
+  "cube": {
+   "m": 3,
+   "index": 43
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece44",
+  "cube": {
+   "m": 3,
+   "index": 44
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece45",
+  "cube": {
+   "m": 3,
+   "index": 45
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece46",
+  "cube": {
+   "m": 3,
+   "index": 46
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece47",
+  "cube": {
+   "m": 3,
+   "index": 47
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece48",
+  "cube": {
+   "m": 3,
+   "index": 48
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece49",
+  "cube": {
+   "m": 3,
+   "index": 49
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece50",
+  "cube": {
+   "m": 3,
+   "index": 50
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece51",
+  "cube": {
+   "m": 3,
+   "index": 51
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece52",
+  "cube": {
+   "m": 3,
+   "index": 52
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece53",
+  "cube": {
+   "m": 3,
+   "index": 53
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece54",
+  "cube": {
+   "m": 3,
+   "index": 54
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece55",
+  "cube": {
+   "m": 3,
+   "index": 55
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece56",
+  "cube": {
+   "m": 3,
+   "index": 56
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece57",
+  "cube": {
+   "m": 3,
+   "index": 57
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece58",
+  "cube": {
+   "m": 3,
+   "index": 58
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece59",
+  "cube": {
+   "m": 3,
+   "index": 59
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece60",
+  "cube": {
+   "m": 3,
+   "index": 60
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece61",
+  "cube": {
+   "m": 3,
+   "index": 61
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece62",
+  "cube": {
+   "m": 3,
+   "index": 62
+  }
+ },
+ {
+  "shape": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design",
+  "id": "r4-4x11+7-Z11-balanced-piece63",
+  "cube": {
+   "m": 3,
+   "index": 63
+  }
  }
 ]

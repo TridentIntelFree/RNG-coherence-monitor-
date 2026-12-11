@@ -14,7 +14,7 @@ One would prove the four-colour triangle Ramsey number R(3,3,3,3) is at least 52
    `impossible` means a solver proved no colouring of that shape exists. `undecided` means time ran out.
 
 **Run it.** Edit `jobs.json` (or the engine) and push to the `search-farm` branch; each push starts a batch.
-Each job gets up to about 5 hours 40 minutes. Results land in `farm/results/RESULTS.md`.
+Each job gets up to 2 hours. Hard shapes are split into 64 pieces (cube and conquer); a shape is impossible only if every piece is. Batch 1 results are kept in `results/batch1`. Results land in `farm/results/RESULTS.md`.
 
 Locally: `pip install python-sat`, then `python farm/engine.py <job-id> <seconds>`.
 
