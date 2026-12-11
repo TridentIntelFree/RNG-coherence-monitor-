@@ -1,0 +1,11 @@
+{
+ "id": "control-4x12-Z12",
+ "n": 48,
+ "colours": 4,
+ "classes": 96,
+ "clauses": 6337,
+ "build_s": 0.1,
+ "seconds": 0.2,
+ "status": "impossible",
+ "solver": "glucose4"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "r4-4x11+7-Z11-balanced",
+ "n": 51,
+ "colours": 4,
+ "classes": 415,
+ "clauses": 37985,
+ "build_s": 0.2,
+ "seconds": 20401.1,
+ "status": "undecided",
+ "errors": []
+}

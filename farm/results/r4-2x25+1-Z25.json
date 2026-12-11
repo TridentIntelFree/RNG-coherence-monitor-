@@ -1,0 +1,11 @@
+{
+ "id": "r4-2x25+1-Z25",
+ "n": 51,
+ "colours": 4,
+ "classes": 99,
+ "clauses": 8402,
+ "build_s": 0.1,
+ "seconds": 198.6,
+ "status": "impossible",
+ "solver": "cadical195"
+}

@@ -1,0 +1,11 @@
+{
+ "id": "r4-2x25+1-Z5xZ5",
+ "n": 51,
+ "colours": 4,
+ "classes": 99,
+ "clauses": 8362,
+ "build_s": 0.2,
+ "seconds": 1736.9,
+ "status": "impossible",
+ "solver": "maplechrono"
+}
