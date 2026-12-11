@@ -1,0 +1,209 @@
+[
+ {
+  "id": "control-3x16+2-Z4xZ4",
+  "blocks": 3,
+  "group": [
+   4,
+   4
+  ],
+  "extras": 2,
+  "note": "control: rebuilds a valid K50"
+ },
+ {
+  "id": "control-4x12-Z12",
+  "blocks": 4,
+  "group": [
+   12
+  ],
+  "extras": 0,
+  "note": "control: impossible (order-3 elements)"
+ },
+ {
+  "id": "r4-3x17-Z17",
+  "blocks": 3,
+  "group": [
+   17
+  ],
+  "extras": 0,
+  "note": "three blocks of 17, no free points"
+ },
+ {
+  "id": "r4-3x16+3-Z4xZ4",
+  "blocks": 3,
+  "group": [
+   4,
+   4
+  ],
+  "extras": 3,
+  "note": "Chung's group, 3 free points"
+ },
+ {
+  "id": "r4-3x16+3-Z4xZ4-chungpattern",
+  "blocks": 3,
+  "group": [
+   4,
+   4
+  ],
+  "extras": 3,
+  "forbid": [
+   [
+    3
+   ],
+   [
+    0
+   ],
+   [
+    2
+   ]
+  ],
+  "note": "each block misses a different colour (the record's pattern)"
+ },
+ {
+  "id": "r4-3x16+3-Z16",
+  "blocks": 3,
+  "group": [
+   16
+  ],
+  "extras": 3,
+  "note": "cyclic group of 16"
+ },
+ {
+  "id": "r4-3x16+3-Z2xZ8",
+  "blocks": 3,
+  "group": [
+   2,
+   8
+  ],
+  "extras": 3
+ },
+ {
+  "id": "r4-3x16+3-Z2xZ2xZ4",
+  "blocks": 3,
+  "group": [
+   2,
+   2,
+   4
+  ],
+  "extras": 3
+ },
+ {
+  "id": "r4-3x16+3-Z2^4",
+  "blocks": 3,
+  "group": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "extras": 3,
+  "note": "the group of the classic K16 colouring"
+ },
+ {
+  "id": "r4-4x11+7-Z11-balanced",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "forbid": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "note": "Horton balanced design: every block misses a different colour"
+ },
+ {
+  "id": "r4-4x11+7-Z11",
+  "blocks": 4,
+  "group": [
+   11
+  ],
+  "extras": 7,
+  "note": "4 blocks of 11, no balance rule"
+ },
+ {
+  "id": "r4-3x14+9-Z14",
+  "blocks": 3,
+  "group": [
+   14
+  ],
+  "extras": 9
+ },
+ {
+  "id": "r4-3x13+12-Z13",
+  "blocks": 3,
+  "group": [
+   13
+  ],
+  "extras": 12
+ },
+ {
+  "id": "r4-4x10+11-Z10",
+  "blocks": 4,
+  "group": [
+   10
+  ],
+  "extras": 11
+ },
+ {
+  "id": "r4-5x10+1-Z10",
+  "blocks": 5,
+  "group": [
+   10
+  ],
+  "extras": 1
+ },
+ {
+  "id": "r4-2x25+1-Z25",
+  "blocks": 2,
+  "group": [
+   25
+  ],
+  "extras": 1
+ },
+ {
+  "id": "r4-2x25+1-Z5xZ5",
+  "blocks": 2,
+  "group": [
+   5,
+   5
+  ],
+  "extras": 1
+ },
+ {
+  "id": "r4-6x8+3-Z8",
+  "blocks": 6,
+  "group": [
+   8
+  ],
+  "extras": 3
+ },
+ {
+  "id": "r4-6x8+3-Z2xZ4",
+  "blocks": 6,
+  "group": [
+   2,
+   4
+  ],
+  "extras": 3
+ },
+ {
+  "id": "r4-2x16+19-Z4xZ4",
+  "blocks": 2,
+  "group": [
+   4,
+   4
+  ],
+  "extras": 19,
+  "note": "mostly free: closest to plain brute force"
+ }
+]

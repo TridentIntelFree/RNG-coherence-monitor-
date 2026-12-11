@@ -1,0 +1,63 @@
+name: search-farm
+on:
+  push:
+    branches: [search-farm]
+    paths: ['farm/jobs.json', 'farm/engine.py', '.github/workflows/search-farm.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: search-farm
+  cancel-in-progress: false
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: echo "ids=$(jq -c '[.[].id]' farm/jobs.json)" >> "$GITHUB_OUTPUT"
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        job: ${{ fromJson(needs.plan.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install python-sat
+      - name: Search (up to 5h40)
+        run: |
+          mkdir -p results
+          python farm/engine.py "${{ matrix.job }}" 20400 || true
+          test -f "results/${{ matrix.job }}.json" || echo "{\"id\":\"${{ matrix.job }}\",\"status\":\"undecided\",\"note\":\"engine stopped without a result\"}" > "results/${{ matrix.job }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: result-${{ strategy.job-index }}
+          path: results/
+  collect:
+    needs: search
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: result-*
+          merge-multiple: true
+          path: farm/results
+      - run: python farm/collect.py >> "$GITHUB_STEP_SUMMARY"
+      - name: Save results to the branch
+        run: |
+          git config user.name "search-farm"
+          git config user.email "search-farm@users.noreply.github.com"
+          git add farm/results
+          git commit -m "Search farm results [skip ci]" || exit 0
+          git pull --rebase origin search-farm && git push origin HEAD:search-farm
