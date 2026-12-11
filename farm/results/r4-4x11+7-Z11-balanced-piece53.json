@@ -1,0 +1,11 @@
+{
+ "id": "r4-4x11+7-Z11-balanced-piece53",
+ "n": 51,
+ "colours": 4,
+ "classes": 415,
+ "clauses": 37988,
+ "build_s": 0.3,
+ "seconds": 0.4,
+ "status": "impossible",
+ "solver": "glucose4+order"
+}

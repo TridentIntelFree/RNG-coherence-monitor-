@@ -1,0 +1,12 @@
+{
+ "id": "control-3x16+2-Z4xZ4",
+ "n": 50,
+ "colours": 4,
+ "classes": 172,
+ "clauses": 14577,
+ "build_s": 0.1,
+ "seconds": 29.0,
+ "status": "FOUND",
+ "solver": "cadical195",
+ "check": "no monochromatic triangle"
+}

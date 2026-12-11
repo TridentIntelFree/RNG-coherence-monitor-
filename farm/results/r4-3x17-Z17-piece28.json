@@ -1,0 +1,11 @@
+{
+ "id": "r4-3x17-Z17-piece28",
+ "n": 51,
+ "colours": 4,
+ "classes": 75,
+ "clauses": 5237,
+ "build_s": 0.2,
+ "seconds": 0.2,
+ "status": "impossible",
+ "solver": "cadical195"
+}
