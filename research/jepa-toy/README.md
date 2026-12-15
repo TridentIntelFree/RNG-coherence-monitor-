@@ -24,3 +24,31 @@ readout over the learned summaries, on a subtler surprise where prediction error
 
 Run: `pip install torch numpy; python toy_jepa.py 0` (all four models, ~4 min on 2 CPU cores);
 `ONLY=flat,nested python toy_jepa.py 1 2` for the seed check.
+
+## v2: harder world, flybrain as a readout (15 Dec 2026, ~01:30) — `jepa_v2.py`
+
+World: two balls (bright and dim) with gravity in a 24×24 box, bouncing off walls **and each other**.
+Readout: a small learned network (same for every model). A straight-line readout failed even on raw pixels here.
+Runs: flat 2–3 seeds, nested 2 seeds (stopped early for time; the pattern was consistent).
+
+| error after N steps (px) | 1 | 4 | 8 | 16 | 24 | 32 | 48 |
+|---|---|---|---|---|---|---|---|
+| flat JEPA | 2.09 | 3.71 | 6.08 | 8.74 | 10.14 | 11.16 | 13.90 |
+| **nested (ouroboric)** | **1.71** | **2.89** | **4.15** | **6.02** | **7.06** | **8.48** | **9.75** |
+| stay put (true positions) | 0.61 | 2.39 | 4.60 | 7.63 | 8.75 | 8.93 | 8.15 |
+
+Nested beats flat at every horizon (about 30% less error from 16 steps on). Flat never beats "stay put"; nested
+beats it from 8 to 32 steps. (The ~1.7 px readout error is why stay put wins at 1–4 steps: it uses the true positions.)
+
+Surprises at step 20 (AUC, 0.5 = chance; flat / nested):
+| event | raw prediction error | fly: mushroom body | fly: ring | raw + fly |
+|---|---|---|---|---|
+| gravity flips | 0.59 / 0.63 | 0.50 / 0.48 | 0.51 / 0.51 | 0.56 / 0.56 |
+| ball speeds up | 0.80 / 0.80 | 0.70 / 0.69 | 0.46 / 0.47 | 0.79 / 0.78 |
+| third ball | 0.83 / 0.82 | 0.57 / 0.56 | 0.39 / 0.25 | 0.68 / 0.59 |
+
+Flybrain readout of the error stream, as wired: the mushroom body picks up a real signal from the *pattern* of errors
+alone (0.69–0.70 on the speed-up, with error size divided out by its gain control), but raw error size carries more,
+and adding the fly diluted it. The ring was wired to the two directions normal errors vary most; new events push
+errors in new directions, so it was looking the wrong way (below chance on the third ball). Both are wiring choices,
+not verdicts on the circuit.
