@@ -1,0 +1,30 @@
+base: 103474 bits; equals verified certificate van-der-waerden-2-10-lower-103475.txt: True
+level 0: q = 11497, colours below 3 -> 4; (a) no 10-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 9 passes: False
+level 1: q = 111, colours below 4 -> 6; (a) no 10-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 9 passes: False
+generator output, first 3 rows, equals the composed tables: True
+length 132,050,104,269 integers -> W >= 132,050,104,270   OVERALL: PASS
+== van-der-waerden-4-11-lower-12859645949
+base: 193941 bits; equals verified certificate van-der-waerden-2-11-lower-193942.txt: True
+level 0: q = 1087, colours below 3 -> 3; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+level 1: q = 61, colours below 3 -> 4; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+generator output, first 3 rows, equals the composed tables: True
+length 12,859,645,948 integers -> W >= 12,859,645,949   OVERALL: PASS
+== van-der-waerden-5-11-lower-229154674517
+base: 193941 bits; equals verified certificate van-der-waerden-2-11-lower-193942.txt: True
+level 0: q = 1087, colours below 3 -> 3; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+level 1: q = 1087, colours below 3 -> 5; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+generator output, first 3 rows, equals the composed tables: True
+length 229,154,674,516 integers -> W >= 229,154,674,517   OVERALL: PASS
+== van-der-waerden-6-11-lower-13978435145477
+base: 193941 bits; equals verified certificate van-der-waerden-2-11-lower-193942.txt: True
+level 0: q = 1087, colours below 3 -> 3; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+level 1: q = 61, colours below 3 -> 4; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+level 2: q = 1087, colours below 4 -> 6; (a) no 11-AP in any colour's residues: True; (b) columns one-to-one: True; control at length 10 passes: False
+generator output, first 3 rows, equals the composed tables: True
+length 13,978,435,145,476 integers -> W >= 13,978,435,145,477   OVERALL: PASS
+
+Site checker (leaps-in-bounds has_monochromatic_ap_by_modulus) on prefixes of each generator's actual output:
+van-der-waerden-6-10 3,828,501 integers, by modulus 111: no monochromatic 10-AP
+van-der-waerden-4-11 2,652,280 integers, by modulus 61: no monochromatic 11-AP
+van-der-waerden-5-11 3,544,707 integers, by modulus 1087: no monochromatic 11-AP
+van-der-waerden-6-11 72,075,709 integers, by modulus 1087: no monochromatic 11-AP
