@@ -1,0 +1,26 @@
+Full-output check, 15 Dec 2026 (UTC):
+python3 van-der-waerden-5-10-lower-13086046370.py | sha256sum
+b84162bd701ef994253c48e727f3fe44f902873598cdb3d857458583c0440528  -
+
+python3 van-der-waerden-5-10-lower-13086046370.py | ./modcheck 1 10 126467
+total 13086046369 integers
+colour 0: 45992 residues, residue-AP test passed
+colour 1: 51741 residues, residue-AP test passed
+colour 2: 51741 residues, residue-AP test passed
+colour 3: 51739 residues, residue-AP test passed
+colour 4: 51732 residues, residue-AP test passed
+RESULT residue_test=PASS classes=2 reps: 0(len 103475) 11(len 103474)
+
+real	2m35.794s
+user	2m26.322s
+sys	0m3.822s
+
+python3 van-der-waerden-5-10-lower-13086046370.py | ./modcheck 2 10 126467 0 11
+column 0 length 103475: no monochromatic AP
+column 11 length 103474: no monochromatic AP
+
+real	0m56.929s
+user	0m51.276s
+sys	0m3.564s
+
+Control: on the 6-row prefix, ./modcheck 1 9 11 reports BAD colour 1: 9-AP mod 11 start 6 diff 4
