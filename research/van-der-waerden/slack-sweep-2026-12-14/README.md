@@ -43,3 +43,31 @@ needs p ≤ k, so p = 11 is out of its reach; the pairing {x, −x} is what make
 k = 3–11, c ≤ 24 (`res.txt`). `dp.py` stacks blocks (t base colours → ⌈ct/a⌉ colours) over the current board.
 It reproduces Kim's 97 (k = 9) and 1087 (k = 11) blocks; the five rows above are everything that beats the board.
 A SAT scan for composite 5-colour blocks at k = 10 found none for q = 13, 17, 19 (UNSAT); larger q too slow so far.
+
+## Full proof of the whole 13,086,046,369-integer colouring (14 Dec, late)
+
+`van-der-waerden-5-10-lower-13086046370.py` prints the colouring (13 GB; `--prefix ROWS` for a part). Its first
+6 rows are byte-for-byte the product checked above. Why the whole thing is valid, without checking 13 GB:
+
+1. **Differences not divisible by 11.** Position x = 11y + u has colour e ≠ class(u), whatever the base colour. A
+   progression of colour e would have every member's class different from e, i.e. miss class e mod 11, which no
+   10-term progression mod 11 does. This holds for any base colouring.
+2. **Differences divisible by 11.** The progression stays in one residue u; its colours are φ_{class(u)} applied to
+   a 10-term progression of the base, and φ is one-to-one, so it is monochromatic only if the base one is.
+3. **The base 4-colouring** (S. Bendkule's W(4,10) ≥ 1,189,640,580, attested on leaps-in-bounds), re-proved here:
+   its 103,474 rows are the leaps-in-bounds **verified** W(2,10) certificate `van-der-waerden-2-10-lower-103475`
+   (decoded and compared: identical). Within a row, colour = Legendre symbol mod 11,497 with 0 on the non-residue
+   side. Same two-case argument: differences not divisible by 11,497 need no 10 consecutive residues with all
+   nonzero members of one quadratic character: **0 bad windows** at length 10 (controls: 11 at length 9, 54 at 8).
+   The extra last integer (colour 2 at residue 0) is covered by that same window test, and in its column every other
+   entry is colour 0 or 1.
+
+So W(5,10) > 13,086,046,369 rests only on the window test above, the q = 11 block, and a certificate the site
+has already verified.
+
+## Composite blocks (symmetric SAT, multiplier-invariant colourings, every subgroup of order ≥ 2 or 3)
+
+* 5 colours, length 10: **no block for any q = 12–395** (all UNSAT except 148 undecided subgroup cases).
+  So q = 11 looks like the ceiling for 5-colour blocks at this length.
+* 4 colours, length 11: no block for q = 62–337 (84 undecided). Kim's 61 stands.
+* `symsat.py` recovers the known 97 (k = 9) and 111 (k = 10, our 3p) blocks in seconds, so the search works.
