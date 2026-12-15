@@ -1,0 +1,16 @@
+{
+ "id": "N777-record",
+ "N": 777,
+ "start": "record",
+ "energy": 289900.5943517,
+ "cambridge": 289900.5943517,
+ "best_published": 289900.4617807,
+ "gap_to_best_published": 0.132571,
+ "status": "no record",
+ "log_tail": [
+  "start 289900.5943517",
+  "start 289900.5943517",
+  "start 289900.5943517",
+  "start 289900.5943517"
+ ]
+}

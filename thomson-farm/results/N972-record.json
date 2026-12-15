@@ -1,0 +1,16 @@
+{
+ "id": "N972-record",
+ "N": 972,
+ "start": "record",
+ "energy": 455651.0809351,
+ "cambridge": 455651.0809351,
+ "best_published": 455651.0809351,
+ "gap_to_best_published": -0.0,
+ "status": "no record",
+ "log_tail": [
+  "start 455651.0809351",
+  "start 455651.0809351",
+  "start 455651.0809351",
+  "start 455651.0809351"
+ ]
+}

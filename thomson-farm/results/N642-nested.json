@@ -1,0 +1,16 @@
+{
+ "id": "N642-nested",
+ "N": 642,
+ "start": "nested",
+ "energy": 197097.3618709,
+ "cambridge": 197097.1993002,
+ "best_published": 197097.1993002,
+ "gap_to_best_published": 0.1625707,
+ "status": "no record",
+ "log_tail": [
+  "it 2967 t=2709s NEW BEST 197097.5070816",
+  "it 4967 t=4350s NEW BEST 197097.6574919",
+  "it 2331 t=2070s NEW BEST 197097.6423690",
+  "it 6819 t=6456s NEW BEST 197097.3618709"
+ ]
+}

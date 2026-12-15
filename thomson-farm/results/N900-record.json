@@ -1,0 +1,16 @@
+{
+ "id": "N900-record",
+ "N": 900,
+ "start": "record",
+ "energy": 390084.7556201,
+ "cambridge": 390084.7556201,
+ "best_published": 390084.7556201,
+ "gap_to_best_published": 0.0,
+ "status": "no record",
+ "log_tail": [
+  "start 390084.7556201",
+  "start 390084.7556201",
+  "start 390084.7556201",
+  "start 390084.7556201"
+ ]
+}

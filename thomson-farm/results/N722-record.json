@@ -1,0 +1,16 @@
+{
+ "id": "N722-record",
+ "N": 722,
+ "start": "record",
+ "energy": 249926.0891077,
+ "cambridge": 249926.1418749,
+ "best_published": 249926.0646954,
+ "gap_to_best_published": 0.0244123,
+ "status": "no record",
+ "log_tail": [
+  "it 17419 t=5985s NEW BEST 249926.0891077",
+  "it 8977 t=3139s NEW BEST 249926.1137631",
+  "it 11767 t=4098s NEW BEST 249926.1137631",
+  "it 13977 t=4900s NEW BEST 249926.1137631"
+ ]
+}

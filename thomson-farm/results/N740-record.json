@@ -1,0 +1,16 @@
+{
+ "id": "N740-record",
+ "N": 740,
+ "start": "record",
+ "energy": 262680.3895493,
+ "cambridge": 262680.3895493,
+ "best_published": 262680.3895493,
+ "gap_to_best_published": 0.0,
+ "status": "no record",
+ "log_tail": [
+  "start 262680.3895493",
+  "start 262680.3895493",
+  "start 262680.3895493",
+  "start 262680.3895493"
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "id": "N900-nested",
+ "N": 900,
+ "start": "nested",
+ "energy": 390085.4485119,
+ "cambridge": 390084.7556201,
+ "best_published": 390084.7556201,
+ "gap_to_best_published": 0.6928918,
+ "status": "no record",
+ "log_tail": [
+  "it 11209 t=5915s NEW BEST 390085.4485119",
+  "it 4803 t=2639s NEW BEST 390085.5147105",
+  "it 4490 t=2354s NEW BEST 390085.5423117",
+  "it 11937 t=6538s NEW BEST 390085.4519630"
+ ]
+}
