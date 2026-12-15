@@ -1,0 +1,192 @@
+{
+ "512": {
+  "cambridge": 124673.8412508,
+  "best_published": 124673.8412508,
+  "note": ""
+ },
+ "516": {
+  "cambridge": 126654.6007485,
+  "best_published": 126654.6007485,
+  "note": ""
+ },
+ "518": {
+  "cambridge": 127650.807593,
+  "best_published": 127650.807593,
+  "note": ""
+ },
+ "522": {
+  "cambridge": 129655.3224067,
+  "best_published": 129655.3224067,
+  "note": ""
+ },
+ "532": {
+  "cambridge": 134735.0572104,
+  "best_published": 134735.0572104,
+  "note": ""
+ },
+ "534": {
+  "cambridge": 135762.8145401,
+  "best_published": 135762.8145401,
+  "note": ""
+ },
+ "538": {
+  "cambridge": 137830.1360893,
+  "best_published": 137830.1360893,
+  "note": ""
+ },
+ "542": {
+  "cambridge": 139913.0793831,
+  "best_published": 139913.0793831,
+  "note": ""
+ },
+ "548": {
+  "cambridge": 143066.8793745,
+  "best_published": 143066.8793745,
+  "note": ""
+ },
+ "572": {
+  "cambridge": 156036.2192911,
+  "best_published": 156036.2192911,
+  "note": ""
+ },
+ "612": {
+  "cambridge": 178909.795249,
+  "best_published": 178909.795249,
+  "note": ""
+ },
+ "620": {
+  "cambridge": 183673.099532,
+  "best_published": 183673.099532,
+  "note": ""
+ },
+ "642": {
+  "cambridge": 197097.1993002,
+  "best_published": 197097.1993002,
+  "note": ""
+ },
+ "660": {
+  "cambridge": 208434.6132126,
+  "best_published": 208434.6132126,
+  "note": ""
+ },
+ "672": {
+  "cambridge": 216169.9939945,
+  "best_published": 216169.9939945,
+  "note": ""
+ },
+ "722": {
+  "cambridge": 249926.1418749,
+  "best_published": 249926.0646954,
+  "note": "improved in arXiv:2612.09066"
+ },
+ "732": {
+  "cambridge": 256972.4358872,
+  "best_published": 256972.4358872,
+  "note": ""
+ },
+ "739": {
+  "cambridge": 261963.5020771,
+  "best_published": 261963.5020771,
+  "note": ""
+ },
+ "740": {
+  "cambridge": 262680.3895493,
+  "best_published": 262680.3895493,
+  "note": ""
+ },
+ "743": {
+  "cambridge": 264837.4370425,
+  "best_published": 264837.3406781,
+  "note": "improved in arXiv:2612.09066"
+ },
+ "745": {
+  "cambridge": 266280.2015165,
+  "best_published": 266280.1441101,
+  "note": "improved in arXiv:2612.09066"
+ },
+ "750": {
+  "cambridge": 269904.2259635,
+  "best_published": 269904.2259635,
+  "note": ""
+ },
+ "752": {
+  "cambridge": 271360.9889196,
+  "best_published": 271360.9889196,
+  "note": ""
+ },
+ "753": {
+  "cambridge": 272090.7795424,
+  "best_published": 272090.7795424,
+  "note": ""
+ },
+ "755": {
+  "cambridge": 273553.3317336,
+  "best_published": 273553.3317336,
+  "note": ""
+ },
+ "759": {
+  "cambridge": 276490.0843822,
+  "best_published": 276490.0843822,
+  "note": ""
+ },
+ "762": {
+  "cambridge": 278703.0388867,
+  "best_published": 278703.0388867,
+  "note": ""
+ },
+ "777": {
+  "cambridge": 289900.5943517,
+  "best_published": 289900.4617807,
+  "note": "improved in arXiv:2612.09066"
+ },
+ "780": {
+  "cambridge": 292166.7658373,
+  "best_published": 292166.7658373,
+  "note": ""
+ },
+ "792": {
+  "cambridge": 301319.8733917,
+  "best_published": 301319.8733917,
+  "note": ""
+ },
+ "812": {
+  "cambridge": 316890.4580541,
+  "best_published": 316890.4580541,
+  "note": ""
+ },
+ "842": {
+  "cambridge": 340985.6576387,
+  "best_published": 340985.6576387,
+  "note": ""
+ },
+ "900": {
+  "cambridge": 390084.7556201,
+  "best_published": 390084.7556201,
+  "note": ""
+ },
+ "912": {
+  "cambridge": 400657.6137158,
+  "best_published": 400657.6100972,
+  "note": "improved in arXiv:2611.17776"
+ },
+ "920": {
+  "cambridge": 407784.8388324,
+  "best_published": 407784.8388324,
+  "note": ""
+ },
+ "932": {
+  "cambridge": 418594.23395,
+  "best_published": 418594.23395,
+  "note": ""
+ },
+ "960": {
+  "cambridge": 444368.437348,
+  "best_published": 444368.437348,
+  "note": ""
+ },
+ "972": {
+  "cambridge": 455651.0809351,
+  "best_published": 455651.0809351,
+  "note": ""
+ }
+}
