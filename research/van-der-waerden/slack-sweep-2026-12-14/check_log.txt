@@ -1,0 +1,6 @@
+14 Dec 2026 (UTC 15 Dec), product of the q=11 quintic block with the first 6 rows (68,982 integers) of
+van-der-waerden-4-10-lower-1189640580.py (S. Bendkule), 758,802 integers, 5 colours (prod5.py):
+  leaps-in-bounds has_monochromatic_ap_by_modulus(k=10, q=126467): no monochromatic AP
+  leaps-in-bounds has_monochromatic_ap_by_modulus(k=10, q=11):     no monochromatic AP
+  leaps-in-bounds has_monochromatic_ap(k=10) full brute force:     no monochromatic AP (66 s)
+  controls at k=9: modulus check rejects (colour class contains a 9-AP mod 11); brute force finds a monochromatic 9-AP
