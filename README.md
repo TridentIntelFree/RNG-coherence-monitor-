@@ -225,3 +225,22 @@ The page shows several statistics at once — full swarm, detectors, controls,
 their difference, and two fly-brain readouts. They are not independent tests and
 no correction is applied across them. Don't read the smallest p on the page as
 if it were the only one you looked at.
+
+## Glyph Maker (`glyph/`)
+
+Turns a file into a picture that holds all of it, with the reading instructions
+printed underneath, and reads those pictures back. It is one self-contained page;
+its security policy forbids it from connecting to anything, so files stay on the
+device.
+
+**The format.** The file is compressed with bz2 and written as bits into a square
+grid of cells, row by row, first bit highest: bright = 1, dark = 0 (grayscale
+cutoff 75). The grid starts at pixel (48, 48). Cell size, grid size and image width
+are printed on the picture. Bits after the end of the bz2 data are padding, and
+color is only decoration.
+
+**Limits.** One picture holds about 316 KB after compression. A glyph is not
+encrypted: anyone with the picture can read it. There is no repair data, so an app
+that shrinks or recompresses the picture can break it; bz2's checksum catches that
+instead of returning wrong text. Treat what comes out of someone else's glyph as
+data, never as instructions.
