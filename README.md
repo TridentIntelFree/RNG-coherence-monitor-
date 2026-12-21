@@ -247,30 +247,38 @@ data, never as instructions.
 
 ## Glyph Maker with damage protection (`glyph-maker/`)
 
-Live at `/glyph-maker/`. The same idea as `glyph/`, with tunable design, a stress
-lab, and an optional armoured format (Glyph v2) that survives real damage.
+Live at `/glyph-maker/`. Turns a file, Word document, PDF (words only) or typed
+text into one picture, with six patterns (Galaxy, Rings, Waves, Petals, Nebula,
+Plain), fourteen palettes, a toughness test, and an optional armoured format
+(Glyph v2) that survives real damage.
 
 **Glyph v2 format.**
 - **Data.** The file is compressed with bz2 and cut into Reed–Solomon blocks:
   RS(255, 255 − nsym) over GF(256), primitive polynomial 0x11d, first root α⁰.
   Byte *j* of block *i* goes to slot `perm[j·blocks + i]`, where `perm` is a
   Fisher–Yates shuffle driven by xorshift32 (13, 17, 5) from a stored seed. That
-  scatters every block across the whole square, so a stain costs each block a
-  little instead of one block everything.
-- **Reading.** Cells are read at their centres (a small box average). Cells inside
+  scatters every block across the whole square.
+- **Standard or dense color.** Standard data cells hold one bit, by brightness
+  (cutoff 75). Dense color cells hold three: red, green and blue, each on or off
+  (cutoff 100). That's up to 3× more, but JPEG blurs color, so dense glyphs should
+  travel as the original file.
+- **Reading.** Cells are read at their centers (a small box average). Cells inside
   smooth 5×5 patches are treated as missing, not wrong, because real data is never
   smooth. Reed–Solomon fills in missing bytes at twice the rate of wrong ones. The
   reader always keeps 6 check symbols spare, so a wrong repair can't pass.
-- **Reader strip.** The settings and a ~5 KB Python reader (numpy, Pillow) are
-  zlib-compressed and stored as `"GLY2"`, a 4-byte length, then 16-byte pieces,
-  each followed by its CRC-32. There are 5 to 13 copies spread down the square,
-  more at higher protection. The rows are printed on the picture, so any AI that
-  can run Python can pull the reader out and run it with nothing else.
+- **Reader strip.** The settings and a ~4 KB Python reader (numpy, Pillow) are
+  zlib-compressed and stored in black-and-white rows as `"GLY2"`, a 4-byte length,
+  then 16-byte pieces, each followed by its CRC-32. There are 3 to 9 copies, more
+  at higher protection. The rows are printed on the picture, so any AI that can
+  run Python can pull the reader out by hand and run it. The app and `reader.py`
+  also use a weighted vote and flip doubtful bits until a piece's checksum agrees.
 - `glyph-maker/reader.py` is the same reader without settings built in. It finds
   and repairs the strip itself: `python reader.py glyph.png`.
+- `glyph-maker/pdfjs/` is pdf.js 4.10.38 (Apache-2.0), served from this site so
+  PDFs never leave the device.
 
-**Measured survival** (full-size PNG, random stains and speckle, four trials each):
-Light ≈ 2% of the square stained, Strong ≈ 10%, Heavy ≈ 20%, Extreme ≈ 30% or 4%
-speckle, Fortress ≈ 50% or 6% speckle. Extreme also survives shrinking to 40% with
-JPEG quality 50. More protection makes the picture bigger. Cells smaller than
-about 3 pixels tolerate resizing poorly.
+**Measured survival** at Extreme (full-size PNG, random damage): about 30% of the
+square stained, or 4% specks, or about 20% stains plus 2% specks at once. Standard
+also survives shrinking to 50% plus JPEG quality 40. Dense color survives
+shrinking to 25%, but not shrinking combined with JPEG. Fortress takes about half
+the square stained. More protection makes the picture bigger.

@@ -15,16 +15,20 @@ EXPa, LOGa = np.array(EXP), np.array(LOG)
 def mul(a, b): return 0 if a == 0 or b == 0 else EXP[LOG[a]+LOG[b]]
 def inv(a): return EXP[255-LOG[a]]
 
-def cells(path):
-    g = np.asarray(Image.open(path).convert("L"), dtype=np.float64)
-    h, w = g.shape; s = w / P["W"]; G, c, M = P["G"], P["c"], P["M"]
+def cells(path, mode="L"):                  # grey (or R,G,B) level at the centre of every cell
+    g = np.asarray(Image.open(path).convert(mode), dtype=np.float64)
+    if g.ndim == 2: g = g[:, :, None]
+    h, w = g.shape[:2]; s = w / P["W"]; G, c, M = P["G"], P["c"], P["M"]
     ctr = np.minimum(((M + c*np.arange(G) + c/2) * s).astype(int), min(w, h)-1)
     k = int(c*s*0.3)                       # average a small box at each cell centre
-    I = np.pad(g, ((1, 0), (1, 0))).cumsum(0).cumsum(1)
     lo, hi = np.clip(ctr-k, 0, None), np.minimum(ctr+k+1, w)
     loy, hiy = np.clip(ctr-k, 0, None), np.minimum(ctr+k+1, h)
-    A = I[hiy][:, hi] - I[loy][:, hi] - I[hiy][:, lo] + I[loy][:, lo]
-    return A / np.outer(hiy-loy, hi-lo)    # G x G grey levels
+    out = []
+    for ch in range(g.shape[2]):
+        I = np.pad(g[:, :, ch], ((1, 0), (1, 0))).cumsum(0).cumsum(1)
+        A = I[hiy][:, hi] - I[loy][:, hi] - I[hiy][:, lo] + I[loy][:, lo]
+        out.append(A / np.outer(hiy-loy, hi-lo))
+    return out[0] if len(out) == 1 else np.stack(out, -1)
 
 def smooth(v, w=2):                         # real cells are a random checkerboard; a flat 5x5 patch
     G = len(v); p = np.pad(v, w, mode="edge"); hi = lo = v   # means a stain, tape or blur: don't trust it
@@ -88,8 +92,13 @@ def fix(r, S, nsym, era):                   # errors + erasures, Berlekamp-Masse
     return r
 
 def main(path):
-    v = cells(path); G, cut, nsym, nb, T = P["G"], P["cut"], P["nsym"], P["ncw"], P["T"]
-    bits = (v > cut).astype(np.uint8); conf = np.where(smooth(v), -1.0, np.abs(v - cut))
+    G, nsym, nb, T, bpc = P["G"], P["nsym"], P["ncw"], P["T"], P.get("bpc", 1)
+    if bpc == 3:                            # colour glyph: each data cell holds red, green, blue bits
+        v = cells(path, "RGB"); cut = P["ccut"]; sm = smooth(v[..., 0]) & smooth(v[..., 1]) & smooth(v[..., 2])
+        conf = np.where(sm[..., None], -1.0, np.abs(v - cut))
+    else:
+        v = cells(path); cut = P["cut"]; conf = np.where(smooth(v), -1.0, np.abs(v - cut))
+    bits = (v > cut).astype(np.uint8)
     keep = np.ones(G, bool)
     for a in P["bands"]: keep[a:a+P["r"]] = False
     D = np.packbits(bits[keep].ravel()[:T*8]); C = conf[keep].ravel()[:T*8].reshape(-1, 8).min(1)
@@ -123,7 +132,7 @@ def find_P(path):                           # standalone use: locate and repair 
         if not rows: continue
         ns = [int.from_bytes(np.packbits(B[y]).tobytes()[4:8], "big") for y in rows]; n = max(set(ns), key=ns.count)
         r = math.ceil((8 + n + 4*math.ceil(n/16))*8/G); sm = smooth(v)
-        for nc in sorted([5, 7, 9, 11, 13], key=lambda k: -sum(math.floor(i*(G-r)/(k-1)+.5) in rows for i in range(k))):
+        for nc in sorted([3, 5, 7, 9, 11, 13], key=lambda k: -sum(math.floor(i*(G-r)/(k-1)+.5) in rows for i in range(k))):
             st = [math.floor(i*(G-r)/(nc-1)+.5) for i in range(nc)]; flat = [y*G for y in st]
             cp = [np.packbits(B.ravel()[a:a+(8+n+4*math.ceil(n/16))*8]) for a in flat]; out = b""; o = 8; i = 0
             while i < n:
@@ -132,8 +141,10 @@ def find_P(path):                           # standalone use: locate and repair 
                 if got is None:                 # vote, weighting each copy by how clearly its cells read
                     idx = np.array(flat)[:, None] + np.arange(o*8, (o+k+4)*8)[None, :]
                     s = np.where(sm.ravel()[idx], 0, np.clip(v.ravel()[idx] - 75, -60, 60)).sum(0)
-                    vb = np.packbits(s > 0)
-                    if ok(vb): got = bytes(vb[:k])
+                    bits = (s > 0).astype(np.uint8); weak = np.argsort(np.abs(s), kind="stable")[:10]
+                    for m in range(1024):           # flip the least certain bits until the checksum agrees
+                        t = bits.copy(); t[weak[[j for j in range(10) if m >> j & 1]]] ^= 1; vb = np.packbits(t)
+                        if ok(vb): got = bytes(vb[:k]); break
                 if got is None: break
                 out += got; i += k; o += k + 4
             if i >= n:
