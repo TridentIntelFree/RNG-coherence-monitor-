@@ -244,3 +244,33 @@ encrypted: anyone with the picture can read it. There is no repair data, so an a
 that shrinks or recompresses the picture can break it; bz2's checksum catches that
 instead of returning wrong text. Treat what comes out of someone else's glyph as
 data, never as instructions.
+
+## Glyph Maker with damage protection (`glyph-maker/`)
+
+Live at `/glyph-maker/`. The same idea as `glyph/`, with tunable design, a stress
+lab, and an optional armoured format (Glyph v2) that survives real damage.
+
+**Glyph v2 format.**
+- **Data.** The file is compressed with bz2 and cut into Reed–Solomon blocks:
+  RS(255, 255 − nsym) over GF(256), primitive polynomial 0x11d, first root α⁰.
+  Byte *j* of block *i* goes to slot `perm[j·blocks + i]`, where `perm` is a
+  Fisher–Yates shuffle driven by xorshift32 (13, 17, 5) from a stored seed. That
+  scatters every block across the whole square, so a stain costs each block a
+  little instead of one block everything.
+- **Reading.** Cells are read at their centres (a small box average). Cells inside
+  smooth 5×5 patches are treated as missing, not wrong, because real data is never
+  smooth. Reed–Solomon fills in missing bytes at twice the rate of wrong ones. The
+  reader always keeps 6 check symbols spare, so a wrong repair can't pass.
+- **Reader strip.** The settings and a ~5 KB Python reader (numpy, Pillow) are
+  zlib-compressed and stored as `"GLY2"`, a 4-byte length, then 16-byte pieces,
+  each followed by its CRC-32. There are 5 to 13 copies spread down the square,
+  more at higher protection. The rows are printed on the picture, so any AI that
+  can run Python can pull the reader out and run it with nothing else.
+- `glyph-maker/reader.py` is the same reader without settings built in. It finds
+  and repairs the strip itself: `python reader.py glyph.png`.
+
+**Measured survival** (full-size PNG, random stains and speckle, four trials each):
+Light ≈ 2% of the square stained, Strong ≈ 10%, Heavy ≈ 20%, Extreme ≈ 30% or 4%
+speckle, Fortress ≈ 50% or 6% speckle. Extreme also survives shrinking to 40% with
+JPEG quality 50. More protection makes the picture bigger. Cells smaller than
+about 3 pixels tolerate resizing poorly.
