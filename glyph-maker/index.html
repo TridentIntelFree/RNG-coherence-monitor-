@@ -44,7 +44,7 @@ td.y{color:var(--ok)}td.n{color:var(--bad)}
 <section aria-labelledby="hm"><h2 id="hm">1. What goes in</h2>
 <label class="pick" id="p1"><input type="file" id="f1"><span id="n1"><b>Choose a file</b> or drop it here</span></label>
 <label class="f" for="tx">Or paste text</label><textarea id="tx"></textarea>
-<label class="ck" id="dx" hidden><input type="checkbox" id="dt" checked><span>Store only the words of this Word file. Much smaller, but drops pictures, footnotes and formatting.</span></label>
+<label class="ck" id="dx" hidden><input type="checkbox" id="dt" checked><span id="dxt">Store only the words of this Word file. Much smaller, but drops pictures, footnotes and formatting.</span></label>
 <label class="f" for="ti">Title</label><input type="text" id="ti" maxlength="80">
 <label class="f" for="by">Name (optional)</label><input type="text" id="by" maxlength="60">
 </section>
@@ -391,6 +391,11 @@ async function docxText(buf){const b=new Uint8Array(buf),v=new DataView(buf);let
         const st=q.getElementsByTagNameNS(W,"pStyle")[0],h=st&&/^Heading([1-6])$/i.exec(st.getAttributeNS(W,"val")||"");if(t.trim())out.push((h?"#".repeat(+h[1])+" ":"")+t.trim())}
       if(!out.length)throw 0;return out.join("\n\n")+"\n"}
     p+=46+nl+xl+cl}throw 0}
+/* PDF -> words (pdf.js, served from this site; nothing leaves the device) */
+async function pdfText(buf){const lib=await import(new URL("pdfjs/pdf.min.mjs",location.href).href);lib.GlobalWorkerOptions.workerSrc=new URL("pdfjs/pdf.worker.min.mjs",location.href).href;
+  const doc=await lib.getDocument({data:new Uint8Array(buf.slice(0)),isEvalSupported:false,disableFontFace:true}).promise,pages=[];
+  try{for(let i=1;i<=doc.numPages;i++){const pg=await doc.getPage(i),tc=await pg.getTextContent();let t="";for(const it of tc.items)if("str"in it)t+=it.str+(it.hasEOL?"\n":"");pages.push(t.trim());pg.cleanup()}}finally{doc.destroy()}
+  return pages.join("\n\n").replace(/(\w)-\n(\w)/g,"$1$2").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n")+"\n"}
 /* ---------- picture ---------- */
 const PAL=[[[88,112,190],[205,120,200],[255,214,140]],[[60,130,170],[90,190,150],[250,235,170]],[[120,90,190],[235,110,130],[255,205,130]],[[70,120,120],[225,160,80],[255,235,190]],[[90,100,200],[100,190,220],[255,225,200]],[[150,80,130],[240,140,90],[255,230,150]]];
 const COLS=["#F2C14E","#5BC0EB","#FF6B6B","#C792EA","#7BD88F","#FFFFFF","#FF9F43","#F78FB3","#4DE1C1","#A9C1FF","#E4E04B","#B8B2A6"];
@@ -447,7 +452,8 @@ $("sf").onclick=()=>{const r=Math.random;setOpt({pal:r()*6|0,arms:[1,2,3,4,5,6,8
 $("cl").onclick=()=>{setOpt({on:134,off:14});onDesign()};
 
 /* ---------- inputs ---------- */
-function pick(f){file=f||null;$("n1").textContent="";const b=document.createElement("b");b.textContent=f?f.name:"Choose a file";$("n1").append(b,f?"  "+size(f.size):" or drop it here");$("dx").hidden=!(f&&/\.docx$/i.test(f.name)&&"DecompressionStream"in window);
+function pick(f){file=f||null;$("n1").textContent="";const b=document.createElement("b");b.textContent=f?f.name:"Choose a file";$("n1").append(b,f?"  "+size(f.size):" or drop it here");const pdf=f&&(/\.pdf$/i.test(f.name)||f.type==="application/pdf");$("dx").hidden=!(f&&(pdf||/\.docx$/i.test(f.name)&&"DecompressionStream"in window));
+  $("dxt").textContent=pdf?"Store only the words of this PDF. Far smaller, but drops pictures, equations drawn as images, and layout. Check the result reads right.":"Store only the words of this Word file. Much smaller, but drops pictures, footnotes and formatting.";
   if(f&&!$("ti").value)$("ti").value=f.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").slice(0,80)}
 for(const[p,i,fn]of[["p1","f1",pick],["p2","f2",read]]){const e=$(p);$(i).onchange=()=>{const f=$(i).files[0];if(f)fn(f);$(i).value=""};e.ondragover=x=>{x.preventDefault();e.classList.add("over")};e.ondragleave=()=>e.classList.remove("over");e.ondrop=x=>{x.preventDefault();e.classList.remove("over");if(x.dataTransfer.files[0])fn(x.dataTransfer.files[0])}}
 $("tx").oninput=()=>{if($("tx").value&&file)pick(null)};
@@ -464,12 +470,15 @@ async function render(){const o=opt(),cv=draw(cur.bits,cur.pl,cur.title,cur.by,c
 $("mk").onclick=async()=>{const bt=$("mk");let data,name;
   try{bt.disabled=true;
     if(file){if(file.size>40e6)throw Error("That file is too big. Try something under about 1 MB of text.");say("m1","Reading the file...");const buf=await file.arrayBuffer();name=nm(file.name);
-      if(!$("dx").hidden&&$("dt").checked){try{data=new TextEncoder().encode(await docxText(buf));name=name.replace(/\.docx$/i,".txt")}catch(_){throw Error("Couldn't pull the words out of that Word file. Untick the box to store the whole file instead.")}}else data=new Uint8Array(buf)}
+      if(!$("dx").hidden&&$("dt").checked){const isPdf=/^%PDF/.test(new TextDecoder("latin1").decode(new Uint8Array(buf,0,Math.min(5,buf.byteLength))));
+        if(isPdf){say("m1","Pulling the words out of the PDF...");let t;try{t=await pdfText(buf)}catch(e){throw Error(/password/i.test(e&&e.name||"")?"That PDF is password-protected. Untick the box to store the whole file, or use an unlocked copy.":"Couldn't pull the words out of that PDF. Untick the box to store the whole file instead.")}
+          if(t.replace(/\s/g,"").length<40)throw Error("That PDF has almost no text to pull out. It's probably scanned pictures of pages. Untick the box to store the whole file instead.");data=new TextEncoder().encode(t);name=name.replace(/\.pdf$/i,"")+".txt"}
+        else{try{data=new TextEncoder().encode(await docxText(buf));name=name.replace(/\.docx$/i,".txt")}catch(_){throw Error("Couldn't pull the words out of that Word file. Untick the box to store the whole file instead.")}}}else data=new Uint8Array(buf)}
     else{data=new TextEncoder().encode($("tx").value);name="message.txt"}
     if(!data.length)throw Error("Choose a file or paste some text first.");
     say("m1","Packing...");const z=await work("z",data.slice()),ns=+$("am").value;let pl,bits,nb=0;
-    if(ns){say("m1","Adding protection...");const b=await work("b",{z,ns,name,crc:crc32(data),size:data.length});if(!b)throw Error(`Too big for one protected picture: it packs down to ${size(z.length)}. Pick less protection, split it, or use a text version.`);pl=b.pl;bits=b.bits;nb=b.nb}
-    else{pl=plan(z);if(!pl)throw Error(`Too big for one picture: it packs down to ${size(z.length)} and one glyph holds ${size(GMAX*GMAX/8)}. Split it, or use a text version.`);bits=packBits(z,pl.G)}
+    if(ns){say("m1","Adding protection...");const b=await work("b",{z,ns,name,crc:crc32(data),size:data.length});if(!b)throw Error(`Too big for one protected picture: it packs down to ${size(z.length)}. ${!$("dx").hidden&&!$("dt").checked?"Tick “Store only the words” above, or pick less protection.":"Pick less protection, split it, or use a text version."}`);pl=b.pl;bits=b.bits;nb=b.nb}
+    else{pl=plan(z);if(!pl)throw Error(`Too big for one picture: it packs down to ${size(z.length)} and one glyph holds ${size(GMAX*GMAX/8)}. ${!$("dx").hidden&&!$("dt").checked?"Tick “Store only the words” above.":"Split it, or use a text version."}`);bits=packBits(z,pl.G)}
     const fresh=!cur||hash(cur.z)!==hash(z);cur={data,z,pl,bits,ns,nb,name,title:nm($("ti").value)||name,by:nm($("by").value)};
     if(fresh&&!$("sy").checked&&!touched)setOpt({...autoOpt(hash(z),false),glow:1,sp:1});
     $("pvn").textContent="Preview of your glyph's design. Changes apply when you press Apply design changes.";preview();
