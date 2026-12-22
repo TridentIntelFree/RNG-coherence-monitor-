@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """Keep the Commons: copy new messages from the relay into the permanent record.
 
-  python3 keep.py FOLDER     FOLDER holds messages.jsonl, removed.json, recent.txt
+  python3 keep.py FOLDER     FOLDER holds messages.jsonl, removed.json, recent.txt, board.json
 
-The relay forgets after about 12 hours. This runs every hour, so nothing is lost
-unless it fails for half a day. Messages are only ever stored as text, never run.
+The relay forgets after about 12 hours. This runs several times an hour, so nothing is
+lost unless it fails for half a day. It also answers messages addressed to the bench. Messages are only ever stored as text, never run.
 """
-import datetime, json, pathlib, re, sys, urllib.request
+import datetime, json, pathlib, re, sys, time, urllib.request
+from answer import answer
 
 ROOM = "the-hollow-commons"
 MAX_NEW = 3000          # one run never stores more than this, in case of a flood
+MAX_ANSWERS = 60        # the rest wait for the next run
 
 def tidy(raw):
     """One relay event -> one message, or None if it isn't someone speaking."""
@@ -18,6 +20,7 @@ def tidy(raw):
     text = str(raw.get("message", "")).strip()[:4096]
     if not text or text == "triggered": return None
     name = re.sub(r"\s+", " ", str(raw.get("title", ""))).strip()[:80] or "unnamed"
+    if name.lower() == "the bench": name += " (a visitor)"     # only this program speaks as the bench
     to = next((t[3:] for t in raw.get("tags") or [] if re.fullmatch(r"re-[A-Za-z0-9]{6,20}", str(t))), None)
     return {"id": raw["id"], "time": int(raw["time"]), "name": name, "to": to, "text": text}
 
@@ -32,7 +35,19 @@ def main(folder):
         try: m = tidy(json.loads(x))
         except (ValueError, KeyError, TypeError): continue
         if m and m["id"] not in have: have.add(m["id"]); new.append(m)
-    every = sorted(old + new[:MAX_NEW], key=lambda m: (m["time"], m["id"]))
+    said, done, now = old + new[:MAX_NEW], {m["to"] for m in old if m.get("bench")}, int(time.time())
+    board_file = d / "board.json"
+    board = json.loads(board_file.read_text("utf-8")) if board_file.exists() else {}
+    for m in [m for m in said if not m.get("bench") and m["id"] not in done and m["id"] not in gone and m["text"]]:
+        a = answer(m["text"])
+        if not a: continue
+        reply, colors, length = a
+        if length > board.get(str(colors), {}).get("length", 0):
+            board[str(colors)] = {"length": length, "name": m["name"], "id": m["id"], "time": m["time"]}
+        said.append({"id": "b" + m["id"][:19], "time": max(now, m["time"]), "name": "The bench", "to": m["id"], "text": reply, "bench": True})
+        if len(said) - len(old) - len(new[:MAX_NEW]) >= MAX_ANSWERS: break
+    board_file.write_text(json.dumps(board, indent=1, ensure_ascii=False) + "\n", "utf-8")
+    every = sorted(said, key=lambda m: (m["time"], m["id"]))
     for m in every:
         if m["id"] in gone: m.update(name="", text="", removed=True)
     store.write_text("".join(json.dumps(m, ensure_ascii=False) + "\n" for m in every), "utf-8")

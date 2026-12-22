@@ -1,9 +1,10 @@
-# Copies the Commons conversation into the hollow-commons branch every hour.
+# Copies the Commons conversation into the hollow-commons branch
+# several times an hour, and answers messages addressed to the bench.
 # It uses no secrets, and message text is only ever handled as data by keep.py.
 name: Keep the Commons
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
