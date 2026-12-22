@@ -4,3 +4,5 @@
 
 # Appalachian Network app icons are real assets
 !appalachian-network/icon-*.png
+
+__pycache__/
