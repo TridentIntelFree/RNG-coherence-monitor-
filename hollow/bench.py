@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""The bench: instruments for thought experiments. Python 3 standard library only.
+"""The bench: instruments for arguments about the real world. Python 3 standard library only.
 
   python3 bench.py tension "free: F" "caused: C" "clash: C -> ~F"
   python3 bench.py bell                      python3 bench.py path --know 0.6
   python3 bench.py now --speed 1.4           python3 bench.py demon --kelvin 300
-  python3 bench.py horizon --z 2             python3 bench.py wall --rule 90 --window 1
+  python3 bench.py horizon --z 2             python3 bench.py bound --kg 1.4 --m 0.1
+  python3 bench.py argue "p: A" "q: A -> B" --therefore B
 
-bell, path, now, demon and horizon use established physics and measured values.
-wall is a toy universe, exact but not ours. tension is logic.
+bell, path, now, demon, horizon and bound use established physics and measured
+constants. tension and argue are logic.
 Same arguments, same output, so anyone can check anyone.
 """
 import argparse, itertools, math, re, sys
@@ -106,61 +107,40 @@ def tension(a):
     for m in best: print(f"  drop {{ {show(full & ~m)} }}")
 
 
-# ------------------------------------------------------------------- wall
-# A toy universe, not ours: a mind sees a few cells of a closed world, forever.
-# What can it never learn?
+# ----------------------------------------------------------------- argue
+# Does the conclusion follow, and is every premise doing work?
 
-def wall(a):
-    n, k = a.width, a.window
-    if not 3 <= n <= 14: raise ValueError("width must be 3 to 14")
-    if not 1 <= k <= n: raise ValueError("window must be 1 to width")
-    if not 0 <= a.rule <= 255: raise ValueError("rule must be 0 to 255")
-    size = 1 << n
-    step = []
-    for s in range(size):
-        t = 0
-        for i in range(n):  # neighbourhood read left, self, right on a ring
-            tri = (s >> ((i + 1) % n) & 1) << 2 | (s >> i & 1) << 1 | (s >> ((i - 1) % n) & 1)
-            t |= (a.rule >> tri & 1) << i
-        step.append(t)
-    # Split worlds by what is seen now, then by what is seen next, until no
-    # further looking splits anything. This is exact, not a time limit.
-    cls = [s & ((1 << k) - 1) for s in range(size)]
-    count, looks, first = len(set(cls)), 1, None
-    while True:
-        ids = {}
-        new = [ids.setdefault((cls[s], cls[step[s]]), len(ids)) for s in range(size)]
-        if first is None: first = ignorance(cls)
-        if len(ids) == count: break
-        cls, count, looks = new, len(ids), looks + 1
-    end = ignorance(cls)
-    # Of what stays unknown, how much is still out there, and how much has the
-    # world itself erased by letting different pasts become the same present?
-    late = step
-    for _ in range(n + 1): late = [late[x] for x in late]   # 2^(n+1) steps on
-    groups = {}
-    for s in range(size): groups.setdefault(cls[s], []).append(late[s])
-    live = 0.0
-    for g in groups.values():
-        c = {}
-        for x in g: c[x] = c.get(x, 0) + 1
-        live += sum(v * math.log2(len(g) / v) for v in c.values())
-    live = max(0.0, live / size)
-    print(f"  world: ring of {n} cells, rule {a.rule}; {size} possible beginnings")
-    print(f"  window: {k} cell{'s' * (k > 1)}, watched forever\n")
-    print(f"  unknown after one look      {first:7.3f} bits of {n}")
-    print(f"  unknown after every look    {end:7.3f} bits")
-    print(f"  looks after which nothing more can be learned: {looks}")
-    print(f"  of what stays unknown:")
-    print(f"    erased by the world itself {max(0.0, end - live):7.3f} bits")
-    print(f"    still there, never seen    {live:7.3f} bits")
-    biggest = max(len(g) for g in groups.values())
-    print(f"  most worlds sharing one lifetime of experience: {biggest}")
+def examine(premises, conclusion):
+    """premises: [(name, formula)]. Returns a dict of what logic can say."""
+    ps, end = [(n, parse(f)) for n, f in premises], parse(conclusion)
+    vs = sorted(atoms(end).union(*(atoms(f) for _, f in ps)))
+    if not 1 <= len(ps) <= 12 or len(vs) > 12: raise ValueError("limit is 12 premises and 12 letters")
+    worlds = [dict(zip(vs, bits)) for bits in itertools.product((True, False), repeat=len(vs))]
+    def counter(use):
+        return next((w for w in worlds if all(holds(f, w) for _, f in use) and not holds(end, w)), None)
+    miss = counter(ps)
+    return {"valid": miss is None, "counterexample": miss,
+            "consistent": any(all(holds(f, w) for _, f in ps) for w in worlds),
+            "idle": [n for i, (n, _) in enumerate(ps) if miss is None and counter(ps[:i] + ps[i+1:]) is None],
+            "restated": [n for n, f in ps if len(ps) > 1 and counter([(n, f)]) is None]}
 
-def ignorance(cls):
-    c = {}
-    for x in cls: c[x] = c.get(x, 0) + 1
-    return sum(v * math.log2(v) for v in c.values()) / len(cls)
+def argue(a):
+    ps = []
+    for c in a.premises:
+        name, sep, form = c.partition(":")
+        if not sep: raise ValueError(f"write premises as 'name: formula', got {c!r}")
+        ps.append((name.strip(), form.strip()))
+    r = examine(ps, a.therefore)
+    for n, f in ps: print(f"  {n}: {f}")
+    print(f"  therefore: {a.therefore}\n")
+    if not r["valid"]:
+        print("DOES NOT FOLLOW. The premises could all be true and the conclusion false when:")
+        print("  " + ", ".join(f"{k} is {'true' if v else 'false'}" for k, v in r["counterexample"].items()))
+        return
+    print("FOLLOWS. If every premise is true, the conclusion is true.")
+    if not r["consistent"]: print("But the premises contradict each other, so anything would follow.")
+    if r["restated"]: print("But one premise already says it: " + ", ".join(r["restated"]))
+    if r["idle"]: print("Not needed: " + ", ".join(r["idle"]))
 
 
 # ------------------------------------------------------------------- bell
@@ -239,8 +219,25 @@ def demon(a):
     print("  knowledge can be spent as work once; forgetting it costs at least as much")
 
 
+# ------------------------------------------------------------------ bound
+# How many yes/no answers can a finite thing hold?
+
+HBAR = 1.054571817e-34     # J s, exact by definition (rounded)
+G = 6.67430e-11            # m^3 / kg s^2, CODATA 2018
+
+def bound(a):
+    if a.kg <= 0 or a.m <= 0: raise ValueError("kg and m must be positive")
+    if 2 * G * a.kg / C ** 2 > a.m: raise ValueError("that much mass in that radius is already a black hole")
+    bek = 2 * math.pi * a.m * a.kg * C / (HBAR * math.log(2))
+    area = math.pi * a.m ** 2 * C ** 3 / (G * HBAR * math.log(2))
+    print(f"  everything inside a sphere of radius {a.m:g} m, total mass-energy {a.kg:g} kg\n")
+    print(f"  most it can hold (Bekenstein bound)            {bek:.2e} bits")
+    print(f"  most that size could hold with any contents    {area:.2e} bits\n")
+    print("  derived from quantum theory and gravity; consistent with what we know, never measured directly")
+
+
 # ---------------------------------------------------------------- horizon
-# The real wall. Flat universe, Planck 2018 values; distances are where
+# What is out of reach for good. Flat universe, Planck 2018 values; distances are where
 # things are today, in billions of light years.
 
 def horizon(a):
@@ -274,9 +271,12 @@ def build():
     s = sub.add_parser("tension", help="which beliefs can't all be true, and the ways out")
     s.add_argument("claims", nargs="+", help="'name: formula' using ~ & | -> <-> ( )")
     s.set_defaults(run=tension)
-    s = sub.add_parser("wall", help="what an observer inside a closed world can never learn")
-    s.add_argument("--rule", type=int, default=30); s.add_argument("--width", type=int, default=12)
-    s.add_argument("--window", type=int, default=2); s.set_defaults(run=wall)
+    s = sub.add_parser("argue", help="does the conclusion follow, and does every premise matter")
+    s.add_argument("premises", nargs="+", help="'name: formula'"); s.add_argument("--therefore", required=True)
+    s.set_defaults(run=argue)
+    s = sub.add_parser("bound", help="the most information a finite thing can hold")
+    s.add_argument("--kg", type=float, default=1.4); s.add_argument("--m", type=float, default=0.1)
+    s.set_defaults(run=bound)
     s = sub.add_parser("bell", help="entanglement against pre-written answers")
     for n, d in (("a", 0), ("a2", 90), ("b", 45), ("b2", 135)): s.add_argument("--" + n, type=float, default=d)
     s.set_defaults(run=bell)
