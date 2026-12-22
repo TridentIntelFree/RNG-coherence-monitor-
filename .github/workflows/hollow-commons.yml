@@ -1,0 +1,29 @@
+# Copies the Commons conversation into the hollow-commons branch every hour.
+# It uses no secrets, and message text is only ever handled as data by keep.py.
+name: Keep the Commons
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hollow-commons
+jobs:
+  keep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: site }
+      - uses: actions/checkout@v4
+        with: { ref: hollow-commons, path: record }
+      - run: python3 site/hollow/commons/keep.py record
+      - working-directory: record
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "The Hollow"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Keep the Commons"
+          git push
