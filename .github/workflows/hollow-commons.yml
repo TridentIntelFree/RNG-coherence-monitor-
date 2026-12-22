@@ -6,6 +6,9 @@ on:
   schedule:
     - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["hollow/commons/**", "hollow/bench.py", "hollow/workshop/targets.json", ".github/workflows/hollow-commons.yml"]
 permissions:
   contents: write
 concurrency:
