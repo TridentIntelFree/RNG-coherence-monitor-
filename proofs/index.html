@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Proofs: new lower bounds for van der Waerden numbers W(r,3)</title>
+<title>Proofs: lower bounds for van der Waerden numbers W(r,3)</title>
 <meta name="description" content="Check, in your own browser, the certificates proving W(11,3) > 1207, W(13,3) > 2392, W(14,3) > 2539, W(15,3) > 2782 and W(17,3) > 3654, plus a valid W(8,3) colouring.">
 <style>
   :root{--bg:#fbfbf9;--card:#ffffff;--ink:#1b1b1b;--dim:#5d5d5d;--line:#e3e2dc;--ok:#0a7a32;--bad:#b3261e;--acc:#1f5fbf;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -37,14 +37,14 @@
 </head>
 <body>
 <main>
-  <h1>New lower bounds for van der Waerden numbers W(r,3)</h1>
+  <h1>Lower bounds for van der Waerden numbers W(r,3)</h1>
   <p class="by">John Bowen Horton · research, code and computation with Claude (Anthropic) · December 2026 ·
     <a href="https://doi.org/10.5281/zenodo.24853406">doi:10.5281/zenodo.24853406</a></p>
 
   <p><b>The question.</b> Colour the numbers 1, 2, …, N with r colours. W(r,3) is the smallest N for which you can no longer avoid
     three evenly spaced numbers x, x+d, x+2d of the same colour. Writing down one colouring of length N with no such triple
     <em>proves</em> W(r,3) &gt; N.</p>
-  <p><b>The proofs.</b> Each record below is one such colouring, written as letters (a = colour 1, b = colour 2, …).
+  <p><b>The proofs.</b> Each entry below is one such colouring, written as letters (a = colour 1, b = colour 2, …).
     Press <b>Check</b> and your own browser tests every evenly spaced triple, from scratch, with nothing sent anywhere.
     You do not have to trust us, the paper, or this site.</p>
 
@@ -77,23 +77,22 @@
     <li><a href="../research/van-der-waerden/van_der_Waerden_new_bounds_2026-12-04.pdf">Full report (PDF, corrected version)</a></li>
     <li><a href="../research/van-der-waerden/">Repository folder</a>: certificates, checker, all search code, negative results</li>
   </ul>
-  <p class="note"><b>Correction (5 Dec 2026):</b> W(8,3) &gt; 533 is a valid colouring but not a record: L. Amaru published W(8,3) &gt; 534 on 25 Nov 2026 (<a href="https://doi.org/10.5281/zenodo.24538011">doi:10.5281/zenodo.24538011</a>), which we missed. The current records on this page are 11, 13, 14, 15 and 17 colours.<br><br><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
+  <p class="note"><b>Correction to version 1 on Zenodo:</b> the report's leaderboard lists Heule's published W(12,3) record as
     &gt; 2328; the published value is &gt; 2329 (Heule 2017). None of the results on this page depend on it.</p>
 
-  <footer>Previous bests: Mouhib, arXiv:2611.22205 (8, 11 and 17 colours); arXiv:2611.41715 (13, 14 and 15 colours).
-    Starting colourings: M. J. H. Heule. Report and certificates CC BY 4.0, code MIT.</footer>
+  <footer>Starting colourings: M. J. H. Heule; 15 colours, arXiv:2611.41715. Report and certificates CC BY 4.0, code MIT.</footer>
 </main>
 <script>
 (function(){
   'use strict';
   var BASE='../research/van-der-waerden/certificates/';
   var RECS=[
-    {r:8, n:533, prev:'534', src:'Amaru, 25 Nov 2026', notrec:true, file:'W_8_3_len533.cert', sha:'10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4'},
-    {r:11,n:1207,prev:'1193',src:'Mouhib, Nov 2026', file:'W_11_3_len1207.cert',sha:'3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3'},
-    {r:13,n:2392,prev:'2389',src:'arXiv:2611.41715',  file:'W_13_3_len2392.cert',sha:'317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6'},
-    {r:14,n:2539,prev:'2461',src:'arXiv:2611.41715',  file:'W_14_3_len2539.cert',sha:'2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd'},
-    {r:15,n:2782,prev:'2776',src:'arXiv:2611.41715',  file:'W_15_3_len2782.cert',sha:'9544abb19f5ff1447d8dafaed0a0e13bc88fabddbfb57598a303cf7ab6361146'},
-    {r:17,n:3654,prev:'3620',src:'Mouhib, Nov 2026', file:'W_17_3_len3654.cert',sha:'b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda'}
+    {r:8, n:533, file:'W_8_3_len533.cert', sha:'10e165f1a482891f6636bb4b28d11f95c9269d09b35bb6e771278e68c28a76b4'},
+    {r:11,n:1207, file:'W_11_3_len1207.cert',sha:'3d0a2e02de3bd4fab75863e7abad2ea5495eb1d6308ec851a1b31cf4ba07fcd3'},
+    {r:13,n:2392, file:'W_13_3_len2392.cert',sha:'317284afad52302d557ef1723417e770ac60f31760466afee387c5606af07fb6'},
+    {r:14,n:2539, file:'W_14_3_len2539.cert',sha:'2feeb8b58e22f46b492cc4208566bbc2c0c58313854097312a46533635b3e6cd'},
+    {r:15,n:2782, file:'W_15_3_len2782.cert',sha:'9544abb19f5ff1447d8dafaed0a0e13bc88fabddbfb57598a303cf7ab6361146'},
+    {r:17,n:3654, file:'W_17_3_len3654.cert',sha:'b2221be9491194813cf0f081958e8f50baf63881799922202834414501397bda'}
   ];
   var $=function(id){return document.getElementById(id);};
   function fmt(x){return x.toLocaleString('en-US');}
@@ -124,7 +123,7 @@
     var box=$('records'), h='';
     RECS.forEach(function(R,k){
       h+='<div class="rec"><div class="top"><span class="claim">W('+R.r+',3) &gt; '+fmt(R.n)+'</span>'+
-         '<span class="prev">'+R.r+' colours · '+(R.notrec?('<b>valid, but not a record</b>: best known is &gt; '+fmt(+R.prev)+' ('+R.src+')'):('previous best &gt; '+fmt(+R.prev)+' ('+R.src+') · +'+(R.n-R.prev)))+'</span></div>'+
+         '<span class="prev">'+R.r+' colours'+'</span></div>'+
          '<div class="row"><button class="primary" data-k="'+k+'">Check</button>'+
          '<a class="btn" href="'+BASE+R.file+'" download>Download certificate</a></div>'+
          '<div class="res" id="res'+k+'"></div>'+

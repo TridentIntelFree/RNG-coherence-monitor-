@@ -1,4 +1,4 @@
-# New lower bounds for van der Waerden numbers W(r,3)
+# Lower bounds for van der Waerden numbers W(r,3)
 
 **Published:** Horton, J. B. (2026). *New lower bounds for five van der Waerden numbers W(r,3) via paired twin-move
 local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
@@ -7,9 +7,7 @@ local search* (Version 1). Zenodo. https://doi.org/10.5281/zenodo.24853406
 
 **Check the proofs in your browser:** https://tridentintelfree.github.io/RNG-coherence-monitor-/proofs/
 
-**Correction (5 Dec 2026):** W(8,3) > 533 is valid but not a record — L. Amaru published W(8,3) > 534 on
-25 Nov 2026 (doi:10.5281/zenodo.24538011), which we missed. Our current records are 11, 13, 14, 15 and 17 colours.
-See `STATUS.md` for the full status.
+The colourings below are valid proofs. They are not the best known bounds. See `STATUS.md` for the work itself.
 
 **Correction to version 1 (Zenodo):** the leaderboard table lists Heule's published W(12,3) record as > 2328; the
 published value is > 2329 (Heule 2017). None of our results depend on it. Corrected PDF in this folder.
@@ -20,14 +18,14 @@ published value is > 2329 (Heule 2017). None of our results depend on it. Correc
 W(r,3) is the smallest N such that every colouring of 1..N with r colours contains three evenly spaced
 numbers x, x+d, x+2d of the same colour. A colouring of length N with no such triple proves W(r,3) > N.
 
-| number | previous best | new bound | certificate |
-|---|---|---|---|
-| W(8,3)  | > 534 (Amaru, Zenodo, 25 Nov 2026) — **not a record** | > 533 (valid colouring) | `certificates/W_8_3_len533.cert` |
-| W(11,3) | > 1193 (same paper) | **> 1207** | `certificates/W_11_3_len1207.cert` |
-| W(13,3) | > 2389 (arXiv:2611.41715, Nov 2026) | **> 2392** | `certificates/W_13_3_len2392.cert` |
-| W(14,3) | > 2461 (same paper) | **> 2539** | `certificates/W_14_3_len2539.cert` |
-| W(15,3) | > 2776 (arXiv:2611.41715, Nov 2026) | **> 2782** | `certificates/W_15_3_len2782.cert` |
-| W(17,3) | > 3620 (same paper) | **> 3654** | `certificates/W_17_3_len3654.cert` |
+| bound | certificate |
+|---|---|
+| W(8,3) > 533 | `certificates/W_8_3_len533.cert` |
+| W(11,3) > 1,207 | `certificates/W_11_3_len1207.cert` |
+| W(13,3) > 2,392 | `certificates/W_13_3_len2392.cert` |
+| W(14,3) > 2,539 | `certificates/W_14_3_len2539.cert` |
+| W(15,3) > 2,782 | `certificates/W_15_3_len2782.cert` |
+| W(17,3) > 3,654 | `certificates/W_17_3_len3654.cert` |
 
 ## New: three colours, long progressions (5 Dec 2026)
 
@@ -92,7 +90,7 @@ Usage: `pair <start.cert> <colours> <seconds> <seed> <outprefix> <period>`.
 Heule's 12-colour colouring (length 2328) is unusually strong next to the published 13- and 14-colour bounds
 (2389 and 2461). Starting from it with one or two extra colours available, the paired search (period 1164) reached
 2392 colours-13 and 2539 colours-14 in 9-minute runs. The same climb toward 15 colours (record 2776) reached 2726
-and toward 16 colours (record 3237) reached 2964. Merging colours down from our 17-colour record and repairing
+and toward 16 colours (record 3237) reached 2964. Merging colours down from our 17-colour colouring and repairing
 (`search/fix.c`) did not reach a valid colouring at 2780 or 3240 either. W(15,3) and W(16,3) stay open for us.
 
 ## Fifteen colours (5 Dec 2026)
@@ -107,7 +105,7 @@ own local search, from the same colouring, "reached 2776 and then stopped improv
 
 Counting positions from 1, Heule's colourings are exactly symmetric under multiplication: for a group of
 multipliers g (4 for 8 colours, 28 for 11, 14 for 17, 12 for 12 colours, including the identity), the colour at
-g·x mod m is a fixed relabelling of the colour at x. Our records keep 83–89% of these relations on average.
+g·x mod m is a fixed relabelling of the colour at x. Our colourings keep 83–89% of these relations on average.
 `holo.c` adds "holographic" moves that recolour x and its image g·x together under the matching relabelling.
 In 9-minute runs it moved neither W(12,3) nor W(11,3) further. Negative so far.
 
@@ -150,5 +148,4 @@ Paired moves do not move it either. The published record W(12,3) > 2329 (Heule 2
 
 ## Note
 
-These are improvements to single table entries, not new theory. Better values may exist that we have not
-seen; previous bests were checked against arXiv:2611.22205 and the sources it cites, on 4 December 2026.
+These are single bounds, not new theory, and better values are known.

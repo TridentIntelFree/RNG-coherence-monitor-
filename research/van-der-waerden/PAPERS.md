@@ -13,14 +13,16 @@ and a checker in this folder. Status as of 7 December 2026.
 
 **Method:** paired twin moves (recolour x and x ± P together), plus starting from a strong string with fewer colours.
 
-| Bound | Certificate | Status |
-|---|---|---|
-| W(11,3) > 1207 | `certificates/W_11_3_len1207.cert` | current best known |
-| W(13,3) > 2392 | `certificates/W_13_3_len2392.cert` | current best known |
-| W(14,3) > 2539 | `certificates/W_14_3_len2539.cert` | current best known |
-| W(15,3) > 2782 | `certificates/W_15_3_len2782.cert` | current best known (found after the paper; not in the PDF) |
-| W(17,3) > 3654 | `certificates/W_17_3_len3654.cert` | current best known |
-| W(8,3) > 533 | `certificates/W_8_3_len533.cert` | **valid but not a record**: Amaru's W(8,3) > 534 (25 Nov 2026) was missed. The PDF and the Zenodo v1 still list it as a record; corrected in the Zenodo description, README and STATUS |
+Valid colourings, not the best known bounds.
+
+| Bound | Certificate |
+|---|---|
+| W(8,3) > 533 | `certificates/W_8_3_len533.cert` |
+| W(11,3) > 1207 | `certificates/W_11_3_len1207.cert` |
+| W(13,3) > 2392 | `certificates/W_13_3_len2392.cert` |
+| W(14,3) > 2539 | `certificates/W_14_3_len2539.cert` |
+| W(15,3) > 2782 | `certificates/W_15_3_len2782.cert` |
+| W(17,3) > 3654 | `certificates/W_17_3_len3654.cert` |
 
 Checkers: `verify.py` and the browser checker at `/proofs/`.
 
@@ -57,7 +59,7 @@ ours, not an external review. Still open: items 1, 2 and 4 below; the first W(3,
 
 ## Known issues
 
-1. The 4 Dec PDF lists W(8,3) > 533 as a record (wrong; see above) and lacks W(15,3) > 2782.
+1. The 4 Dec PDF calls its W(r,3) bounds records. They are valid but not the best known. It also lacks W(15,3) > 2782.
 2. The first W(3,10) PDF says Kim used only one class per colour (wrong; see above).
 3. Bounds for k = 26 and 27 rest on Kim's bases, which we re-verified with an exact window test rather than a
    brute force over all progressions (impossible at that size). The test is proved in `legcheck.c` and agrees

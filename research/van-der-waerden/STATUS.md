@@ -2,15 +2,18 @@
 
 **Published (7 Dec 2026 check):** W(r,3) paper doi:10.5281/zenodo.24853406; twisted cubic blocks doi:10.5281/zenodo.24872105; master compendium (24 bounds, all proofs) doi:10.5281/zenodo.24899245 — file checksums verified against the local build.
 
-## Records held (best known as of 5 Dec 2026)
+## Results
 
-| colours | ours | previous best | found by |
-|---|---|---|---|
-| 11 | W(11,3) > 1207 | > 1193 (Mouhib, arXiv:2611.22205) | paired twin moves |
-| 13 | W(13,3) > 2392 | > 2389 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
-| 14 | W(14,3) > 2539 | > 2461 (arXiv:2611.41715) | start from Heule's 12-colour string + paired moves |
-| 15 | W(15,3) > 2782 | > 2776 (arXiv:2611.41715) | paired twin moves from the published 2776 colouring (period 1369) |
-| 17 | W(17,3) > 3654 | > 3620 (Mouhib, arXiv:2611.22205) | paired twin moves |
+**Three-term progressions, W(r,3).** Valid colourings, not the best known bounds.
+
+| colours | ours | found by |
+|---|---|---|
+| 8 | W(8,3) > 533 | whole-colouring local search |
+| 11 | W(11,3) > 1207 | paired twin moves |
+| 13 | W(13,3) > 2392 | start from Heule's 12-colour string + paired moves |
+| 14 | W(14,3) > 2539 | start from Heule's 12-colour string + paired moves |
+| 15 | W(15,3) > 2782 | paired twin moves from the published 2776 colouring (period 1369) |
+| 17 | W(17,3) > 3654 | paired twin moves |
 
 **Long progressions, three colours (new track):**
 
@@ -23,16 +26,6 @@
 | 4–6 colours (12 bounds) | e.g. W(4,17) > 1.006·10^15, W(6,17) > 1.678·10^19 (×5.76) | Kim's Tables 2–3 | our W(3,k) and 3p blocks through Kim's Corollary 2.2. See `multicolour-cascade/` |
 | Hales–Jewett (3 table entries) | HJ(3,11) ≥ 604, HJ(3,17) ≥ 1,827, HJ(10,3) ≥ 1,276,180 | Mouhib's table (597, 1,810, 1,115,220) | from our W bounds via Mouhib's eq. (1). See `hales-jewett/` |
 
-**Correction:** W(8,3) > 533 is a valid colouring but **not a record** — L. Amaru published W(8,3) > 534 on
-25 Nov 2026 (Zenodo, doi:10.5281/zenodo.24538011), which we missed before publishing. Amaru also has
-W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 2017).
-
-## Leaderboard, three-term progressions (as we know it on 5 Dec 2026)
-
-2, 3, 4: exact (9, 27, 76) · 5: >170 Heule · 6: >225 Rabung–Lotts · 7: >345 Amaru · 8: >534 Amaru ·
-9: >763 Heule · 10: >940 Amaru · 11: >1207 **ours** · 12: >2329 Heule · 13: >2392 **ours** · 14: >2539 **ours** ·
-15: >2782 **ours** · 16: >3237 arXiv:2611.41715 · 17: >3654 **ours**
-
 ## What we learned
 
 - Paired twin moves (`search/pair.c`) went further than the published whole-colouring search on 11 and 17 colours.
@@ -40,16 +33,16 @@ W(7,3) > 345 and W(10,3) > 940. The published W(12,3) record is > 2329 (Heule 20
   `symsat.py`, `orbls.c`): 12 colours (m = 1164, group order 12), 9 colours (m = 381, order 3), 7 colours (m = 171, order 3).
 - Rigid vs extendable: the symmetric starts for 8, 11 and 17 colours extend easily; those for 7, 9 and 12 colours
   could not be extended by even one position (9-minute paired runs on 7 and 9; many methods on 12).
-- 15 colours: twin search from the published 2776 colouring reached 2782 (new record, 5 Dec); climbing from our
+- 15 colours: twin search from the published 2776 colouring reached 2782; climbing from our
   14-colour string had reached only 2726. 16 colours: neither approach extended the published 3237.
 - Failed on 5 Dec: S(6) ≥ 539 (record 538, McKenna), S(7) ≥ 1779, WS(8) ≥ 7115, W(8,3) ≥ 535 from Amaru's 534.
   The twin method extends records that leave slack; it does not stretch near-perfect symmetric ones.
-- 10 colours: from Heule's 888-long start, reached 921 (record 940).
+- 10 colours: from Heule's 888-long start, reached 921.
 
 ## Starting points saved
 
-- `starters/W_9_3_symmetric_len762.cert` — rebuilt symmetric 9-colour colouring (record needs length ≥ 764)
-- `starters/W_7_3_symmetric_len342.cert` — rebuilt symmetric 7-colour colouring (record needs length ≥ 346)
+- `starters/W_9_3_symmetric_len762.cert` — rebuilt symmetric 9-colour colouring
+- `starters/W_7_3_symmetric_len342.cert` — rebuilt symmetric 7-colour colouring
 
 ## Next ideas
 
