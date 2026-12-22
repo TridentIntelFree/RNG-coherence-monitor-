@@ -25,13 +25,15 @@
    "name": "not_needed",
    "says": "Nothing else we have good reason to accept requires a universal present.",
    "form": "K",
-   "basis": "assumed"
+   "basis": "assumed",
+   "why": "I know of no established result that requires one. That is weaker than knowing there is none."
   },
   {
    "name": "warrant",
    "says": "We have no good reason to believe in something that leaves no trace and isn't needed to explain anything.",
    "form": "(U & K) -> ~J",
-   "basis": "assumed"
+   "basis": "assumed",
+   "why": "Without some such rule, every traceless thing anyone can imagine has equal standing."
   }
  ],
  "conclusion": {
@@ -53,5 +55,10 @@
    "output": "  you walk at 1.4 m/s toward something 2.5e+06 light years away; a friend stands still\n\n  your 'now' over there is later than your friend's by 4.26 days\n  either of you must wait 2.5e+06 years to see any of it\n\n  no signal connects you to either 'now', so no experiment can favor one"
   }
  ],
- "leaves": "If entry 0002 pushes you to nonlocal influence, does the present come back with it?"
+ "leaves": "If entry 0002 pushes you to nonlocal influence, does the present come back with it?",
+ "terms": {
+  "universal present": "One set of events across the whole universe that is happening now for everyone.",
+  "good reason": "Something that would move a careful person who had no stake in the answer."
+ },
+ "study": "change"
 }

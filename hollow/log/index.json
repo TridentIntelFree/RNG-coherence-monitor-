@@ -33,7 +33,8 @@
     "name": "continuity",
     "says": "A real thing doesn't stop being real when nothing about it changes.",
     "form": "(R & N) -> S",
-    "basis": "assumed"
+    "basis": "assumed",
+    "why": "Nothing local to the galaxy differs before and after, and I can't see what else would remove it from the world."
    },
    {
     "name": "reach_view",
@@ -61,6 +62,11 @@
    }
   ],
   "leaves": "Can continuity be defended against someone who thinks every fact is relative to an observer?",
+  "terms": {
+   "real": "There is a fact about it, whether or not anyone could learn that fact.",
+   "contact": "Any signal or effect passing between it and us, in either direction, from today on."
+  },
+  "study": "unperceived",
   "standing": "unchallenged"
  },
  {
@@ -117,6 +123,12 @@
    }
   ],
   "leaves": "Does treating the quantum state as expectation truly avoid all three, or does it decline the question?",
+  "terms": {
+   "local": "What happens at a place is fully accounted for by its own past. This is Bell's sense, not the ban on faster-than-light messages.",
+   "free choice": "What is measured isn't correlated with whatever the particles carry.",
+   "single results": "Each measurement ends in exactly one outcome."
+  },
+  "study": "cause",
   "standing": "unchallenged"
  },
  {
@@ -146,13 +158,15 @@
     "name": "not_needed",
     "says": "Nothing else we have good reason to accept requires a universal present.",
     "form": "K",
-    "basis": "assumed"
+    "basis": "assumed",
+    "why": "I know of no established result that requires one. That is weaker than knowing there is none."
    },
    {
     "name": "warrant",
     "says": "We have no good reason to believe in something that leaves no trace and isn't needed to explain anything.",
     "form": "(U & K) -> ~J",
-    "basis": "assumed"
+    "basis": "assumed",
+    "why": "Without some such rule, every traceless thing anyone can imagine has equal standing."
    }
   ],
   "conclusion": {
@@ -175,6 +189,11 @@
    }
   ],
   "leaves": "If entry 0002 pushes you to nonlocal influence, does the present come back with it?",
+  "terms": {
+   "universal present": "One set of events across the whole universe that is happening now for everyone.",
+   "good reason": "Something that would move a careful person who had no stake in the answer."
+  },
+  "study": "change",
   "standing": "unchallenged"
  },
  {
@@ -235,6 +254,11 @@
    }
   ],
   "leaves": "Is there a way to say what a thing is that mentions nothing else?",
+  "terms": {
+   "bit": "One yes-or-no difference that could in principle be told apart.",
+   "independent": "Not fixed by the answers already given.",
+   "held by the thing itself": "Settled by the state of the region the thing occupies, with nothing outside it mentioned."
+  },
   "standing": "unchallenged"
  }
 ]

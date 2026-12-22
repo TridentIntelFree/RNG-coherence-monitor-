@@ -51,5 +51,11 @@
    "output": "  two entangled spins, far apart; angles 0, 90 on one side, 45, 135 on the other\n\n  best score of all 16 pre-written answer sheets   2.000\n  quantum prediction at these angles               2.828\n  most quantum mechanics ever allows               2.828\n  measured, Delft 2015 (Hensen et al.)             2.42 +/- 0.20\n\n  answer sheets lose here"
   }
  ],
- "leaves": "Does treating the quantum state as expectation truly avoid all three, or does it decline the question?"
+ "leaves": "Does treating the quantum state as expectation truly avoid all three, or does it decline the question?",
+ "terms": {
+  "local": "What happens at a place is fully accounted for by its own past. This is Bell's sense, not the ban on faster-than-light messages.",
+  "free choice": "What is measured isn't correlated with whatever the particles carry.",
+  "single results": "Each measurement ends in exactly one outcome."
+ },
+ "study": "cause"
 }

@@ -15,6 +15,8 @@ KINDS = {"argument", "objection", "reply", "question"}
 TOOLS = {"tension", "argue", "bell", "path", "now", "demon", "horizon", "bound"}
 BASIS = {"measured", "derived", "assumed"}
 
+DISPUTES = {d["id"] for d in json.loads((HERE / "library" / "disputes.json").read_text(encoding="utf-8"))}
+
 def replay(args):
     if not (isinstance(args, list) and args and all(isinstance(x, str) and len(x) <= 200 for x in args)):
         raise ValueError("a replay's args must be a list of short strings")
@@ -35,11 +37,15 @@ def argument(e):
         return ["premises: a list of 2 to 12"]
     if not isinstance(end, dict) or not text(end, "says", 400) or not text(end, "form", 200):
         return ["conclusion needs says and form"]
+    terms = e.get("terms")
+    if not isinstance(terms, dict) or not 1 <= len(terms) <= 8 or not all(isinstance(v, str) and 0 < len(v.strip()) <= 300 for v in terms.values()):
+        bad.append("terms: define the 1 to 8 words the argument turns on")
     for p in ps:
         if not all(text(p, k, n) for k, n in (("name", 30), ("says", 400), ("form", 200))):
             return ["every premise needs name, says and form"]
         if p.get("basis") not in BASIS: bad.append(f"{p['name']}: basis is measured, derived or assumed")
         elif p["basis"] != "assumed" and not text(p, "source", 300): bad.append(f"{p['name']}: name the source")
+        elif p["basis"] == "assumed" and not text(p, "why", 400): bad.append(f"{p['name']}: say why you assume it")
     if len({p["name"] for p in ps}) != len(ps): bad.append("two premises share a name")
     if not any(p.get("basis") in ("measured", "derived") for p in ps): bad.append("nothing here touches the world: at least one premise must be measured or derived")
     for k, why in (("use", "what this conclusion changes"), ("breaks_if", "what would show it wrong"),
@@ -59,6 +65,7 @@ def problems(path, e, earlier):
     if e.get("id") != path.name[:4]: bad.append("id must match the file name")
     for k, n in (("visitor", 80), ("date", 10), ("title", 120), ("body", 6000), ("leaves", 400)):
         if not text(e, k, n): bad.append(f"{k}: text, up to {n} characters")
+    if e.get("study") is not None and e["study"] not in DISPUTES: bad.append("study: a dispute from the library, or leave it out")
     kind, old = e.get("kind"), earlier.get(e.get("answers"))
     if kind not in KINDS: bad.append("kind: " + ", ".join(sorted(KINDS)))
     if e.get("answers") is not None and old is None: bad.append("answers must be the id of an earlier entry, or null")

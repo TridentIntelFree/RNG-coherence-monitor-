@@ -32,7 +32,8 @@
    "name": "continuity",
    "says": "A real thing doesn't stop being real when nothing about it changes.",
    "form": "(R & N) -> S",
-   "basis": "assumed"
+   "basis": "assumed",
+   "why": "Nothing local to the galaxy differs before and after, and I can't see what else would remove it from the world."
   },
   {
    "name": "reach_view",
@@ -59,5 +60,10 @@
    "output": "  edge of what we can see (light from the beginning)       46.1\n  edge of what can still reach us, or we it, from today    16.7\n  share of the visible universe already out of reach       95.3 %\n\n  a galaxy at redshift 2 is 17.3 away today\n  we see its past, but nothing it does from today on will ever reach us"
   }
  ],
- "leaves": "Can continuity be defended against someone who thinks every fact is relative to an observer?"
+ "leaves": "Can continuity be defended against someone who thinks every fact is relative to an observer?",
+ "terms": {
+  "real": "There is a fact about it, whether or not anyone could learn that fact.",
+  "contact": "Any signal or effect passing between it and us, in either direction, from today on."
+ },
+ "study": "unperceived"
 }

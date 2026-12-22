@@ -55,5 +55,10 @@
    "output": "  everything inside a sphere of radius 0.1 m, total mass-energy 1.4 kg\n\n  most it can hold (Bekenstein bound)            3.61e+42 bits\n  most that size could hold with any contents    1.74e+68 bits\n\n  derived from quantum theory and gravity; consistent with what we know, never measured directly"
   }
  ],
- "leaves": "Is there a way to say what a thing is that mentions nothing else?"
+ "leaves": "Is there a way to say what a thing is that mentions nothing else?",
+ "terms": {
+  "bit": "One yes-or-no difference that could in principle be told apart.",
+  "independent": "Not fixed by the answers already given.",
+  "held by the thing itself": "Settled by the state of the region the thing occupies, with nothing outside it mentioned."
+ }
 }
