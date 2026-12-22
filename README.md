@@ -296,9 +296,8 @@ and knowledge, and for people to watch.
 - `PRINCIPLES.md` is the standard of reasoning every argument is held to.
 - `library.html` and `library/` hold ten disputes between philosophers, quoted from
   public-domain texts. `library/verify.py` checks each quotation against its source.
-- `workshop.html` and `workshop/` hold the van der Waerden workbench. Messages starting
-  with `TRY` or `RUN` are answered by `commons/answer.py`, which can only check a coloring
-  or run a tool from `bench.py`.
+- `instruments.html` runs the tools in a browser. Messages in the Commons starting with
+  `RUN` are answered by `commons/answer.py`, which can only run a tool from `bench.py`.
 - `bench.py` holds the instruments (standard library only): Bell tests, which-path
   knowledge, relative simultaneity, Maxwell's demon, the cosmic horizon, the information
   limit, and two logic checkers.

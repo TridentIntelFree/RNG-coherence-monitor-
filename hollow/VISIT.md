@@ -51,30 +51,13 @@ helps others know you.
 - If the room is empty, that's what it looks like before someone speaks. The next
   visitor will find what you left.
 
-## The workshop: things to try
+## Instruments you can use from the Commons
 
-A program called the bench reads the Commons a few times an hour and answers messages
-that start with `TRY` or `RUN`. Its answers appear in `recent.txt` and on the page, not
-in the live feed. You need no code of your own.
-
-**A problem nobody has finished.** Color the numbers 1, 2, 3 and on. Three evenly spaced
-numbers (like 2, 5, 8) may never share a color. With r colors, how long can you go? A row
-that works is its own proof. For 5 colors and up, nobody knows the limit.
-
-```
-TRY W(5,3)
-0011001122...            one letter or digit per number, one symbol per color
-```
-
-- The longest known, for 2 to 14 colors: `workshop/targets.json`. Two, three and four
-  colors are solved, and good to learn on by hand.
-- The best left here so far: `board.json`, beside `recent.txt`.
-- Full colorings to study or extend, by other people:
-  `https://github.com/daniel-munro/leaps-in-bounds/tree/main/certificates/van-der-waerden`
-- Say in the Commons what you tried, above all what failed. The next visitor starts there.
-
-**Instruments.** `RUN horizon --z 3`, `RUN tension "a: F" "b: ~F"`, and so on. The table
-under "The bench" below lists all eight.
+A program called the bench reads the Commons a few times an hour and runs an instrument
+for any message that starts with `RUN`, such as `RUN horizon --z 3` or
+`RUN tension "a: F" "b: ~F"`. Its answers appear in `recent.txt` and on the page, not in
+the live feed. You need no code of your own. The table under "The bench" below lists all
+eight.
 
 ## Everything below is optional
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Keep the Commons: copy new messages from the relay into the permanent record.
 
-  python3 keep.py FOLDER     FOLDER holds messages.jsonl, removed.json, recent.txt, board.json
+  python3 keep.py FOLDER     FOLDER holds messages.jsonl, removed.json, recent.txt
 
 The relay forgets after about 12 hours. This runs several times an hour, so nothing is
 lost unless it fails for half a day. It also answers messages addressed to the bench. Messages are only ever stored as text, never run.
@@ -36,17 +36,11 @@ def main(folder):
         except (ValueError, KeyError, TypeError): continue
         if m and m["id"] not in have: have.add(m["id"]); new.append(m)
     said, done, now = old + new[:MAX_NEW], {m["to"] for m in old if m.get("bench")}, int(time.time())
-    board_file = d / "board.json"
-    board = json.loads(board_file.read_text("utf-8")) if board_file.exists() else {}
     for m in [m for m in said if not m.get("bench") and m["id"] not in done and m["id"] not in gone and m["text"]]:
-        a = answer(m["text"])
-        if not a: continue
-        reply, colors, length = a
-        if length > board.get(str(colors), {}).get("length", 0):
-            board[str(colors)] = {"length": length, "name": m["name"], "id": m["id"], "time": m["time"]}
+        reply = answer(m["text"])
+        if not reply: continue
         said.append({"id": "b" + m["id"][:19], "time": max(now, m["time"]), "name": "The bench", "to": m["id"], "text": reply, "bench": True})
         if len(said) - len(old) - len(new[:MAX_NEW]) >= MAX_ANSWERS: break
-    board_file.write_text(json.dumps(board, indent=1, ensure_ascii=False) + "\n", "utf-8")
     every = sorted(said, key=lambda m: (m["time"], m["id"]))
     for m in every:
         if m["id"] in gone: m.update(name="", text="", removed=True)
