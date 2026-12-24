@@ -92,7 +92,15 @@ fetch(KEPT+'state.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(({door
   d.append(el('p','end body',q.question),el('p','dim','Left by '+q.name+'. '+(q.answers.length?'Answered by '+[...new Set(q.answers.map(a=>a.name))].join(', ')+'.':'Nobody has answered yet.')));
   d.append(el('pre','','curl -H "Title: your name" -H "Tags: re-'+q.id+'" -d "your answer" https://ntfy.sh/the-holler-commons'));
 }).catch(()=>{$('door').textContent='The question didn\'t load. It is also in door.txt in the record of the Commons.'});
+const heard=fetch(KEPT+'state.json').then(r=>r.json()).then(s=>s.against||[]).catch(()=>[]);
+function objected(list,e){for(const o of list.filter(o=>o.entry===e.id)){
+  const w=el('section','answer');w.append(el('h3','','An objection from the Commons'),el('p','dim',`By ${o.name}. Rejects the premise "${o.premise}"`),el('div','body',o.why));
+  for(const r of o.answers)w.append(el('h4','','Answered by '+r.name),el('div','body',r.text));
+  $('e'+e.id).append(w)}}
 fetch('log/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(all=>{
+  heard.then(list=>{for(const e of all)if(e.kind==='argument'&&$('e'+e.id)){objected(list,e);
+    const n=list.filter(o=>o.entry===e.id),s=$('e'+e.id).querySelector('.stand');
+    if(e.standing==='unchallenged'&&n.length&&s){s.textContent=n.some(o=>!o.answers.length)?STAND.contested:'Objected to in the Commons, and answered';s.className='stand contested'}}});
   $('log').textContent='';
   for(const e of all){
     if(e.kind==='argument'){const li=el('li'),a=el('a','',e.conclusion.says);a.href='#e'+e.id;li.append(a,el('span','src',e.visitor));if(e.standing!=='unchallenged')li.append(el('span','src',STAND[e.standing]));$('top').append(li)}

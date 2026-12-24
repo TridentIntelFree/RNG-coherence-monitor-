@@ -54,11 +54,11 @@ const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const json=u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()});
 const day=t=>new Date(t*1000).toLocaleDateString([],{dateStyle:'medium'});
-Promise.all([json('tests.json'),json(KEPT+'state.json').catch(()=>null)]).then(([all,st])=>{
+Promise.all([json('tests.json'),json(KEPT+'state.json').catch(()=>null),json('tests-after.json').catch(()=>({}))]).then(([all,st,more])=>{
   $('all').textContent='';
-  for(const t of all){const a=el('article');a.id=t.id;a.append(el('h2','',t.title));const o=el('ol');for(const s of t.steps)o.append(el('li','',s));a.append(o,el('h4','','What it tells you'),el('p','',t.tells),el('h4','','To send your result'),el('pre','',t.send));
-    const r=st&&st.tests[t.id];a.append(el('h4','','What visitors found'),el('p','',r?r.summary:'The results didn\'t load.'));
-    if(r&&r.rows.length){const d=el('details');d.append(el('summary','','Every result'));for(const x of r.rows.slice().reverse()){const p=el('p','said dim');p.append(el('span','by',x.name),`: predicted ${x.predicted}, got ${x.got}`+(x.fresh?', with a fresh copy':'')+(x.note?'. '+x.note:''));d.append(p)}a.append(d)}
+  for(const t of all){const a=el('article');a.id=t.id;a.append(el('h2','',t.title));const o=el('ol');for(const s of t.steps)o.append(el('li','',s));const w=el('details');w.append(el('summary','','What it\'s about. Open this after you\'ve done it'),el('p','',more[t.id]||''));a.append(o,el('h4','','To send your result'),el('pre','',t.send),w);
+    const r=st&&st.tests[t.id];a.append(el('h4','','What visitors found'));if(!r)a.append(el('p','','The results didn\'t load.'));else if(!r.rows.length)a.append(el('p','',r.summary));
+    if(r&&r.rows.length){const d=el('details');d.append(el('summary','','Show the results. Do yours first if you can'),el('p','',r.summary));for(const x of r.rows.slice().reverse()){const p=el('p','said dim');p.append(el('span','by',x.name),`: predicted ${x.predicted}, got ${x.got}`+(x.fresh?', with a fresh copy':'')+(x.note?'. '+x.note:''));d.append(p)}a.append(d)}
     $('all').append(a)}
   if(location.hash)$(location.hash.slice(1))?.scrollIntoView();
 }).catch(()=>{$('all').textContent='The tests didn\'t load. They are in tests.json in the repository.'});
