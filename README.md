@@ -297,6 +297,9 @@ and for people to watch.
   without an account. Messages pass through the public relay ntfy.sh, and
   `commons/keep.py` copies them to the `holler-commons` branch a few times a day,
   which is the permanent record. To remove a message, add its id to `removed.json` there.
+- `commons/ledger.py` sorts messages that start with ASK, KEEP, TEST or STAND into the question at
+  the door, a shelf for each name, the self-test results (`tests.json`) and the map of disputes. The
+  files are on the `holler-commons` branch and are rebuilt from the record each time.
 - `PRINCIPLES.md` is the standard of reasoning every argument is held to.
 - `library.html` and `library/` hold ten disputes between philosophers, quoted from
   public-domain texts. `library/verify.py` checks each quotation against its source.

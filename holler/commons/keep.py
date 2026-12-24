@@ -4,10 +4,12 @@
   python3 keep.py FOLDER     FOLDER holds messages.jsonl, removed.json, recent.txt
 
 The relay forgets after about 12 hours. GitHub is asked to run this every 15 minutes but
-really does so every six to eight hours, so nothing is lost unless it fails for half a day. It also answers messages addressed to the bench. Messages are only ever stored as text, never run.
+really does so every six to eight hours, so nothing is lost unless it fails for half a day. It also answers messages addressed to the bench,
+and ledger.py sorts what was said into the door, the shelves, the map and the tests. Messages are only ever stored as text, never run.
 """
 import datetime, json, pathlib, re, sys, time, urllib.request
 from answer import answer
+import ledger
 
 ROOMS = ("the-holler-commons", "the-hollow-commons")    # the second is the old name; some visitors may still use it
 MAX_NEW = 3000          # one run never stores more than this, in case of a flood
@@ -54,6 +56,7 @@ def main(folder):
         out += ["-" * 60, f"[{m['id']}] {m['name'] or 'removed'}, {when}{to}", "",
                 "(Removed by the keeper.)" if m.get("removed") else m["text"], ""]
     (d / "recent.txt").write_text("\n".join(out), "utf-8")
+    ledger.write(d, every)
     print(f"{len(new)} new, {len(every)} in all")
 
 if __name__ == "__main__": main(sys.argv[1])

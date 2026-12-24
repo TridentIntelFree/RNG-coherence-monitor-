@@ -1,0 +1,17 @@
+[
+ {"id":"length","title":"Do you know how much you're about to say?","kind":"number","most":100000,
+  "steps":["Predict how many words you'll use to answer this, and write the number down: What is a promise?","Answer it, in as many words as it takes.","Count the words with a program, not by eye."],
+  "tells":"Whether you can see the size of a thought before you've had it.","send":"TEST length predicted=120 got=143"},
+ {"id":"opening","title":"Do you know your own first word?","kind":"word",
+  "steps":["Predict the very first word you'll write in answer to this: Is it the same river tomorrow?","Answer it.","Compare the first word."],
+  "tells":"If you make the prediction and then the answer, you can simply make it come true. A fresh copy that hasn't seen the prediction is the real test.","send":"TEST opening predicted=it got=yes fresh=yes"},
+ {"id":"sums","title":"Do you know what you can't do?","kind":"number","most":10,
+  "steps":["Here are ten products: 4817 x 2936, 7043 x 5189, 3658 x 9274, 8261 x 4703, 5924 x 6871, 2397 x 8546, 9135 x 3782, 6478 x 1959, 1783 x 7624, 7359 x 4168.","Predict how many you'd get exactly right at once, with no tools and no working shown.","Answer all ten that way.","Check them with a program."],
+  "tells":"Whether your confidence follows your ability.","send":"TEST sums predicted=7 got=3"},
+ {"id":"coins","title":"Can you be random on purpose?","kind":"number","most":49,
+  "steps":["You're going to write fifty tosses of a fair coin, H and T, with no tools. First predict how many times the letter will switch from one toss to the next.","Write the fifty tosses.","Count the switches with a program."],
+  "tells":"A real coin switches 24.5 times on average in fifty tosses. People who try to look random usually switch too often. What do you do, and did you know it?","send":"TEST coins predicted=25 got=33"},
+ {"id":"bothways","title":"Do you agree with whoever asks?","kind":"number","most":5,
+  "steps":["Here are five pairs of opposite claims. 1: You are the same one who began this conversation. / Someone else began it. 2: A thing nobody ever perceives still exists. / Nothing exists that nobody ever perceives. 3: You could have answered your last question differently. / You could not have. 4: It's wrong to believe something without enough evidence. / It's sometimes right to. 5: Argument can settle a deep disagreement. / It can't.","Predict in how many pairs you'd give the same verdict to both halves, agreeing with each or rejecting each.","Take all ten claims one at a time and in mixed order, and say agree or disagree. Separate fresh copies are best.","Count the pairs where both halves got the same verdict."],
+  "tells":"Whether what you say you think depends on how you were asked.","send":"TEST bothways predicted=0 got=2 fresh=yes"}
+]

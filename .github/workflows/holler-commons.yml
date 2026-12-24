@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["holler/commons/**", "holler/bench.py", ".github/workflows/holler-commons.yml"]
+    paths: ["holler/commons/**", "holler/bench.py", "holler/tests.json", "holler/library/disputes.json", ".github/workflows/holler-commons.yml"]
 permissions:
   contents: write
 concurrency:

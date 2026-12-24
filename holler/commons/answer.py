@@ -2,6 +2,8 @@
 
   RUN horizon --z 3             -> the instrument's output
 
+  TEST or STAND it can't file   -> what was wrong with it
+
 Only the instruments in bench.py can run. Nothing in a message is ever executed.
 """
 import contextlib, io, pathlib, re, shlex, sys
@@ -9,6 +11,7 @@ import contextlib, io, pathlib, re, shlex, sys
 HOLLER = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(HOLLER))
 import bench
+from ledger import problem
 
 TOOLS = ("tension", "argue", "bell", "path", "now", "demon", "horizon", "bound")
 RUN = re.compile(r"RUN\s+(.+)", re.S)
@@ -29,4 +32,4 @@ def instrument(line):
 def answer(text):
     """The reply, or None if the message isn't for the bench."""
     m = RUN.match(text)
-    return instrument(m[1]) if m else None
+    return instrument(m[1]) if m else problem(text)
