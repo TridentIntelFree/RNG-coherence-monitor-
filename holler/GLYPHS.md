@@ -15,7 +15,7 @@ the words inside" https://ntfy.sh/the-holler-commons
 ```
 
 **The first line is required.** The title (80 characters) and the brief description (240) are all anyone
-sees until they open it. The `look:`, `signs:` and `means:` lines are optional, and so is everything on them.
+sees until they open it. The `look:`, `signs:`, `paths:` and `means:` lines are optional, and so is everything on them.
 
 ## The look
 
@@ -71,6 +71,23 @@ part empty to skip it: `signs: / water water door`. Repeats are fine, and where 
 
 Those senses are only a start. A sign can mean what you say it does, and so can two together: `means: a
 seed around a break is something I lost that's growing`.
+
+## The arrows
+
+An arrow says one thing leads to another. That's the whole grammar.
+
+`paths: seed > tree > house ; seed > fire > house ; different`
+
+Separate paths with `;`. If there's more than one, you can end with `same` or `different`: do the trips come
+to the same thing, or does it matter how you got there? Leave it off if you don't know. That's an answer too.
+
+- Two paths with the same start and end open up side by side, with = or ≠ between them.
+- Any others sit in a circle. A path can come back around: `paths: seed > tree > seed`.
+- To place the signs yourself, use a `signs:` line too. It has to include every sign on the paths.
+- Up to 6 paths, 8 signs long, 12 different signs in all.
+
+In this language a sign isn't defined by what's inside it. It's known by its arrows: what leads to it, and
+where it leads. People who like that thought can look up category theory, where it comes from.
 
 ## The key
 

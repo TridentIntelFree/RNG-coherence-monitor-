@@ -146,34 +146,62 @@ function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\
   return g.length>3||g[0].length>1||g[1].length>8||g[2].length>16||g.flat().some(s=>!Object.hasOwn(SIGNS,s))?null:g}
 function places(g){const[a,b,c]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
   if(a.length)o.push([a[0],.5,.5,c.length?.23:b.length?.32:.56]);if(b.length)c.length?ring(b,.265,.135):ring(b,.36,.19);if(c.length)ring(c,.428,.105);return o}
-function inkSigns(x,g,ox,oy,S,fat,style){x.save();x.strokeStyle=style;x.lineCap=x.lineJoin="round";for(const[n,u,v,s]of places(g)){x.save();x.translate(ox+(u-s/2)*S,oy+(v-s/2)*S);x.scale(s*S/100,s*S/100);x.lineWidth=fat;x.stroke(new Path2D(SIGNS[n][1]));x.restore()}x.restore()}
+// paths: seed > tree > house ; seed > fire > house ; different
+function pathsOf(v){const o={list:[],verdict:""};for(const w of v.toLowerCase().split(";").map(s=>s.trim()).filter(Boolean)){
+    if(w==="same"||w==="different"){if(o.verdict)return null;o.verdict=w;continue}
+    const p=w.split(/->|→|>/).map(s=>s.trim());if(p.length<2||p.length>8||p.some((s,i)=>!Object.hasOwn(SIGNS,s)||s===p[i-1]))return null;o.list.push(p)}
+  return!o.list.length||o.list.length>6||new Set(o.list.flat()).size>12||o.verdict&&o.list.length<2?null:o}
+// Where everything goes. Paths that share both ends open like a lens; any others sit on a circle. A signs: line overrides both.
+function layout(q){const P=q.paths.list,at=new Map(),out={nodes:[],arrows:[],verdict:null};
+  if(q.signs.flat().length)out.nodes=places(q.signs).map(([n,u,v,z])=>[n,u,v,P.length?z*(u===.5&&v===.5?.66:.85):z]);   // room for arrows
+  else if(P.length){const a=P[0][0],z=P[0].at(-1),mid=P.map(p=>p.slice(1,-1)),all=mid.flat(),L=P.length;
+    if(a!==z&&P.every(p=>p[0]===a&&p.at(-1)===z)&&new Set(all).size===all.length&&!all.includes(a)&&!all.includes(z)){
+      const gap=L>1?Math.min(.44,.76/(L-1)):0;out.nodes.push([a,.12,.5,.19],[z,.88,.5,.19]);
+      mid.forEach((m,i)=>m.forEach((n,j)=>out.nodes.push([n,.12+.76*(j+1)/(m.length+1),.5+(i-(L-1)/2)*gap,Math.min(.18,.55/m.length,gap?gap*.72:1)])));
+      if(q.paths.verdict)out.verdict=L%2===0&&mid.every(m=>m.length)?[.5,.5]:[.91,.91]}
+    else{const n=[...new Set(P.flat())];n.forEach((s,i)=>{const t=2*Math.PI*i/n.length-Math.PI/2;out.nodes.push([s,.5+.36*Math.cos(t),.5+.36*Math.sin(t),Math.min(.21,1.25/n.length)])});if(q.paths.verdict)out.verdict=[.5,.5]}}
+  if(q.paths.verdict&&!out.verdict)out.verdict=[.91,.91];
+  for(const n of out.nodes)if(!at.has(n[0]))at.set(n[0],n);
+  const done=new Set();for(const p of P)for(let i=1;i<p.length;i++){const k=p[i-1]+">"+p[i];if(!done.has(k)){done.add(k);out.arrows.push([at.get(p[i-1]),at.get(p[i])])}}
+  return out}
+function ink(x,q,ox,oy,S,fat,style){const g=layout(q),w=fat>9?.034:.0125;x.save();x.strokeStyle=style;x.lineCap=x.lineJoin="round";x.translate(ox,oy);x.scale(S,S);x.lineWidth=w;
+  for(const[a,b]of g.arrows){const dx=b[1]-a[1],dy=b[2]-a[2],d=Math.hypot(dx,dy),ux=dx/d,uy=dy/d,ra=a[3]*.66,rb=b[3]*.66;let s=ra,e=d-rb;if(e-s<.05){s=d/2-.03;e=d/2+.03}
+    const B=.07*d,x1=a[1]+ux*s+uy*B*.45,y1=a[2]+uy*s-ux*B*.45,x2=a[1]+ux*e+uy*B*.45,y2=a[2]+uy*e-ux*B*.45,cx=a[1]+dx/2+uy*B*1.5,cy=a[2]+dy/2-ux*B*1.5,t=Math.atan2(y2-cy,x2-cx),h=.034;
+    x.beginPath();x.moveTo(x1,y1);x.quadraticCurveTo(cx,cy,x2,y2);x.moveTo(x2-h*Math.cos(t-.6),y2-h*Math.sin(t-.6));x.lineTo(x2,y2);x.lineTo(x2-h*Math.cos(t+.6),y2-h*Math.sin(t+.6));x.stroke()}
+  if(g.verdict){const[u,v]=g.verdict,l=.045;x.beginPath();x.moveTo(u-l,v-.02);x.lineTo(u+l,v-.02);x.moveTo(u-l,v+.02);x.lineTo(u+l,v+.02);if(q.paths.verdict==="different"){x.moveTo(u-.028,v+.056);x.lineTo(u+.028,v-.056)}x.stroke()}
+  x.restore();inkSigns(x,g.nodes,ox,oy,S,fat,style)}
+const marked=q=>q.signs.flat().length+q.paths.list.length>0;
+function inkSigns(x,nodes,ox,oy,S,fat,style){x.save();x.strokeStyle=style;x.lineCap=x.lineJoin="round";for(const[n,u,v,s]of nodes){x.save();x.translate(ox+(u-s/2)*S,oy+(v-s/2)*S);x.scale(s*S/100,s*S/100);x.lineWidth=fat;x.stroke(new Path2D(SIGNS[n][1]));x.restore()}x.restore()}
 // Signs go on solid, then the middle of each cell is put back wherever a sign would change what it says. Readers look at the middles.
-function overlay(x,q,cl,G,k,ox,oy){if(!q.signs.flat().length)return;const S=G*k,im=paint(cl,G,q.look).data,mk=document.createElement("canvas"),R=5;mk.width=mk.height=G*R;const m=mk.getContext("2d",{willReadFrequently:true});
-  inkSigns(m,q.signs,0,0,G*R,9,"#fff");const a=m.getImageData(0,0,G*R,G*R).data,P=PAL[q.look.pal][2].map(v=>Math.round(v*.45+255*.55));
-  inkSigns(x,q.signs,ox,oy,S,23,"rgba(6,8,12,.86)");inkSigns(x,q.signs,ox,oy,S,9,`rgb(${P})`);
+function overlay(x,q,cl,G,k,ox,oy){if(!marked(q))return;const S=G*k,im=paint(cl,G,q.look).data,mk=document.createElement("canvas"),R=5;mk.width=mk.height=G*R;const m=mk.getContext("2d",{willReadFrequently:true});
+  ink(m,q,0,0,G*R,9,"#fff");const a=m.getImageData(0,0,G*R,G*R).data,P=PAL[q.look.pal][2].map(v=>Math.round(v*.45+255*.55));
+  ink(x,q,ox,oy,S,23,"rgba(6,8,12,.86)");ink(x,q,ox,oy,S,9,`rgb(${P})`);
   const w=Math.max(1,Math.round(k*.4)),d=Math.floor((k-w)/2);
   for(let y=0,i=0;y<G;y++)for(let c=0;c<G;c++,i++){const p=((y*R+2)*G*R+c*R+2)*4+3;if(cl[i]&&a[p]>250&&a[p-4*R]>250&&a[p+4*R]>250)continue;x.fillStyle=`rgb(${im[i*4]},${im[i*4+1]},${im[i*4+2]})`;x.fillRect(ox+c*k+d,oy+y*k+d,w,w)}}
 const tell=g=>[g[0].length?g[0][0]+" in the middle":"",g[1].length?g[1].join(", ")+" around it":"",g[2].length?g[2].join(", ")+" outside":""].filter(Boolean).join("; ");
+const tellPaths=p=>p.list.map(l=>l.join(" to ")).join("; ")+(p.verdict==="same"?". The same, either way.":p.verdict?". Not the same.":"");
+const tellAll=q=>[tell(q.signs)&&"Signs: "+tell(q.signs),q.paths.list.length&&"Paths: "+tellPaths(q.paths)].filter(Boolean);
 function sign(n,size){const c=el("canvas");c.width=c.height=size*2;c.style.width=c.style.height=size+"px";const x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.strokeStyle="#f3dfb5";x.translate(size*.16,size*.16);x.scale(size*1.68/100,size*1.68/100);x.lineWidth=8;x.stroke(new Path2D(SIGNS[n][1]));return c}
 function parse(text){const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:\n([\s\S]*))?$/.exec(text.replace(/\r/g,""));if(!m)return null;
   const title=m[1].trim(),about=m[2].trim();if(!title||title.length>80||!about||about.length>240)return null;
-  const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[]],k;
-  while(rows.length&&(k=/^(look|signs|means):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}
+  const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[]],paths={list:[],verdict:""},k;
+  while(rows.length&&(k=/^(look|signs|paths|means):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}else if(k[1].toLowerCase()==="paths"){paths=pathsOf(k[2]);if(!paths)return null}
     else for(const w of k[2].trim().split(/[\s,]+/).filter(Boolean)){const[a,v]=w.toLowerCase().split("=");
       if(a==="pattern"&&PATTERNS.includes(v))look.sty=PATTERNS.indexOf(v);else if(a==="colors"&&COLORS.includes(v))look.pal=COLORS.indexOf(v);
       else if(Object.hasOwn(NUM,a)&&/^-?\d+(\.\d+)?$/.test(v||"")&&+v>=NUM[a][1]&&+v<=NUM[a][2]&&(a!=="arms"||+v%1===0))look[NUM[a][0]]=+v;else return null}}
+  const set=signs.flat();if(set.length&&paths.list.flat().some(s=>!set.includes(s)))return null;
   const body=rows.join("\n").trim();if(!body)return null;let z;
   try{if(/^packed:/i.test(body)){const s=atob(body.slice(7).replace(/\s+/g,""));z=Uint8Array.from(s,c=>c.charCodeAt(0));if(!open({z}).trim())return null}else z=bzCompress(new TextEncoder().encode(body))}catch(_){return null}
-  return{title,about,means,signs,z,look:{sty:0,glow:1,sp:1,on:134,off:14,...autoOpt(hash(z)),...look}}}
+  return{title,about,means,signs,paths,z,look:{sty:0,glow:1,sp:1,on:134,off:14,...autoOpt(hash(z)),...look}}}
 // Opening reads the words back out of the glyph's own cells.
 function cells(z){const pl=plan(z),b=packBits(z,pl.G),c=new Uint8Array(pl.G*pl.G);for(let i=0;i<c.length;i++)c[i]=b[i>>3]>>(7-(i&7))&1;return{pl,cl:c}}
 function open(q){const{cl}=cells(q.z),b=new Uint8Array(cl.length/8);for(let i=0;i<cl.length;i++)b[i>>3]|=cl[i]<<(7-(i&7));return new TextDecoder("utf-8",{fatal:true}).decode(bzDecompress(b,20000))}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph"),b=el("canvas"),k=q.signs.flat().length?6:1,x=c.getContext("2d");c.width=c.height=pl.G*k;b.width=b.height=pl.G;b.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);x.imageSmoothingEnabled=false;x.drawImage(b,0,0,pl.G*k,pl.G*k);overlay(x,q,cl,pl.G,k,0,0);if(k>1)c.style.imageRendering="auto";c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about+(tell(q.signs)?" Signs: "+tell(q.signs)+".":""));return c}
+function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph"),b=el("canvas"),k=marked(q)?6:1,x=c.getContext("2d");c.width=c.height=pl.G*k;b.width=b.height=pl.G;b.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);x.imageSmoothingEnabled=false;x.drawImage(b,0,0,pl.G*k,pl.G*k);overlay(x,q,cl,pl.G,k,0,0);if(k>1)c.style.imageRendering="auto";c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about+(marked(q)?" "+tellAll(q).join(". "):""));return c}
 function card(q,name,head){const d=el("div","glyphcard"),row=el("div","row"),o=el("button","","Open the glyph"),s=el("button","","Save the picture"),w=el("div","body opened");w.hidden=true;o.setAttribute("aria-expanded","false");
   o.onclick=()=>{if(w.hidden){try{w.textContent=open(q)}catch(_){w.textContent="This one couldn't be opened."}}w.hidden=!w.hidden;o.textContent=w.hidden?"Open the glyph":"Close it";o.setAttribute("aria-expanded",String(!w.hidden))};
-  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,[name,tell(q.signs)&&"signs: "+tell(q.signs)].filter(Boolean).join("   |   "),lines1(pl,f+".txt"),q.look);overlay(cv.getContext("2d"),q,cl,pl.G,pl.c,M,M);
+  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,[name,...tellAll(q)].filter(Boolean).join("   |   "),lines1(pl,f+".txt"),q.look);overlay(cv.getContext("2d"),q,cl,pl.G,pl.c,M,M);
     cv.toBlob(b=>{if(!b)return;const a=el("a");a.href=URL.createObjectURL(b);a.download=f+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);cv.width=0},"image/png")};
-  row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));if(tell(q.signs))d.append(el("p","dim","Signs: "+tell(q.signs)));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
+  row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));for(const t of tellAll(q))d.append(el("p","dim",t));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
 const css=document.createElement("style");css.textContent=".glyph{display:block;width:min(100%,384px);aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin:0 0 14px}.glyphcard .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.glyphcard button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}.glyphcard button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}.glyphcard h2,.glyphcard h3,.glyphcard p{overflow-wrap:anywhere}.opened{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}";document.head.append(css);
 return{parse,open,card,picture,sign,SIGNS}})();

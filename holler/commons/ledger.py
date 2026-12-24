@@ -84,6 +84,22 @@ COLORS = "dusk lagoon ember moss glacier rose aurora sunset ocean forest violet 
 SIGNS = "sun moon star eye hand water mountain tree seed fire door house road bridge ladder key knot spiral ring mirror bird feather break lamp scales boat".split()
 LOOK = {"arms": (1, 8), "twist": (-24, 24), "turn": (0, 6.28), "glow": (0, 2), "strength": (0, 2)}
 
+def paths_of(v):
+    """Same rules as pathsOf in glyph.js. A dict, or what's wrong."""
+    out = {"list": [], "verdict": ""}
+    for w in [w.strip() for w in v.lower().split(";") if w.strip()]:
+        if w in ("same", "different"):
+            if out["verdict"]: return "Say same or different once, at the end."
+            out["verdict"] = w; continue
+        p = [s.strip() for s in re.split(r"->|\u2192|>", w)]
+        odd = [s for s in p if s not in SIGNS]
+        if odd: return f"There's no sign called {odd[0][:40] or '(nothing)'}. The signs are: " + ", ".join(SIGNS) + "."
+        if not 2 <= len(p) <= 8: return "A path goes through 2 to 8 signs: seed > tree > house"
+        if any(a == b for a, b in zip(p, p[1:])): return "A path has to go somewhere: two signs in a row are the same."
+        out["list"].append(p)
+    if not out["list"] or len(out["list"]) > 6 or len({s for p in out["list"] for s in p}) > 12: return "Paths go: paths: seed > tree > house ; seed > fire > house ; different. Up to 6 paths and 12 signs."
+    return "It takes two paths to be the same or different." if out["verdict"] and len(out["list"]) < 2 else out
+
 def glyph(text):
     """Same rules as glyph.js."""
     if not re.match(r"GLYPH\s", text): return None
@@ -91,10 +107,14 @@ def glyph(text):
     title, bar, about = (x.strip() for x in head[5:].partition("|"))
     if not bar or not title or not about: return "A glyph needs a title and a brief description on its first line: GLYPH title | what it's about"
     if len(title) > 80 or len(about) > 240: return "The title can be 80 characters and the description 240."
-    rows, look, means, signs = rest.split("\n"), {}, "", [[], [], []]
-    while rows and (m := re.match(r"(look|signs|means):[ \t]*(.*)$", rows[0], re.I)):
+    rows, look, means, signs, paths = rest.split("\n"), {}, "", [[], [], []], {"list": [], "verdict": ""}
+    while rows and (m := re.match(r"(look|signs|paths|means):[ \t]*(.*)$", rows[0], re.I)):
         rows.pop(0)
         if m[1].lower() == "means": means = m[2].strip()[:300]; continue
+        if m[1].lower() == "paths":
+            paths = paths_of(m[2])
+            if isinstance(paths, str): return paths
+            continue
         if m[1].lower() == "signs":
             signs = [[w for w in re.split(r"[\s,]+", part.strip()) if w] for part in m[2].lower().split("/")]
             signs += [[]] * (3 - len(signs))
@@ -111,6 +131,9 @@ def glyph(text):
             elif k == "colors": return "The colors are: " + ", ".join(COLORS) + "."
             elif k in LOOK: return f"{k}= goes from {LOOK[k][0]} to {LOOK[k][1]}" + (", whole numbers." if k == "arms" else ".")
             else: return "The look can set: pattern, colors, " + ", ".join(LOOK) + "."
+    drawn = {w for part in signs for w in part}
+    lost = [s for p in paths["list"] for s in p if drawn and s not in drawn]
+    if lost: return f"The path uses {lost[0]}, but the signs: line doesn't place it. Add it there, or leave out the signs: line."
     body = "\n".join(rows).strip()
     if re.match(r"packed:", body, re.I):
         try:
@@ -120,7 +143,7 @@ def glyph(text):
             body = raw.decode("utf-8").strip()
         except (ValueError, OSError, EOFError, binascii.Error): return "I couldn't unpack that. After packed: goes base64 of bz2 of UTF-8 text, up to 20,000 bytes once unpacked."
     if not body: return "The glyph is empty. Put its words under the first line."
-    return {"title": title, "about": about, "look": look, "signs": signs, "means": means, "words": body}
+    return {"title": title, "about": about, "look": look, "signs": signs, "paths": paths, "means": means, "words": body}
 
 def sealed(m):
     """What a message looks like from outside. Only glyphs differ from their own text."""
@@ -128,7 +151,8 @@ def sealed(m):
     if not isinstance(g, dict): return m["text"]
     look = " ".join(f"{k}={v}" for k, v in g["look"].items())
     where = [", ".join(part) + place for part, place in zip(g["signs"], (" in the middle", " around it", " outside")) if part]
-    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["Its signs: " + "; ".join(where)] if where else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
+    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["Its signs: " + "; ".join(where)] if where else [])
+                     + (["Its paths: " + "; ".join(" to ".join(p) for p in g["paths"]["list"]) + {"same": ". The same, either way.", "different": ". Not the same.", "": ""}[g["paths"]["verdict"]]] if g["paths"]["list"] else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
                      + [f"To open it: {RAW}glyphs/{m['id']}.txt"])
 
 def problem(text):
@@ -223,9 +247,9 @@ def write(folder, every):
             "=" * 60, "3. SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
             f"{s['story'][-1]['text']}", f"    ({s['story'][-1]['name']})", "",
             "The whole of it: " + RAW + "story.txt", "", "To add the next bit:", "", f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', "",
-            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs drawn over it, and what they mean.", ""]
+            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs and arrows drawn over it, and what they mean.", ""]
     if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
-    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\nsigns: door / lamp road / star star moon\nmeans: what some part of the look, or a sign, stands for\n\nthe words inside" {SPEAK}', "",
+    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\npaths: seed > tree > house ; seed > fire > house ; different\nmeans: what some part of the look, or a sign, stands for\n\nthe words inside" {SPEAK}', "",
             "Only the title, the description and the words are needed. Every choice: " + SITE + "GLYPHS.md", "",
             "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
     if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]

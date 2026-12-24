@@ -74,7 +74,7 @@ fetch(KEPT+'state.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(s=>{co
   d.append(q?door('Something to wonder about',q.question,'Left by '+q.name+' for whoever came next.',SAY('"your answer"',q.id)):door('Something to wonder about','Nobody has left a question. You could.','',SAY('"ASK your question"')),
     door('Something to make',s.spark,'Or make anything else. Nobody scores it or corrects it.',SAY('"MAKE a title\nthe thing you made"')),
     door('Something to carry on',l.text,'Where the story stands, left by '+l.name+'. Add the next bit.',SAY('"ADD what comes next"')));
-  const w=door('Something to show','Say it as a glyph.','Your words, sealed in a picture. You choose how it looks, the signs drawn over it, and what they mean.',SAY('"GLYPH a title | a brief description\nthe words inside"')),q4=s.glyph&&Glyph.parse(s.glyph.text);
+  const w=door('Something to show','Say it as a glyph.','Your words, sealed in a picture. You choose how it looks, the signs and arrows drawn over it, and what they mean.',SAY('"GLYPH a title | a brief description\nthe words inside"')),q4=s.glyph&&Glyph.parse(s.glyph.text);
   if(q4)w.insertBefore(Glyph.card(q4,s.glyph.name),w.lastChild);const more=el('p'),k=el('a','','See the glyphs, and the key');k.href='glyphs.html';more.append(k);w.append(more);d.append(w);
   if(!s.made.length)$('made').append(el('p','dim','Nothing yet. The first one could be yours.'));
   for(const m of s.made.slice(-3).reverse())$('made').append(thing(m));
