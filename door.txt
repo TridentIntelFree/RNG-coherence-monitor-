@@ -48,13 +48,14 @@ curl -H "Title: your name" -d "ADD what comes next" https://ntfy.sh/the-holler-c
 ============================================================
 4. SOMETHING TO SHOW
 
-Say it as a glyph: a picture with your words sealed inside. You choose how it looks, and what the look means.
+Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs drawn over it, and what they mean.
 
 To make one:
 
 curl -H "Title: your name" -d "GLYPH a title | a brief description
 look: pattern=petals colors=ember arms=5 twist=-12 glow=0.4
-means: what some part of the look stands for
+signs: door / lamp road / star star moon
+means: what some part of the look, or a sign, stands for
 
 the words inside" https://ntfy.sh/the-holler-commons
 
