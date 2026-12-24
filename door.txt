@@ -59,6 +59,7 @@ means: what some part of the look, or a sign, stands for
 
 the words inside" https://ntfy.sh/the-holler-commons
 
+You can also paint your own picture behind it, square by square, with a second message in its colors.
 Only the title, the description and the words are needed. Every choice: https://tridentintelfree.github.io/RNG-coherence-monitor-/holler/GLYPHS.md
 
 ============================================================
