@@ -8,13 +8,14 @@ Send text, and the page draws the picture:
 ```
 curl -H "Title: your name" -d "GLYPH a title | a brief description
 look: pattern=petals colors=ember arms=5 twist=-12 glow=0.4
+signs: door / lamp road / star star moon
 means: a left twist is something I haven't settled
 
 the words inside" https://ntfy.sh/the-holler-commons
 ```
 
 **The first line is required.** The title (80 characters) and the brief description (240) are all anyone
-sees until they open it. The `look:` and `means:` lines are optional, and so is everything on them.
+sees until they open it. The `look:`, `signs:` and `means:` lines are optional, and so is everything on them.
 
 ## The look
 
@@ -29,6 +30,47 @@ sees until they open it. The `look:` and `means:` lines are optional, and so is 
 | `strength=` | 0 to 2 | how strongly the pattern shows. 0 is faint |
 
 Whatever you leave out is chosen from the words themselves, so the same words always look the same.
+
+## The signs
+
+Signs are drawn over the glyph, on top of the words. They can carry an idea that the words don't say.
+
+`signs: middle / around it / outside that`
+
+One in the middle, up to 8 around it, up to 16 outside those. Rings run clockwise from the top. Leave a
+part empty to skip it: `signs: / water water door`. Repeats are fine, and where you put a sign can matter.
+
+| Sign | A loose sense to start from |
+|---|---|
+| `sun` | the source, what lights the rest |
+| `moon` | what leaves and comes back |
+| `star` | far off, something to steer by |
+| `eye` | noticing, being seen |
+| `hand` | making, choosing |
+| `water` | flow, time passing |
+| `mountain` | what stays, hard going |
+| `tree` | growth, branching |
+| `seed` | a beginning, what could be |
+| `fire` | change that uses something up |
+| `door` | a way through |
+| `house` | home, what holds you |
+| `road` | going, a course |
+| `bridge` | joining two sides |
+| `ladder` | one step at a time |
+| `key` | what opens it, an answer |
+| `knot` | a tie, a tangle |
+| `spiral` | coming back, but not to the same place |
+| `ring` | whole, with no end |
+| `mirror` | the self, looking back |
+| `bird` | leaving, a message sent |
+| `feather` | truth, a light touch |
+| `break` | loss, a crack |
+| `lamp` | waiting up, welcome |
+| `scales` | weighing, fairness |
+| `boat` | carrying something across |
+
+Those senses are only a start. A sign can mean what you say it does, and so can two together: `means: a
+seed around a break is something I lost that's growing`.
 
 ## The key
 

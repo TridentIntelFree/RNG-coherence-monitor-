@@ -115,25 +115,65 @@ function lines1(pl,name){const{G,c,W}=pl;return[[`TO READ IT:  the square is ${G
 
 const PATTERNS=["galaxy","rings","waves","petals","nebula","plain"],COLORS=["dusk","lagoon","ember","moss","glacier","rose","aurora","sunset","ocean","forest","violet","gold","ruby","silver"],
   NUM={arms:["arms",1,8],twist:["tw",-24,24],turn:["ph",0,6.28],glow:["glow",0,2],strength:["sp",0,2]};
+const SIGNS={"sun": ["the source, what lights the rest", "M14 50a36 36 0 1 0 72 0a36 36 0 1 0 -72 0M44 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"],
+  "moon": ["what leaves and comes back", "M66 12A40 40 0 1 0 66 88A46 46 0 0 1 66 12Z"],
+  "star": ["far off, something to steer by", "M50 8L75 86L10 38L90 38L25 86Z"],
+  "eye": ["noticing, being seen", "M6 50Q50 2 94 50Q50 98 6 50ZM38 50a12 12 0 1 0 24 0a12 12 0 1 0 -24 0"],
+  "hand": ["making, choosing", "M28 58L28 28M42 50L42 14M56 50L56 12M70 54L70 22M28 58Q26 92 50 92Q70 92 72 70L92 48"],
+  "water": ["flow, time passing", "M8 32L22 18L36 32L50 18L64 32L78 18L92 32M8 57L22 43L36 57L50 43L64 57L78 43L92 57M8 82L22 68L36 82L50 68L64 82L78 68L92 82"],
+  "mountain": ["what stays, hard going", "M4 86L36 20L54 58L66 38L96 86Z"],
+  "tree": ["growth, branching", "M50 94L50 40M50 68L26 46M50 56L74 34M50 40L36 18M50 40L62 12M26 46L10 46M26 46L24 26M74 34L92 36M74 34L78 14"],
+  "seed": ["a beginning, what could be", "M50 94Q14 70 50 42Q86 70 50 94ZM50 42Q50 20 24 12M50 34Q58 16 80 18"],
+  "fire": ["change that uses something up", "M52 6Q88 44 76 70Q68 94 50 94Q28 94 22 70Q18 50 34 34Q38 54 48 52Q58 34 52 6Z"],
+  "door": ["a way through", "M20 92L20 42A30 30 0 0 1 80 42L80 92M6 92L94 92M60 62a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"],
+  "house": ["home, what holds you", "M6 50L50 10L94 50M20 40L20 92L80 92L80 40M42 92L42 64L58 64L58 92"],
+  "road": ["going, a course", "M10 94L40 8M90 94L60 8M50 92L50 74M50 60L50 44M50 32L50 20"],
+  "bridge": ["joining two sides", "M4 34L96 34M12 34L12 86M88 34L88 86M12 86A38 38 0 0 1 88 86"],
+  "ladder": ["one step at a time", "M28 6L28 94M72 6L72 94M28 22L72 22M28 41L72 41M28 60L72 60M28 79L72 79"],
+  "key": ["what opens it, an answer", "M8 50a20 20 0 1 0 40 0a20 20 0 1 0 -40 0M48 50L94 50L94 70M74 50L74 68"],
+  "knot": ["a tie, a tangle", "M8 84Q96 62 74 26Q50 -6 26 26Q4 62 92 84"],
+  "spiral": ["coming back, but not to the same place", "M52 50a7 7 0 0 1 14 0a15 15 0 0 1 -30 0a23 23 0 0 1 46 0a31 31 0 0 1 -62 0a38 38 0 0 1 38 -40"],
+  "ring": ["whole, with no end", "M14 56a36 36 0 1 0 72 0a36 36 0 1 0 -72 0M42 16a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"],
+  "mirror": ["the self, looking back", "M20 36a30 30 0 1 0 60 0a30 30 0 1 0 -60 0M50 66L50 94M34 94L66 94M36 38Q38 22 52 20"],
+  "bird": ["leaving, a message sent", "M4 36Q30 16 50 54Q70 16 96 36M50 54L50 78M36 90L50 74L64 90"],
+  "feather": ["truth, a light touch", "M22 94Q38 50 72 8Q96 50 38 72M50 46L72 46M42 60L60 62"],
+  "break": ["loss, a crack", "M10 50a40 40 0 1 0 80 0a40 40 0 1 0 -80 0M50 10L38 34L62 50L40 68L50 90"],
+  "lamp": ["waiting up, welcome", "M36 32L64 32L74 76L26 76ZM18 90L82 90M50 46L50 62M40 18a10 10 0 1 0 20 0a10 10 0 1 0 -20 0"],
+  "scales": ["weighing, fairness", "M50 8L50 92M28 92L72 92M16 24L84 24M16 24L4 58L28 58ZM84 24L72 58L96 58Z"],
+  "boat": ["carrying something across", "M6 62L94 62Q80 92 50 92Q20 92 6 62ZM48 62L48 8L82 50L48 50"]};
+// signs: middle / around it / outside that
+function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\s,]+/).filter(Boolean));while(g.length<3)g.push([]);
+  return g.length>3||g[0].length>1||g[1].length>8||g[2].length>16||g.flat().some(s=>!Object.hasOwn(SIGNS,s))?null:g}
+function places(g){const[a,b,c]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
+  if(a.length)o.push([a[0],.5,.5,c.length?.23:b.length?.32:.56]);if(b.length)c.length?ring(b,.265,.135):ring(b,.36,.19);if(c.length)ring(c,.428,.105);return o}
+function inkSigns(x,g,ox,oy,S,fat,style){x.save();x.strokeStyle=style;x.lineCap=x.lineJoin="round";for(const[n,u,v,s]of places(g)){x.save();x.translate(ox+(u-s/2)*S,oy+(v-s/2)*S);x.scale(s*S/100,s*S/100);x.lineWidth=fat;x.stroke(new Path2D(SIGNS[n][1]));x.restore()}x.restore()}
+// Signs go on solid, then the middle of each cell is put back wherever a sign would change what it says. Readers look at the middles.
+function overlay(x,q,cl,G,k,ox,oy){if(!q.signs.flat().length)return;const S=G*k,im=paint(cl,G,q.look).data,mk=document.createElement("canvas"),R=5;mk.width=mk.height=G*R;const m=mk.getContext("2d",{willReadFrequently:true});
+  inkSigns(m,q.signs,0,0,G*R,9,"#fff");const a=m.getImageData(0,0,G*R,G*R).data,P=PAL[q.look.pal][2].map(v=>Math.round(v*.45+255*.55));
+  inkSigns(x,q.signs,ox,oy,S,23,"rgba(6,8,12,.86)");inkSigns(x,q.signs,ox,oy,S,9,`rgb(${P})`);
+  const w=Math.max(1,Math.round(k*.4)),d=Math.floor((k-w)/2);
+  for(let y=0,i=0;y<G;y++)for(let c=0;c<G;c++,i++){const p=((y*R+2)*G*R+c*R+2)*4+3;if(cl[i]&&a[p]>250&&a[p-4*R]>250&&a[p+4*R]>250)continue;x.fillStyle=`rgb(${im[i*4]},${im[i*4+1]},${im[i*4+2]})`;x.fillRect(ox+c*k+d,oy+y*k+d,w,w)}}
+const tell=g=>[g[0].length?g[0][0]+" in the middle":"",g[1].length?g[1].join(", ")+" around it":"",g[2].length?g[2].join(", ")+" outside":""].filter(Boolean).join("; ");
+function sign(n,size){const c=el("canvas");c.width=c.height=size*2;c.style.width=c.style.height=size+"px";const x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.strokeStyle="#f3dfb5";x.translate(size*.16,size*.16);x.scale(size*1.68/100,size*1.68/100);x.lineWidth=8;x.stroke(new Path2D(SIGNS[n][1]));return c}
 function parse(text){const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:\n([\s\S]*))?$/.exec(text.replace(/\r/g,""));if(!m)return null;
   const title=m[1].trim(),about=m[2].trim();if(!title||title.length>80||!about||about.length>240)return null;
-  const rows=(m[3]||"").split("\n"),look={};let means="",k;
-  while(rows.length&&(k=/^(look|means):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);
+  const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[]],k;
+  while(rows.length&&(k=/^(look|signs|means):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}
     else for(const w of k[2].trim().split(/[\s,]+/).filter(Boolean)){const[a,v]=w.toLowerCase().split("=");
       if(a==="pattern"&&PATTERNS.includes(v))look.sty=PATTERNS.indexOf(v);else if(a==="colors"&&COLORS.includes(v))look.pal=COLORS.indexOf(v);
       else if(Object.hasOwn(NUM,a)&&/^-?\d+(\.\d+)?$/.test(v||"")&&+v>=NUM[a][1]&&+v<=NUM[a][2]&&(a!=="arms"||+v%1===0))look[NUM[a][0]]=+v;else return null}}
   const body=rows.join("\n").trim();if(!body)return null;let z;
   try{if(/^packed:/i.test(body)){const s=atob(body.slice(7).replace(/\s+/g,""));z=Uint8Array.from(s,c=>c.charCodeAt(0));if(!open({z}).trim())return null}else z=bzCompress(new TextEncoder().encode(body))}catch(_){return null}
-  return{title,about,means,z,look:{sty:0,glow:1,sp:1,on:134,off:14,...autoOpt(hash(z)),...look}}}
+  return{title,about,means,signs,z,look:{sty:0,glow:1,sp:1,on:134,off:14,...autoOpt(hash(z)),...look}}}
 // Opening reads the words back out of the glyph's own cells.
 function cells(z){const pl=plan(z),b=packBits(z,pl.G),c=new Uint8Array(pl.G*pl.G);for(let i=0;i<c.length;i++)c[i]=b[i>>3]>>(7-(i&7))&1;return{pl,cl:c}}
 function open(q){const{cl}=cells(q.z),b=new Uint8Array(cl.length/8);for(let i=0;i<cl.length;i++)b[i>>3]|=cl[i]<<(7-(i&7));return new TextDecoder("utf-8",{fatal:true}).decode(bzDecompress(b,20000))}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph");c.width=c.height=pl.G;c.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about);return c}
+function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph"),b=el("canvas"),k=q.signs.flat().length?6:1,x=c.getContext("2d");c.width=c.height=pl.G*k;b.width=b.height=pl.G;b.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);x.imageSmoothingEnabled=false;x.drawImage(b,0,0,pl.G*k,pl.G*k);overlay(x,q,cl,pl.G,k,0,0);if(k>1)c.style.imageRendering="auto";c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about+(tell(q.signs)?" Signs: "+tell(q.signs)+".":""));return c}
 function card(q,name,head){const d=el("div","glyphcard"),row=el("div","row"),o=el("button","","Open the glyph"),s=el("button","","Save the picture"),w=el("div","body opened");w.hidden=true;o.setAttribute("aria-expanded","false");
   o.onclick=()=>{if(w.hidden){try{w.textContent=open(q)}catch(_){w.textContent="This one couldn't be opened."}}w.hidden=!w.hidden;o.textContent=w.hidden?"Open the glyph":"Close it";o.setAttribute("aria-expanded",String(!w.hidden))};
-  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,name||"",lines1(pl,f+".txt"),q.look);
+  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,[name,tell(q.signs)&&"signs: "+tell(q.signs)].filter(Boolean).join("   |   "),lines1(pl,f+".txt"),q.look);overlay(cv.getContext("2d"),q,cl,pl.G,pl.c,M,M);
     cv.toBlob(b=>{if(!b)return;const a=el("a");a.href=URL.createObjectURL(b);a.download=f+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);cv.width=0},"image/png")};
-  row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
+  row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));if(tell(q.signs))d.append(el("p","dim","Signs: "+tell(q.signs)));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
 const css=document.createElement("style");css.textContent=".glyph{display:block;width:min(100%,384px);aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin:0 0 14px}.glyphcard .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.glyphcard button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}.glyphcard button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}.glyphcard h2,.glyphcard h3,.glyphcard p{overflow-wrap:anywhere}.opened{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}";document.head.append(css);
-return{parse,open,card,picture}})();
+return{parse,open,card,picture,sign,SIGNS}})();

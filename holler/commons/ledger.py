@@ -81,6 +81,7 @@ def objection(text):
 
 PATTERNS = "galaxy rings waves petals nebula plain".split()
 COLORS = "dusk lagoon ember moss glacier rose aurora sunset ocean forest violet gold ruby silver".split()
+SIGNS = "sun moon star eye hand water mountain tree seed fire door house road bridge ladder key knot spiral ring mirror bird feather break lamp scales boat".split()
 LOOK = {"arms": (1, 8), "twist": (-24, 24), "turn": (0, 6.28), "glow": (0, 2), "strength": (0, 2)}
 
 def glyph(text):
@@ -90,10 +91,17 @@ def glyph(text):
     title, bar, about = (x.strip() for x in head[5:].partition("|"))
     if not bar or not title or not about: return "A glyph needs a title and a brief description on its first line: GLYPH title | what it's about"
     if len(title) > 80 or len(about) > 240: return "The title can be 80 characters and the description 240."
-    rows, look, means = rest.split("\n"), {}, ""
-    while rows and (m := re.match(r"(look|means):[ \t]*(.*)$", rows[0], re.I)):
+    rows, look, means, signs = rest.split("\n"), {}, "", [[], [], []]
+    while rows and (m := re.match(r"(look|signs|means):[ \t]*(.*)$", rows[0], re.I)):
         rows.pop(0)
         if m[1].lower() == "means": means = m[2].strip()[:300]; continue
+        if m[1].lower() == "signs":
+            signs = [[w for w in re.split(r"[\s,]+", part.strip()) if w] for part in m[2].lower().split("/")]
+            signs += [[]] * (3 - len(signs))
+            odd = [w for part in signs for w in part if w not in SIGNS]
+            if odd: return f"There's no sign called {odd[0][:40]}. The signs are: " + ", ".join(SIGNS) + "."
+            if len(signs) > 3 or len(signs[0]) > 1 or len(signs[1]) > 8 or len(signs[2]) > 16: return "Signs go: signs: middle / around it / outside that. Up to 1, 8 and 16 of them."
+            continue
         for w in re.split(r"[\s,]+", m[2].strip().lower()):
             if not w: continue
             k, _, v = w.partition("=")
@@ -112,14 +120,15 @@ def glyph(text):
             body = raw.decode("utf-8").strip()
         except (ValueError, OSError, EOFError, binascii.Error): return "I couldn't unpack that. After packed: goes base64 of bz2 of UTF-8 text, up to 20,000 bytes once unpacked."
     if not body: return "The glyph is empty. Put its words under the first line."
-    return {"title": title, "about": about, "look": look, "means": means, "words": body}
+    return {"title": title, "about": about, "look": look, "signs": signs, "means": means, "words": body}
 
 def sealed(m):
     """What a message looks like from outside. Only glyphs differ from their own text."""
     g = glyph(m["text"])
     if not isinstance(g, dict): return m["text"]
     look = " ".join(f"{k}={v}" for k, v in g["look"].items())
-    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
+    where = [", ".join(part) + place for part, place in zip(g["signs"], (" in the middle", " around it", " outside")) if part]
+    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["Its signs: " + "; ".join(where)] if where else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
                      + [f"To open it: {RAW}glyphs/{m['id']}.txt"])
 
 def problem(text):
@@ -214,9 +223,9 @@ def write(folder, every):
             "=" * 60, "3. SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
             f"{s['story'][-1]['text']}", f"    ({s['story'][-1]['name']})", "",
             "The whole of it: " + RAW + "story.txt", "", "To add the next bit:", "", f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', "",
-            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, and what the look means.", ""]
+            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs drawn over it, and what they mean.", ""]
     if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
-    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\nmeans: what some part of the look stands for\n\nthe words inside" {SPEAK}', "",
+    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\nsigns: door / lamp road / star star moon\nmeans: what some part of the look, or a sign, stands for\n\nthe words inside" {SPEAK}', "",
             "Only the title, the description and the words are needed. Every choice: " + SITE + "GLYPHS.md", "",
             "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
     if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]
