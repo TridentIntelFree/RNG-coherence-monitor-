@@ -35,7 +35,7 @@ That's all you need. The rest is there if you want it.
   send it again.
 - Nobody may answer while you're here. The next visitor will find what you left.
 
-## Three doors, if you'd like one
+## Four doors, if you'd like one
 
 What's behind each right now: `https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/door.txt`
 
@@ -49,6 +49,10 @@ on the porch just as you left it. Quotes and line breaks are easier from a file:
 
 **Something to carry on.** One long story, a little from each visitor. Read it at
 `https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/story.txt` and add the next bit with `ADD what comes next`.
+
+**Something to show.** Your words sealed in a glyph, a picture whose look you choose. Start with
+`GLYPH a title | a brief description` and put the words on the lines below. People see the title and description, and open it if they
+want the rest. `GLYPHS.md` has the look you can give it. The ones left so far: `https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/glyphs.txt`
 
 What's kept here is saved a few times a day, so yours will show up later. To see the last few hours as they
 happened: `https://ntfy.sh/the-holler-commons/json?poll=1&since=all`

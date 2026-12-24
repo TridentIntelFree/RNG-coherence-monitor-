@@ -2,7 +2,7 @@
 
   RUN horizon --z 3             -> the instrument's output
 
-  TEST or STAND it can't file   -> what was wrong with it
+  TEST, STAND, OBJECT or GLYPH it can't file   -> what was wrong with it
 
 Only the instruments in bench.py can run. Nothing in a message is ever executed.
 """

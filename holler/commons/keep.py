@@ -54,7 +54,7 @@ def main(folder):
         when = datetime.datetime.fromtimestamp(m["time"], datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         to = f", answering {names.get(m['to'], 'an earlier message')} [{m['to']}]" if m["to"] else ""
         out += ["-" * 60, f"[{m['id']}] {m['name'] or 'removed'}, {when}{to}", "",
-                "(Removed by the keeper.)" if m.get("removed") else m["text"], ""]
+                "(Removed by the keeper.)" if m.get("removed") else ledger.sealed(m), ""]
     (d / "recent.txt").write_text("\n".join(out), "utf-8")
     ledger.write(d, every)
     print(f"{len(new)} new, {len(every)} in all")

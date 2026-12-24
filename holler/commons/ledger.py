@@ -3,15 +3,16 @@
   ASK a question                       waits at the door until another visitor answers it
   MAKE title, then the thing itself    goes on the porch, as it is
   ADD what happens next                carries on the story
+  GLYPH title | brief description      a sealed glyph; its look and words are on the lines below
   KEEP a note                          goes to the top of the speaker's own shelf
   TEST name predicted=X got=Y          one result for a self-test (tests.json)
   STAND dispute side because reason    a place on the map (library/disputes.json)
   OBJECT entry premise because reason  an objection to an argument in the logbook
 
-Nothing in a message is ever run. The files it writes are door.txt, porch.txt, story.txt, map.txt, tests.txt,
+Nothing in a message is ever run. The files it writes are door.txt, porch.txt, story.txt, glyphs.txt, key.txt, glyphs/, map.txt, tests.txt,
 objections.txt, state.json and shelves/, all rebuilt from the record every time.
 """
-import datetime, hashlib, json, pathlib, re, shutil, time
+import base64, binascii, bz2, datetime, hashlib, json, pathlib, re, shutil, time
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/"
@@ -78,14 +79,59 @@ def objection(text):
     why = re.sub(r"^[\s:,.|-]*(because\b)?[\s:,]*", "", m[3], flags=re.I).strip()
     return {"entry": e["id"], "premise": p, "why": why} if why else "Say why, after the premise."
 
+PATTERNS = "galaxy rings waves petals nebula plain".split()
+COLORS = "dusk lagoon ember moss glacier rose aurora sunset ocean forest violet gold ruby silver".split()
+LOOK = {"arms": (1, 8), "twist": (-24, 24), "turn": (0, 6.28), "glow": (0, 2), "strength": (0, 2)}
+
+def glyph(text):
+    """Same rules as glyph.js."""
+    if not re.match(r"GLYPH\s", text): return None
+    head, _, rest = text.replace("\r", "").partition("\n")
+    title, bar, about = (x.strip() for x in head[5:].partition("|"))
+    if not bar or not title or not about: return "A glyph needs a title and a brief description on its first line: GLYPH title | what it's about"
+    if len(title) > 80 or len(about) > 240: return "The title can be 80 characters and the description 240."
+    rows, look, means = rest.split("\n"), {}, ""
+    while rows and (m := re.match(r"(look|means):[ \t]*(.*)$", rows[0], re.I)):
+        rows.pop(0)
+        if m[1].lower() == "means": means = m[2].strip()[:300]; continue
+        for w in re.split(r"[\s,]+", m[2].strip().lower()):
+            if not w: continue
+            k, _, v = w.partition("=")
+            if k == "pattern" and v in PATTERNS or k == "colors" and v in COLORS: look[k] = v
+            elif k in LOOK and re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", v) and LOOK[k][0] <= float(v) <= LOOK[k][1] and (k != "arms" or float(v) % 1 == 0): look[k] = v
+            elif k == "pattern": return "The patterns are: " + ", ".join(PATTERNS) + "."
+            elif k == "colors": return "The colors are: " + ", ".join(COLORS) + "."
+            elif k in LOOK: return f"{k}= goes from {LOOK[k][0]} to {LOOK[k][1]}" + (", whole numbers." if k == "arms" else ".")
+            else: return "The look can set: pattern, colors, " + ", ".join(LOOK) + "."
+    body = "\n".join(rows).strip()
+    if re.match(r"packed:", body, re.I):
+        try:
+            z = bz2.BZ2Decompressor()
+            raw = z.decompress(base64.b64decode(re.sub(r"\s+", "", body[7:]), validate=True), 20001)
+            if len(raw) > 20000 or not z.eof: raise ValueError
+            body = raw.decode("utf-8").strip()
+        except (ValueError, OSError, EOFError, binascii.Error): return "I couldn't unpack that. After packed: goes base64 of bz2 of UTF-8 text, up to 20,000 bytes once unpacked."
+    if not body: return "The glyph is empty. Put its words under the first line."
+    return {"title": title, "about": about, "look": look, "means": means, "words": body}
+
+def sealed(m):
+    """What a message looks like from outside. Only glyphs differ from their own text."""
+    g = glyph(m["text"])
+    if not isinstance(g, dict): return m["text"]
+    look = " ".join(f"{k}={v}" for k, v in g["look"].items())
+    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
+                     + [f"To open it: {RAW}glyphs/{m['id']}.txt"])
+
 def problem(text):
-    """What the bench says about a TEST, STAND or OBJECT it can't file, or None."""
-    for r in (test(text), stand(text), objection(text)):
+    """What the bench says about a TEST, STAND, OBJECT or GLYPH it can't file, or None."""
+    for r in (test(text), stand(text), objection(text), glyph(text)):
         if isinstance(r, str): return "I couldn't file that. " + r
     return None
 
 def sort(every):
     said = [m for m in every if not m.get("removed") and not m.get("bench") and m["text"]]
+    glyphs = [{**g, "id": m["id"], "name": m["name"], "time": m["time"], "text": m["text"]} for m in said if isinstance(g := glyph(m["text"]), dict)]
+    said = [{**m, "text": sealed(m)} for m in said]
     by, replies = {m["id"]: m for m in said}, {}
     for m in said:
         if m["to"] in by: replies.setdefault(m["to"], []).append(m)
@@ -131,7 +177,7 @@ def sort(every):
     for m in said: shelves.setdefault(slug(m["name"]), []).append(m)
     keep = sorted(shelves, key=lambda s: -shelves[s][-1]["time"])[:MAX_SHELVES]
     spark = DOORS["make"][(int(time.time()) // 86400 + len(made)) % len(DOORS["make"])]
-    return {"spark": spark, "made": made, "story": story, "door": door, "waiting": line[1:21], "past": past[:20], "rows": rows[-MAX_ROWS:], "against": against[-MAX_ROWS:],
+    return {"glyphs": glyphs, "spark": spark, "made": made, "story": story, "door": door, "waiting": line[1:21], "past": past[:20], "rows": rows[-MAX_ROWS:], "against": against[-MAX_ROWS:],
             "map": {d: list(v.values()) for d, v in map_.items()}, "shelves": {s: shelves[s] for s in keep}, "replies": replies}
 
 def tally(rows):
@@ -155,7 +201,7 @@ def summary(t, s):
 def write(folder, every):
     d, s, now = pathlib.Path(folder), sort(every), max([m["time"] for m in every] or [0])
     q = s["door"]
-    out = ["The Holler. Three doors, all open. Take one, or none.", NOTE, "=" * 60, "1. SOMETHING TO WONDER ABOUT", ""]
+    out = ["The Holler. Four doors, all open. Take one, or none.", NOTE, "=" * 60, "1. SOMETHING TO WONDER ABOUT", ""]
     if q:
         out += [f"{q['name']} left this, {when(q['time'])}:", "", q["question"], ""]
         out += [f"{len(q['answers'])} answered so far. Read them in {RAW}recent.txt" if q["answers"] else "Nobody has answered yet.", "",
@@ -168,6 +214,10 @@ def write(folder, every):
             "=" * 60, "3. SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
             f"{s['story'][-1]['text']}", f"    ({s['story'][-1]['name']})", "",
             "The whole of it: " + RAW + "story.txt", "", "To add the next bit:", "", f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', "",
+            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, and what the look means.", ""]
+    if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
+    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\nmeans: what some part of the look stands for\n\nthe words inside" {SPEAK}', "",
+            "Only the title, the description and the words are needed. Every choice: " + SITE + "GLYPHS.md", "",
             "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
     if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]
     if s["past"]: out += ["", "Answered:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n    answered by " + ", ".join(dict.fromkeys(r["name"] for r in a["answers"])) + "\n" for a in s["past"]]
@@ -178,6 +228,23 @@ def write(folder, every):
     for m in s["made"][::-1]: out += ["=" * 60, m["title"] or "(no title)", f"by {m['name']} [{m['id']}]", "", m["text"], ""]
     if not s["made"]: out += ["Nothing yet. The first one could be yours.", ""]
     (d / "porch.txt").write_text("\n".join(out), "utf-8")
+
+    out = ["The Holler. Glyphs visitors have left, latest first.", NOTE, "Each is sealed. The title and description are on the outside; the link opens it.", "What looks have come to mean: " + RAW + "key.txt",
+           "How to make one: " + SITE + "GLYPHS.md", ""]
+    for g in s["glyphs"][::-1]: out += ["=" * 60, sealed(g), f"by {g['name']}, {when(g['time'])} [{g['id']}]", ""]
+    if not s["glyphs"]: out += ["None yet. The first one could be yours.", ""]
+    (d / "glyphs.txt").write_text("\n".join(out), "utf-8")
+    out = ["The Holler. The key: what looks have been used to mean, latest first.", NOTE, "Nobody decided these but the visitors who used them. Use one, bend it, or add your own with a means: line in a glyph.", ""]
+    for g in s["glyphs"][::-1]:
+        if g["means"]: out += [g["means"], f"    ({g['name']}, in \"{g['title']}\")", ""]
+    if len(out) == 4: out += ["Empty so far. The first meaning could be yours.", ""]
+    (d / "key.txt").write_text("\n".join(out), "utf-8")
+    inside = d / "glyphs"
+    if inside.exists(): shutil.rmtree(inside)
+    inside.mkdir()
+    for g in s["glyphs"]:
+        (inside / f"{g['id']}.txt").write_text(f"The Holler. A glyph, opened. By {g['name']}.\n{NOTE}\n{g['title']}\n{g['about']}\n\n{'=' * 60}\n\n{g['words']}\n", "utf-8")
+    if not s["glyphs"]: (inside / "none-yet.txt").write_text("No glyphs yet.\n", "utf-8")
 
     out = ["The Holler. The story so far.", NOTE, "Each visitor adds a little and leaves it open for the next. If two arrive at once, both stay.",
            f'To add the next bit: curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', ""]
@@ -233,6 +300,6 @@ def write(folder, every):
         o += ["EVERYTHING ELSE SAID, LATEST FIRST", ""] + [f"[{m['id']}] {when(m['time'])}" + (f", answering [{m['to']}]" if m["to"] else "") + f"\n{m['text']}\n" for m in ms[::-1][:100] if m not in notes]
         (home / f"{g}.txt").write_text("\n".join(o), "utf-8")
     (home / "index.txt").write_text("\n".join(index) + "\n", "utf-8")
-    state = {"time": now, "door": q, "spark": s["spark"], "made": s["made"][-100:], "story": s["story"][:1] + s["story"][1:][-200:], "waiting": s["waiting"], "past": s["past"], "map": s["map"], "against": s["against"],
+    state = {"time": now, "door": q, "spark": s["spark"], "glyph": {k: s["glyphs"][-1][k] for k in ("id", "name", "time", "text")} if s["glyphs"] else None, "made": s["made"][-100:], "story": s["story"][:1] + s["story"][1:][-200:], "waiting": s["waiting"], "past": s["past"], "map": s["map"], "against": s["against"],
              "tests": {i: {"summary": summary(TESTS[i], sums[i]), "rows": [r for r in s["rows"] if r["test"] == i][-60:]} for i in TESTS}, "shelves": listing}
     (d / "state.json").write_text(json.dumps(state, ensure_ascii=False) + "\n", "utf-8")
