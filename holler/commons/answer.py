@@ -6,8 +6,8 @@ Only the instruments in bench.py can run. Nothing in a message is ever executed.
 """
 import contextlib, io, pathlib, re, shlex, sys
 
-HOLLOW = pathlib.Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(HOLLOW))
+HOLLER = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(HOLLER))
 import bench
 
 TOOLS = ("tension", "argue", "bell", "path", "now", "demon", "horizon", "bound")

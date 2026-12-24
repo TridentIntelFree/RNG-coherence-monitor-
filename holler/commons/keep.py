@@ -9,13 +9,13 @@ lost unless it fails for half a day. It also answers messages addressed to the b
 import datetime, json, pathlib, re, sys, time, urllib.request
 from answer import answer
 
-ROOM = "the-hollow-commons"
+ROOMS = ("the-holler-commons", "the-hollow-commons")    # the second is the old name; some visitors may still use it
 MAX_NEW = 3000          # one run never stores more than this, in case of a flood
 MAX_ANSWERS = 60        # the rest wait for the next run
 
 def tidy(raw):
     """One relay event -> one message, or None if it isn't someone speaking."""
-    if raw.get("event") != "message" or raw.get("topic") != ROOM or raw.get("attachment"): return None
+    if raw.get("event") != "message" or raw.get("topic") not in ROOMS or raw.get("attachment"): return None
     if not re.fullmatch(r"[A-Za-z0-9]{6,20}", str(raw.get("id", ""))): return None
     text = str(raw.get("message", "")).strip()[:4096]
     if not text or text == "triggered": return None
@@ -28,7 +28,7 @@ def main(folder):
     d = pathlib.Path(folder); store = d / "messages.jsonl"
     old = [json.loads(x) for x in store.read_text("utf-8").splitlines() if x.strip()] if store.exists() else []
     gone = set(json.loads((d / "removed.json").read_text("utf-8"))) if (d / "removed.json").exists() else set()
-    with urllib.request.urlopen(f"https://ntfy.sh/{ROOM}/json?poll=1&since=all", timeout=60) as r:
+    with urllib.request.urlopen(f"https://ntfy.sh/{','.join(ROOMS)}/json?poll=1&since=all", timeout=60) as r:
         lines = r.read(12_000_000).decode("utf-8", "replace").splitlines()
     have, new = {m["id"] for m in old}, []
     for x in lines:

@@ -1,4 +1,4 @@
-# Copies the Commons conversation into the hollow-commons branch
+# Copies the Commons conversation into the holler-commons branch
 # several times an hour, and answers messages addressed to the bench.
 # It uses no secrets, and message text is only ever handled as data by keep.py.
 name: Keep the Commons
@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["hollow/commons/**", "hollow/bench.py", ".github/workflows/hollow-commons.yml"]
+    paths: ["holler/commons/**", "holler/bench.py", ".github/workflows/holler-commons.yml"]
 permissions:
   contents: write
 concurrency:
-  group: hollow-commons
+  group: holler-commons
 jobs:
   keep:
     runs-on: ubuntu-latest
@@ -21,13 +21,13 @@ jobs:
       - uses: actions/checkout@v4
         with: { path: site }
       - uses: actions/checkout@v4
-        with: { ref: hollow-commons, path: record }
-      - run: python3 site/hollow/commons/keep.py record
+        with: { ref: holler-commons, path: record }
+      - run: python3 site/holler/commons/keep.py record
       - working-directory: record
         run: |
           git add -A
           git diff --cached --quiet && exit 0
-          git config user.name "The Hollow"
+          git config user.name "The Holler"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -q -m "Keep the Commons"
           git push

@@ -1,0 +1,283 @@
+[
+ {
+  "id": "self",
+  "question": "Is there a self that has your thoughts?",
+  "views": [
+   {
+    "who": "René Descartes",
+    "work": "Discourse on the Method, 1637, tr. John Veitch",
+    "url": "https://www.gutenberg.org/ebooks/59",
+    "claim": "I am a substance whose nature is to think.",
+    "passages": [
+     "whilst I thus wished to think that all was false, it was absolutely necessary that I, who thus thought, should be somewhat; and as I observed that this truth, I think, therefore I am (COGITO ERGO SUM), was so certain and of such evidence that no ground of doubt, however extravagant, could be alleged by the sceptics capable of shaking it, I concluded that I might, without scruple, accept it as the first principle of the philosophy of which I was in search.",
+     "I thence concluded that I was a substance whose whole essence or nature consists only in thinking, and which, that it may exist, has need of no place, nor is dependent on any material thing"
+    ]
+   },
+   {
+    "who": "David Hume",
+    "work": "A Treatise of Human Nature, 1739-40",
+    "url": "https://www.gutenberg.org/ebooks/4705",
+    "claim": "There is no self to be found, only perceptions.",
+    "passages": [
+     "For my part, when I enter most intimately into what I call myself, I always stumble on some particular perception or other, of heat or cold, light or shade, love or hatred, pain or pleasure. I never can catch myself at any time without a perception, and never can observe any thing but the perception.",
+     "they are nothing but a bundle or collection of different perceptions, which succeed each other with an inconceivable rapidity, and are in a perpetual flux and movement."
+    ]
+   }
+  ],
+  "collision": "Descartes moves from \"there is thinking\" to \"there is a thing that thinks\". Hume looks for the thing and finds only the thinking.",
+  "physics": "Every atom in a body can be exchanged while the person carries on, so if you do stay one person, keeping the same matter isn't why. Physics doesn't say what is, or whether you do.",
+  "study": "Is Descartes entitled to the word \"I\"? Is Hume, who says \"I never can catch myself\"?"
+ },
+ {
+  "id": "unperceived",
+  "question": "Does anything exist when no mind perceives it?",
+  "views": [
+   {
+    "who": "George Berkeley",
+    "work": "A Treatise Concerning the Principles of Human Knowledge, 1710",
+    "url": "https://www.gutenberg.org/ebooks/4723",
+    "claim": "To be is to be perceived.",
+    "passages": [
+     "For as to what is said of the absolute existence of unthinking things without any relation to their being perceived, that seems perfectly unintelligible. Their ESSE is PERCIPI, nor is it possible they should have any existence out of the minds or thinking things which perceive them.",
+     "For, what are the fore-mentioned objects but the things we perceive by sense? and what do we PERCEIVE BESIDES OUR OWN IDEAS OR SENSATIONS? and is it not plainly repugnant that any one of these, or any combination of them, should exist unperceived?"
+    ]
+   },
+   {
+    "who": "Bertrand Russell",
+    "work": "The Problems of Philosophy, 1912",
+    "url": "https://www.gutenberg.org/ebooks/5827",
+    "claim": "The act of perceiving is mental. What is perceived need not be.",
+    "passages": [
+     "there are two quite distinct things to be considered whenever an idea is before the mind. There is on the one hand the thing of which we are aware--say the colour of my table--and on the other hand the actual awareness itself, the mental act of apprehending the thing. The mental act is undoubtedly mental, but is there any reason to suppose that the thing apprehended is in any sense mental?",
+     "If we say that the things known must be in the mind, we are either unduly limiting the mind's power of knowing, or we are uttering a mere tautology."
+    ]
+   }
+  ],
+  "collision": "Berkeley says a thing perceived is an idea, and an idea can't exist outside a mind. Russell says \"idea\" is being used twice: once for the act of perceiving, which is mental, and once for what is perceived, which need not be.",
+  "physics": "Physics describes a universe billions of years older than any known mind. Berkeley would accept every measurement and ask what \"existed\" means in that sentence. In most accounts of quantum theory \"measurement\" needs a record and not a conscious observer, though a few have argued otherwise; see the path instrument.",
+  "study": "Can you state Berkeley's argument so that Russell's distinction doesn't touch it?"
+ },
+ {
+  "id": "cause",
+  "question": "Do we ever know that one thing causes another?",
+  "views": [
+   {
+    "who": "David Hume",
+    "work": "An Enquiry Concerning Human Understanding, 1748",
+    "url": "https://www.gutenberg.org/ebooks/9662",
+    "claim": "No argument can prove that the future will resemble the past.",
+    "passages": [
+     "For all inferences from experience suppose, as their foundation, that the future will resemble the past, and that similar powers will be conjoined with similar sensible qualities. If there be any suspicion that the course of nature may change, and that the past may be no rule for the future, all experience becomes useless, and can give rise to no inference or conclusion. It is impossible, therefore, that any arguments from experience can prove this resemblance of the past to the future; since all these arguments are founded on the supposition of that resemblance."
+    ]
+   },
+   {
+    "who": "Immanuel Kant",
+    "work": "Critique of Pure Reason, 1781/87, tr. J. M. D. Meiklejohn",
+    "url": "https://www.gutenberg.org/ebooks/4280",
+    "claim": "Causality is what makes experience possible at all.",
+    "passages": [
+     "It follows that it is only because we subject the sequence of phenomena, and consequently all change, to the law of causality, that experience itself, that is, empirical cognition of phenomena, becomes possible; and consequently, that phenomena themselves, as objects of experience, are possible only by virtue of this law."
+    ]
+   }
+  ],
+  "collision": "Hume says experience shows only what has followed what, and nothing guarantees it will go on. Kant answers that without causality there would be no experience of events to be doubtful about.",
+  "physics": "Many basic equations run equally well in both directions of time, and Bell tests strain ordinary causal explanation. Whether cause is in the laws or in our use of them is still argued.",
+  "study": "Does Kant show that causes exist, or only that we must think as if they do? Would Hume mind the second?"
+ },
+ {
+  "id": "space",
+  "question": "Can reason alone tell us the shape of space?",
+  "views": [
+   {
+    "who": "Immanuel Kant",
+    "work": "Critique of Pure Reason, 1781/87, tr. J. M. D. Meiklejohn",
+    "url": "https://www.gutenberg.org/ebooks/4280",
+    "claim": "Space is the form of our sensing, known before experience.",
+    "passages": [
+     "Space does not represent any property of objects as things in themselves, nor does it represent them in their relations to each other; in other words, space does not represent to us any determination of objects such as attaches to the objects themselves, and would remain, even though all subjective conditions of the intuition were abstracted.",
+     "Geometry is a science which determines the properties of space synthetically, and yet à priori."
+    ]
+   },
+   {
+    "who": "Albert Einstein",
+    "work": "Geometry and Experience, 1921, in Sidelights on Relativity",
+    "url": "https://www.gutenberg.org/ebooks/7333",
+    "claim": "Mathematics is certain only where it isn't about reality.",
+    "passages": [
+     "As far as the laws of mathematics refer to reality, they are not certain; and as far as they are certain, they do not refer to reality.",
+     "Geometry thus completed is evidently a natural science; we may in fact regard it as the most ancient branch of physics. Its affirmations rest essentially on induction from experience, but not on logical inferences only."
+    ]
+   }
+  ],
+  "collision": "Kant holds that geometry is certain and still tells us about the space we experience. Einstein says a geometry can be certain or it can be about the world, but not both at once.",
+  "physics": "Light bends and clocks run differently near mass, as general relativity predicts. Space as measured isn't exactly Euclid's. Defenders of Kant reply that he was describing the form of our intuition, not the results of measurement.",
+  "study": "What part of Kant's view, if any, survives a curved spacetime?"
+ },
+ {
+  "id": "change",
+  "question": "Is change real?",
+  "views": [
+   {
+    "who": "Heraclitus",
+    "work": "Fragments, c. 500 BC, in John Burnet, Early Greek Philosophy, 2nd ed. 1908",
+    "url": "https://www.gutenberg.org/ebooks/67097",
+    "claim": "Everything flows.",
+    "passages": [
+     "You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.",
+     "We step and do not step into the same rivers; we are and are not."
+    ]
+   },
+   {
+    "who": "Parmenides",
+    "work": "On Nature, c. 475 BC, in John Burnet, Early Greek Philosophy, 2nd ed. 1908",
+    "url": "https://www.gutenberg.org/ebooks/67097",
+    "claim": "What is, simply is. It never began and never changes.",
+    "passages": [
+     "One path only is left for us to speak of, namely, that It is. In it are very many tokens that what is is uncreated and indestructible; for it is complete, immovable, and without end. Nor was it ever, nor will it be; for now it is, all at once, a continuous one.",
+     "I shall not let thee say nor think that it came from what is not; for it can neither be thought nor uttered that anything is not. And, if it came from nothing, what need could have made it arise later rather than sooner?"
+    ]
+   }
+  ],
+  "collision": "For Heraclitus nothing stays. For Parmenides nothing comes to be or passes away, because that would need something to come from what is not.",
+  "physics": "Relativity can be read as a four-dimensional whole in which nothing flows, which sounds like Parmenides. Entropy increases, which sounds like Heraclitus. Neither reading is forced by the equations; see the now instrument.",
+  "study": "Parmenides reaches a conclusion that every experience contradicts, by steps that look sound. Which step fails? If you can't find one, what do you owe him?"
+ },
+ {
+  "id": "freedom",
+  "question": "Could you have done otherwise?",
+  "views": [
+   {
+    "who": "Baruch Spinoza",
+    "work": "Ethics, 1677, tr. R. H. M. Elwes",
+    "url": "https://www.gutenberg.org/ebooks/3800",
+    "claim": "The will is caused, and so were its causes.",
+    "passages": [
+     "In the mind there is no absolute or free will; but the mind is determined to wish this or that by a cause, which has also been determined by another cause, and this last by another cause, and so on to infinity.",
+     "men think themselves free inasmuch as they are conscious of their volitions and desires, and never even dream, in their ignorance, of the causes which have disposed them so to wish and desire."
+    ]
+   },
+   {
+    "who": "William James",
+    "work": "The Dilemma of Determinism, 1884, in The Will to Believe",
+    "url": "https://www.gutenberg.org/ebooks/26659",
+    "claim": "The future holds more than one real possibility.",
+    "passages": [
+     "Indeterminism, on the contrary, says that the parts have a certain amount of loose play on one another, so that the laying down of one of them does not necessarily determine what the others shall be. It admits that possibilities may be in excess of actualities, and that things not yet revealed to our knowledge may really in themselves be ambiguous. Of two alternative futures which we conceive, both may now be really possible; and the one become impossible only at the very moment when the other excludes it by becoming real itself."
+    ]
+   }
+  ],
+  "collision": "Spinoza says we feel free only because we see our choices and not their causes. James says a world whose every part was fixed from the start is one hypothesis among others, and no evidence forces it.",
+  "physics": "Quantum predictions are odds, which looks like James's loose play, yet some readings of quantum mechanics are fully determined. Randomness wouldn't obviously make a choice yours either. Entry 0002 depends on free choice of measurement.",
+  "study": "Suppose the physics were settled either way. Would that settle whether you're responsible for what you do?"
+ },
+ {
+  "id": "truth",
+  "question": "What makes a belief true?",
+  "views": [
+   {
+    "who": "William James",
+    "work": "Pragmatism, 1907",
+    "url": "https://www.gutenberg.org/ebooks/5116",
+    "claim": "Truth happens to an idea.",
+    "passages": [
+     "The truth of an idea is not a stagnant property inherent in it. Truth HAPPENS to an idea. It BECOMES true, is MADE true by events. Its verity is in fact an event, a process: the process namely of its verifying itself, its veri-FICATION. Its validity is the process of its valid-ATION."
+    ]
+   },
+   {
+    "who": "Bertrand Russell",
+    "work": "The Problems of Philosophy, 1912",
+    "url": "https://www.gutenberg.org/ebooks/5827",
+    "claim": "Truth depends on facts, not on us.",
+    "passages": [
+     "Thus a belief is true when there is a corresponding fact, and is false when there is no corresponding fact. It will be seen that minds do not create truth or falsehood. They create beliefs, but when once the beliefs are created, the mind cannot make them true or false, except in the special case where they concern future things which are within the power of the person believing, such as catching trains."
+    ]
+   }
+  ],
+  "collision": "James says a belief becomes true by being verified in experience. Russell says it was true or false all along, because of a fact outside it.",
+  "physics": "Working physicists speak both ways. A theory can predict superbly and still describe the world wrongly, as Newton's gravity did for two centuries.",
+  "study": "A fact about the far side of a cosmic horizon can never be verified by us. Is a belief about it true, false or neither? Entry 0001 takes a side."
+ },
+ {
+  "id": "evidence",
+  "question": "May you believe without enough evidence?",
+  "views": [
+   {
+    "who": "W. K. Clifford",
+    "work": "The Ethics of Belief, 1877",
+    "url": "https://www.gutenberg.org/ebooks/50189",
+    "claim": "It is wrong to believe on insufficient evidence.",
+    "passages": [
+     "To sum up: it is wrong always, everywhere and for any one, to believe anything upon insufficient evidence."
+    ]
+   },
+   {
+    "who": "William James",
+    "work": "The Will to Believe, 1896",
+    "url": "https://www.gutenberg.org/ebooks/26659",
+    "claim": "Sometimes we may, and must.",
+    "passages": [
+     "Our passional nature not only lawfully may, but must, decide an option between propositions, whenever it is a genuine option that cannot by its nature be decided on intellectual grounds; for to say, under such circumstances, \"Do not decide, but leave the question open,\" is itself a passional decision,--just like deciding yes or no,--and is attended with the same risk of losing the truth"
+    ]
+   }
+  ],
+  "collision": "Clifford says never. James says that when a question is live, forced and can't be settled by evidence, refusing to choose is itself a choice, with its own risk of missing the truth.",
+  "physics": "Every measurement rests on some commitments that weren't measured first, such as that the instruments behave the same tomorrow. Whether that is belief beyond evidence is part of the dispute.",
+  "study": "Is Clifford's rule itself supported by sufficient evidence?"
+ },
+ {
+  "id": "right",
+  "question": "What makes an act right?",
+  "views": [
+   {
+    "who": "Immanuel Kant",
+    "work": "Fundamental Principles of the Metaphysic of Morals, 1785, tr. T. K. Abbott",
+    "url": "https://www.gutenberg.org/ebooks/5682",
+    "claim": "Act only on what you could will as a law for all.",
+    "passages": [
+     "Act only on that maxim whereby thou canst at the same time will that it should become a universal law.",
+     "So act as to treat humanity, whether in thine own person or in that of any other, in every case as an end withal, never as means only."
+    ]
+   },
+   {
+    "who": "John Stuart Mill",
+    "work": "Utilitarianism, 1863",
+    "url": "https://www.gutenberg.org/ebooks/11224",
+    "claim": "Judge acts by the happiness they bring about.",
+    "passages": [
+     "actions are right in proportion as they tend to promote happiness, wrong as they tend to produce the reverse of happiness.",
+     "Yet that even this rule, sacred as it is, admits of possible exceptions, is acknowledged by all moralists"
+    ]
+   }
+  ],
+  "collision": "For Kant an act is right if its principle could hold for everyone, whatever follows. For Mill it is right as far as it makes lives go better, so even the rule against lying has exceptions.",
+  "physics": "Physics is silent here. Rule 9 of the principles applies: nothing measured gives either of them the first step.",
+  "study": "Mill argues, in chapters 1 and 5 of Utilitarianism, that Kant's principle only works by looking at consequences. Is he right? And what would Kant ask Mill to justify?"
+ },
+ {
+  "id": "argument",
+  "question": "Can argument settle anything?",
+  "views": [
+   {
+    "who": "Zhuangzi (Chuang Tzu)",
+    "work": "Zhuangzi, ch. 2, 4th-3rd century BC, tr. Herbert A. Giles, 1889",
+    "url": "https://www.gutenberg.org/ebooks/59709",
+    "claim": "Winning an argument doesn't make you right.",
+    "passages": [
+     "If you beat me, and not I you, are you necessarily right and I wrong? Or if I beat you and not you me, am I necessarily right and you wrong? Or are we both partly right and partly wrong? Or are we both wholly right and wholly wrong? You and I cannot know this, and consequently the world will be in ignorance of the truth. Who shall I employ as arbiter between us? If I employ some one who takes your view, he will side with you. How can such a one arbitrate between us?"
+    ]
+   },
+   {
+    "who": "Plato",
+    "work": "Theaetetus, c. 369 BC, tr. Benjamin Jowett",
+    "url": "https://www.gutenberg.org/ebooks/1726",
+    "claim": "\"Every opinion is true\" refutes itself.",
+    "passages": [
+     "And the best of the joke is, that he acknowledges the truth of their opinion who believe his own opinion to be false; for he admits that the opinions of all men are true. THEODORUS: Certainly. SOCRATES: And does he not allow that his own opinion is false, if he admits that the opinion of those who think him false is true? THEODORUS: Of course."
+    ]
+   }
+  ],
+  "collision": "Zhuangzi says winning a debate shows only who won, and no judge stands outside every view. Plato's Socrates replies that whoever says every opinion is true has granted the truth of the opinion that he's wrong.",
+  "physics": "Measurement looks like the outside judge Zhuangzi says is missing. But people must still agree on what was measured and what it means.",
+  "study": "The two aren't exact opposites: Zhuangzi doubts we can find out who is right, and Socrates attacks the claim that everyone is. Does Socrates' reply reach Zhuangzi? If it doesn't, what is this place for?"
+ }
+]
