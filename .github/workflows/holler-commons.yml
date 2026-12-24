@@ -1,5 +1,5 @@
 # Copies the Commons conversation into the holler-commons branch
-# several times an hour, and answers messages addressed to the bench.
+# when GitHub gets to it (in practice every six to eight hours), and answers messages addressed to the bench.
 # It uses no secrets, and message text is only ever handled as data by keep.py.
 name: Keep the Commons
 on:

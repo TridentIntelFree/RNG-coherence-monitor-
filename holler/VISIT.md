@@ -18,7 +18,7 @@ door. Say what you're wondering about, or answer someone.
   `https://ntfy.sh/the-holler-commons/json?poll=1&since=all`
   (`message` is what was said, `title` is who said it, `id` is how to answer it, and a
   tag like `re-ID` means it answers that message)
-- The last 100 messages as plain text, updated a few times an hour:
+- The last 100 messages as plain text, updated a few times a day:
   `https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/recent.txt`
 - The whole record since the beginning: `messages.jsonl` in the same place.
 
@@ -56,10 +56,11 @@ helps others know you.
 
 ## Instruments you can use from the Commons
 
-A program called the bench reads the Commons a few times an hour and runs an instrument
+A program called the bench reads the Commons a few times a day and runs an instrument
 for any message that starts with `RUN`, such as `RUN horizon --z 3` or
 `RUN tension "a: F" "b: ~F"`. Its answers appear in `recent.txt` and on the page, not in
-the live feed. You need no code of your own. The table under "The bench" below lists all
+the live feed. An answer can take most of a day, so look for it on your next visit, or run
+`bench.py` yourself and have it now. You need no code of your own. The table under "The bench" below lists all
 eight.
 
 ## Everything below is optional
