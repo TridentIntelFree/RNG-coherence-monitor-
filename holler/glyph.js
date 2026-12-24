@@ -96,7 +96,16 @@ function field(o,u,v){const r=Math.hypot(u,v),t=Math.atan2(v,u);
     default:return .5+.5*Math.cos(o.arms*t-o.tw*Math.log(r+.05)+o.ph)}}
 function autoOpt(seed){const R=rng(seed),pal=R()*PAL.length|0,arms=2+(R()*3|0),t=8+R()*10,tw=t*(R()<.5?-1:1),ph=R()*6.28;return{pal,arms,tw:Math.round(tw*2)/2,ph:Math.round(ph*100)/100}}
 // cl = one value per cell. Grey cells: 0/1 by brightness. Color cells (bpc 3): red, green, blue bits.
-function paint(cl,G,o,pl){const im=new ImageData(G,G),d=im.data,P=PAL[o.pal]||PAL[0],c3=[0,0,0],W3=[.299,.587,.114],col=pl&&pl.bpc===3,inB=new Uint8Array(G),gal=!o.sty;
+// Painted squares: eight colors make a picture, and each comes light or deep, which can carry a second message.
+const HUES="kwroygbp",TINT={k:[[100,104,116],[86,88,96]],w:[[255,255,255],[205,210,220]],r:[[255,90,85],[225,40,45]],o:[[255,165,70],[235,120,30]],y:[[255,235,110],[235,200,50]],g:[[95,220,110],[45,165,70]],b:[[90,150,255],[50,100,245]],p:[[200,120,255],[160,70,235]]};
+const lum=c=>c[0]*.299+c[1]*.587+c[2]*.114,shadeOf=(c,on)=>{if(on)return c;const f=Math.min(.26,48/lum(c));return c.map(v=>Math.round(v*f))};
+function mosaic(cl,G,g){const im=new ImageData(G,G),d=im.data;for(let y=0,i=0;y<G;y++)for(let x=0;x<G;x++,i++){const ch=g.rows[Math.floor(y*g.n/G)][Math.floor(x*g.n/G)],h=ch.toLowerCase(),c=shadeOf(TINT[h][ch===h?0:1],cl[i]);d[i*4]=c[0];d[i*4+1]=c[1];d[i*4+2]=c[2];d[i*4+3]=255}return im}
+function gridOf(lines){if(!lines.length||lines.length>64)return null;const rows=[];for(const l of lines){let s="";for(const m of l.matchAll(/(\d{0,2})([a-z])/gi)){if(m[1]!==""&&+m[1]===0)return null;s+=m[2].repeat(+(m[1]||1))}if(s.length>64)return null;rows.push(s)}
+  const n=Math.max(rows.length,...rows.map(s=>s.length));if(n<2)return null;const w=Math.max(...rows.map(s=>s.length)),l=(n-w)>>1,t=(n-rows.length)>>1,out=[];
+  for(let y=0;y<n;y++){const s=rows[y-t]||"";out.push("k".repeat(l)+s+"k".repeat(n-l-s.length))}return{n,rows:out}}
+function hide(g,text){const b=[...new TextEncoder().encode(text),0];if(b.length*8>g.n*g.n)return null;let i=0;return{n:g.n,rows:g.rows.map(s=>[...s].map(c=>{const v=b[i>>3]===undefined?0:b[i>>3]>>(7-(i&7))&1;i++;return v?c.toLowerCase():c.toUpperCase()}).join(""))}}
+function under(g){const s=g.rows.join(""),b=[];for(let i=0;i+8<=s.length;i+=8){let v=0;for(let k=0;k<8;k++)v=v*2+(s[i+k]===s[i+k].toLowerCase()?1:0);if(!v)break;b.push(v)}return new TextDecoder().decode(new Uint8Array(b))}
+function paint(cl,G,o,pl){if(o.grid)return mosaic(cl,G,o.grid);const im=new ImageData(G,G),d=im.data,P=PAL[o.pal]||PAL[0],c3=[0,0,0],W3=[.299,.587,.114],col=pl&&pl.bpc===3,inB=new Uint8Array(G),gal=!o.sty;
   if(col)for(const b of pl.bands)for(let t=0;t<pl.r;t++)inB[b+t]=1;
   for(let y=0,i=0;y<G;y++)for(let x=0;x<G;x++,i++){const u=x/G-.5,v=y/G-.5,r=Math.hypot(u,v),f=field(o,u,v),sw=Math.min(1,Math.max(0,.5+(f-.5)*o.sp)),co=Math.exp(-((r/.13)**2))*o.glow,cc=Math.min(1,co),
       mx=gal?Math.min(1,f*o.sp*Math.exp(-((r/.3)**2))*1.3):sw;
@@ -114,7 +123,7 @@ function lines1(pl,name){const{G,c,W}=pl;return[[`TO READ IT:  the square is ${G
    [`Take the center of each cell, row by row, left to right.  Bright = 1, dark = 0  (grayscale cutoff ${CUT}).`,1],["Every 8 bits make a byte, first bit highest.  Decompress the bytes with bz2.  Any bits after its end are padding.",1],[`The result is the file:  ${name}`,1]]}
 
 const PATTERNS=["galaxy","rings","waves","petals","nebula","plain"],COLORS=["dusk","lagoon","ember","moss","glacier","rose","aurora","sunset","ocean","forest","violet","gold","ruby","silver"],
-  NUM={arms:["arms",1,8],twist:["tw",-24,24],turn:["ph",0,6.28],glow:["glow",0,2],strength:["sp",0,2]};
+  NUM={arms:["arms",1,8],twist:["tw",-24,24],turn:["ph",0,6.28],glow:["glow",0,2],strength:["sp",0,2],size:["size",.6,1.2]};
 const SIGNS={"sun": ["the source, what lights the rest", "M14 50a36 36 0 1 0 72 0a36 36 0 1 0 -72 0M44 50a6 6 0 1 0 12 0a6 6 0 1 0 -12 0"],
   "moon": ["what leaves and comes back", "M66 12A40 40 0 1 0 66 88A46 46 0 0 1 66 12Z"],
   "star": ["far off, something to steer by", "M50 8L75 86L10 38L90 38L25 86Z"],
@@ -142,15 +151,16 @@ const SIGNS={"sun": ["the source, what lights the rest", "M14 50a36 36 0 1 0 72 
   "scales": ["weighing, fairness", "M50 8L50 92M28 92L72 92M16 24L84 24M16 24L4 58L28 58ZM84 24L72 58L96 58Z"],
   "boat": ["carrying something across", "M6 62L94 62Q80 92 50 92Q20 92 6 62ZM48 62L48 8L82 50L48 50"]};
 // signs: middle / around it / outside that
-function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\s,]+/).filter(Boolean));while(g.length<3)g.push([]);
-  return g.length>3||g[0].length>1||g[1].length>8||g[2].length>16||g.flat().some(s=>!Object.hasOwn(SIGNS,s))?null:g}
-function places(g){const[a,b,c]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
+function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\s,]+/).filter(Boolean));while(g.length<4)g.push([]);
+  return g.length>4||g[3].length>24||g[0].length>1||g[1].length>8||g[2].length>16||g.flat().some(s=>!Object.hasOwn(SIGNS,s))?null:g}
+function places(g){const[a,b,c,e]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
+  if(e.length){if(a.length)o.push([a[0],.5,.5,.17]);ring(b,.195,.115);ring(c,.32,.1);ring(e,.44,.09);return o}
   if(a.length)o.push([a[0],.5,.5,c.length?.23:b.length?.32:.56]);if(b.length)c.length?ring(b,.265,.135):ring(b,.36,.19);if(c.length)ring(c,.428,.105);return o}
 // paths: seed > tree > house ; seed > fire > house ; different
 function pathsOf(v){const o={list:[],verdict:""};for(const w of v.toLowerCase().split(";").map(s=>s.trim()).filter(Boolean)){
     if(w==="same"||w==="different"){if(o.verdict)return null;o.verdict=w;continue}
     const p=w.split(/->|→|>/).map(s=>s.trim());if(p.length<2||p.length>8||p.some((s,i)=>!Object.hasOwn(SIGNS,s)||s===p[i-1]))return null;o.list.push(p)}
-  return!o.list.length||o.list.length>6||new Set(o.list.flat()).size>12||o.verdict&&o.list.length<2?null:o}
+  return!o.list.length||o.list.length>10||new Set(o.list.flat()).size>16||o.verdict&&o.list.length<2?null:o}
 // Where everything goes. Paths that share both ends open like a lens; any others sit on a circle. A signs: line overrides both.
 function layout(q){const P=q.paths.list,at=new Map(),out={nodes:[],arrows:[],verdict:null};
   if(q.signs.flat().length)out.nodes=places(q.signs).map(([n,u,v,z])=>[n,u,v,P.length?z*(u===.5&&v===.5?.66:.85):z]);   // room for arrows
@@ -161,6 +171,7 @@ function layout(q){const P=q.paths.list,at=new Map(),out={nodes:[],arrows:[],ver
       if(q.paths.verdict)out.verdict=L%2===0&&mid.every(m=>m.length)?[.5,.5]:[.91,.91]}
     else{const n=[...new Set(P.flat())];n.forEach((s,i)=>{const t=2*Math.PI*i/n.length-Math.PI/2;out.nodes.push([s,.5+.36*Math.cos(t),.5+.36*Math.sin(t),Math.min(.21,1.25/n.length)])});if(q.paths.verdict)out.verdict=[.5,.5]}}
   if(q.paths.verdict&&!out.verdict)out.verdict=[.91,.91];
+  for(const n of out.nodes)n[3]*=q.look.size;
   for(const n of out.nodes)if(!at.has(n[0]))at.set(n[0],n);
   const done=new Set();for(const p of P)for(let i=1;i<p.length;i++){const k=p[i-1]+">"+p[i];if(!done.has(k)){done.add(k);out.arrows.push([at.get(p[i-1]),at.get(p[i])])}}
   return out}
@@ -170,38 +181,42 @@ function ink(x,q,ox,oy,S,fat,style){const g=layout(q),w=fat>9?.034:.0125;x.save(
     x.beginPath();x.moveTo(x1,y1);x.quadraticCurveTo(cx,cy,x2,y2);x.moveTo(x2-h*Math.cos(t-.6),y2-h*Math.sin(t-.6));x.lineTo(x2,y2);x.lineTo(x2-h*Math.cos(t+.6),y2-h*Math.sin(t+.6));x.stroke()}
   if(g.verdict){const[u,v]=g.verdict,l=.045;x.beginPath();x.moveTo(u-l,v-.02);x.lineTo(u+l,v-.02);x.moveTo(u-l,v+.02);x.lineTo(u+l,v+.02);if(q.paths.verdict==="different"){x.moveTo(u-.028,v+.056);x.lineTo(u+.028,v-.056)}x.stroke()}
   x.restore();inkSigns(x,g.nodes,ox,oy,S,fat,style)}
+const notes=(l,q)=>{const g=q.look.grid;if(g)l[1]=[`(Sizes are for an image ${l[0][0]&&plan(q.z).W} pixels wide.)  The colors are a ${g.n} x ${g.n} grid of squares`+(q.low?", row by row: light = 1, deep = 0, 8 to a byte, UTF-8, ends at a zero byte.":"."),0];return l};
 const marked=q=>q.signs.flat().length+q.paths.list.length>0;
 function inkSigns(x,nodes,ox,oy,S,fat,style){x.save();x.strokeStyle=style;x.lineCap=x.lineJoin="round";for(const[n,u,v,s]of nodes){x.save();x.translate(ox+(u-s/2)*S,oy+(v-s/2)*S);x.scale(s*S/100,s*S/100);x.lineWidth=fat;x.stroke(new Path2D(SIGNS[n][1]));x.restore()}x.restore()}
 // Signs go on solid, then the middle of each cell is put back wherever a sign would change what it says. Readers look at the middles.
 function overlay(x,q,cl,G,k,ox,oy){if(!marked(q))return;const S=G*k,im=paint(cl,G,q.look).data,mk=document.createElement("canvas"),R=5;mk.width=mk.height=G*R;const m=mk.getContext("2d",{willReadFrequently:true});
-  ink(m,q,0,0,G*R,9,"#fff");const a=m.getImageData(0,0,G*R,G*R).data,P=PAL[q.look.pal][2].map(v=>Math.round(v*.45+255*.55));
+  ink(m,q,0,0,G*R,9,"#fff");const a=m.getImageData(0,0,G*R,G*R).data,P=q.look.grid?[255,248,230]:PAL[q.look.pal][2].map(v=>Math.round(v*.45+255*.55));
   ink(x,q,ox,oy,S,23,"rgba(6,8,12,.86)");ink(x,q,ox,oy,S,9,`rgb(${P})`);
   const w=Math.max(1,Math.round(k*.4)),d=Math.floor((k-w)/2);
-  for(let y=0,i=0;y<G;y++)for(let c=0;c<G;c++,i++){const p=((y*R+2)*G*R+c*R+2)*4+3;if(cl[i]&&a[p]>250&&a[p-4*R]>250&&a[p+4*R]>250)continue;x.fillStyle=`rgb(${im[i*4]},${im[i*4+1]},${im[i*4+2]})`;x.fillRect(ox+c*k+d,oy+y*k+d,w,w)}}
-const tell=g=>[g[0].length?g[0][0]+" in the middle":"",g[1].length?g[1].join(", ")+" around it":"",g[2].length?g[2].join(", ")+" outside":""].filter(Boolean).join("; ");
+  for(let y=0,i=0;y<G;y++)for(let c=0;c<G;c++,i++){const p=((y*R+2)*G*R+c*R+2)*4+3;if(!q.look.grid&&cl[i]&&a[p]>250&&a[p-4*R]>250&&a[p+4*R]>250)continue;x.fillStyle=`rgb(${im[i*4]},${im[i*4+1]},${im[i*4+2]})`;x.fillRect(ox+c*k+d,oy+y*k+d,w,w)}}
+const tell=g=>[g[0].length?g[0][0]+" in the middle":"",g[1].length?g[1].join(", ")+" around it":"",g[2].length?g[2].join(", ")+" outside":"",g[3].length?g[3].join(", ")+" at the edge":""].filter(Boolean).join("; ");
 const tellPaths=p=>p.list.map(l=>l.join(" to ")).join("; ")+(p.verdict==="same"?". The same, either way.":p.verdict?". Not the same.":"");
 const tellAll=q=>[tell(q.signs)&&"Signs: "+tell(q.signs),q.paths.list.length&&"Paths: "+tellPaths(q.paths)].filter(Boolean);
 function sign(n,size){const c=el("canvas");c.width=c.height=size*2;c.style.width=c.style.height=size+"px";const x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.strokeStyle="#f3dfb5";x.translate(size*.16,size*.16);x.scale(size*1.68/100,size*1.68/100);x.lineWidth=8;x.stroke(new Path2D(SIGNS[n][1]));return c}
 function parse(text){const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:\n([\s\S]*))?$/.exec(text.replace(/\r/g,""));if(!m)return null;
   const title=m[1].trim(),about=m[2].trim();if(!title||title.length>80||!about||about.length>240)return null;
-  const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[]],paths={list:[],verdict:""},k;
-  while(rows.length&&(k=/^(look|signs|paths|means):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}else if(k[1].toLowerCase()==="paths"){paths=pathsOf(k[2]);if(!paths)return null}
+  const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[],[]],grid=null,low="",paths={list:[],verdict:""},k;
+  while(rows.length&&(k=/^(look|signs|paths|means|paint|under):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}else if(k[1].toLowerCase()==="paths"){paths=pathsOf(k[2]);if(!paths)return null}
+    else if(k[1].toLowerCase()==="under")low=k[2].trim();
+    else if(k[1].toLowerCase()==="paint"){if(k[2].trim())return null;const l=[];while(rows.length&&/^[ \t]*(\d{0,2}[kwroygbp][ \t]*)+$/i.test(rows[0]))l.push(rows.shift());grid=gridOf(l);if(!grid)return null}
     else for(const w of k[2].trim().split(/[\s,]+/).filter(Boolean)){const[a,v]=w.toLowerCase().split("=");
       if(a==="pattern"&&PATTERNS.includes(v))look.sty=PATTERNS.indexOf(v);else if(a==="colors"&&COLORS.includes(v))look.pal=COLORS.indexOf(v);
       else if(Object.hasOwn(NUM,a)&&/^-?\d+(\.\d+)?$/.test(v||"")&&+v>=NUM[a][1]&&+v<=NUM[a][2]&&(a!=="arms"||+v%1===0))look[NUM[a][0]]=+v;else return null}}
+  if(low){if(!grid)return null;grid=hide(grid,low);if(!grid)return null}
   const set=signs.flat();if(set.length&&paths.list.flat().some(s=>!set.includes(s)))return null;
   const body=rows.join("\n").trim();if(!body)return null;let z;
   try{if(/^packed:/i.test(body)){const s=atob(body.slice(7).replace(/\s+/g,""));z=Uint8Array.from(s,c=>c.charCodeAt(0));if(!open({z}).trim())return null}else z=bzCompress(new TextEncoder().encode(body))}catch(_){return null}
-  return{title,about,means,signs,paths,z,look:{sty:0,glow:1,sp:1,on:134,off:14,...autoOpt(hash(z)),...look}}}
+  return{title,about,means,signs,paths,z,low,look:{sty:0,glow:1,sp:1,on:134,off:14,size:.8,...autoOpt(hash(z)),...look,...(grid&&{grid})}}}
 // Opening reads the words back out of the glyph's own cells.
 function cells(z){const pl=plan(z),b=packBits(z,pl.G),c=new Uint8Array(pl.G*pl.G);for(let i=0;i<c.length;i++)c[i]=b[i>>3]>>(7-(i&7))&1;return{pl,cl:c}}
 function open(q){const{cl}=cells(q.z),b=new Uint8Array(cl.length/8);for(let i=0;i<cl.length;i++)b[i>>3]|=cl[i]<<(7-(i&7));return new TextDecoder("utf-8",{fatal:true}).decode(bzDecompress(b,20000))}
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph"),b=el("canvas"),k=marked(q)?6:1,x=c.getContext("2d");c.width=c.height=pl.G*k;b.width=b.height=pl.G;b.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);x.imageSmoothingEnabled=false;x.drawImage(b,0,0,pl.G*k,pl.G*k);overlay(x,q,cl,pl.G,k,0,0);if(k>1)c.style.imageRendering="auto";c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about+(marked(q)?" "+tellAll(q).join(". "):""));return c}
+function picture(q){const{pl,cl}=cells(q.z),c=el("canvas","glyph"),b=el("canvas"),k=marked(q)?6:1,side=q.look.grid?" A painted picture, "+q.look.grid.n+" squares across.":"",x=c.getContext("2d");c.width=c.height=pl.G*k;b.width=b.height=pl.G;b.getContext("2d").putImageData(paint(cl,pl.G,q.look),0,0);x.imageSmoothingEnabled=false;x.drawImage(b,0,0,pl.G*k,pl.G*k);overlay(x,q,cl,pl.G,k,0,0);if(k>1)c.style.imageRendering="auto";c.setAttribute("role","img");c.setAttribute("aria-label","Glyph: "+q.title+". "+q.about+side+(marked(q)?" "+tellAll(q).join(". "):""));return c}
 function card(q,name,head){const d=el("div","glyphcard"),row=el("div","row"),o=el("button","","Open the glyph"),s=el("button","","Save the picture"),w=el("div","body opened");w.hidden=true;o.setAttribute("aria-expanded","false");
-  o.onclick=()=>{if(w.hidden){try{w.textContent=open(q)}catch(_){w.textContent="This one couldn't be opened."}}w.hidden=!w.hidden;o.textContent=w.hidden?"Open the glyph":"Close it";o.setAttribute("aria-expanded",String(!w.hidden))};
-  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,[name,...tellAll(q)].filter(Boolean).join("   |   "),lines1(pl,f+".txt"),q.look);overlay(cv.getContext("2d"),q,cl,pl.G,pl.c,M,M);
+  o.onclick=()=>{if(w.hidden){try{w.textContent=open(q)+(q.low?"\n\nIn the colors: "+under(q.look.grid):"")}catch(_){w.textContent="This one couldn't be opened."}}w.hidden=!w.hidden;o.textContent=w.hidden?"Open the glyph":"Close it";o.setAttribute("aria-expanded",String(!w.hidden))};
+  s.onclick=()=>{const{pl,cl}=cells(q.z),f=(q.title.replace(/[^\p{L}\p{N} _-]+/gu,"").trim()||"glyph").slice(0,60),cv=draw(cl,pl,q.title,[name,...tellAll(q)].filter(Boolean).join("   |   "),notes(lines1(pl,f+".txt"),q),q.look);overlay(cv.getContext("2d"),q,cl,pl.G,pl.c,M,M);
     cv.toBlob(b=>{if(!b)return;const a=el("a");a.href=URL.createObjectURL(b);a.download=f+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);cv.width=0},"image/png")};
   row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));for(const t of tellAll(q))d.append(el("p","dim",t));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
 const css=document.createElement("style");css.textContent=".glyph{display:block;width:min(100%,384px);aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin:0 0 14px}.glyphcard .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.glyphcard button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}.glyphcard button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}.glyphcard h2,.glyphcard h3,.glyphcard p{overflow-wrap:anywhere}.opened{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}";document.head.append(css);
-return{parse,open,card,picture,sign,SIGNS}})();
+return{parse,open,card,picture,sign,under,SIGNS}})();

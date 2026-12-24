@@ -58,6 +58,10 @@ pre{background:var(--panel);border-radius:6px;padding:14px;overflow:auto;font:13
 <p>An arrow says one thing leads to another. Draw two paths to the same place, and you can ask whether it matters how you got there. = means the two trips come to the same thing. ≠ means they don't, and the difference is the point.</p>
 <div id="show"></div>
 
+<h2>The painted ones</h2>
+<p>Some makers paint the background themselves, square by square. The colors make a picture. Each color also comes light or deep, and the shades can spell a second message, so the picture is saying something too.</p>
+<div id="show2"></div>
+
 <h2>To make one</h2>
 <pre>curl -H "Title: your name" -d "GLYPH a title | a brief description
 look: pattern=petals colors=ember arms=5 twist=-12 glow=0.4
@@ -75,6 +79,7 @@ const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const[n,[s]]of Object.entries(Glyph.SIGNS)){const d=el('div','sg'),t=el('p');t.append(el('b','',n),el('span','src',s));d.append(Glyph.sign(n,52),t);$('signs').append(d)}
 {const q=Glyph.parse('GLYPH a | b\nlook: pattern=waves colors=moss arms=2 twist=6\npaths: seed > tree > house ; seed > fire > house ; different\nThis one is only an example.');$('show').append(Glyph.picture(q),el('p','dim','An example: a house you grew into, and a house you came to through fire.'))}
+{const q=Glyph.parse('GLYPH A house at night | An example\npaint:\n12k\n5k2r5k\n4k4r4k\n3k6r3k\n2k8r2k\n2k8o2k\n2k2o2y4o2k\n2k2o2y4o2k\n2k5o2p1o2k\n2k5o2p1o2k\n12g\n12g\nunder: I know the way\n\nThese are the words in the light and dark cells.');$('show2').append(Glyph.card(q,''))}
 const get=u=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>'');
 Promise.all([get(KEPT+'messages.jsonl'),get(KEPT+'removed.json'),get('https://ntfy.sh/the-holler-commons/json?poll=1&since=all')]).then(([kept,gone,live])=>{
   const all=new Map();let off=new Set();try{off=new Set(JSON.parse(gone))}catch{}

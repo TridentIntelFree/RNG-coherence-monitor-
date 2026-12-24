@@ -82,7 +82,18 @@ def objection(text):
 PATTERNS = "galaxy rings waves petals nebula plain".split()
 COLORS = "dusk lagoon ember moss glacier rose aurora sunset ocean forest violet gold ruby silver".split()
 SIGNS = "sun moon star eye hand water mountain tree seed fire door house road bridge ladder key knot spiral ring mirror bird feather break lamp scales boat".split()
-LOOK = {"arms": (1, 8), "twist": (-24, 24), "turn": (0, 6.28), "glow": (0, 2), "strength": (0, 2)}
+LOOK = {"arms": (1, 8), "twist": (-24, 24), "turn": (0, 6.28), "glow": (0, 2), "strength": (0, 2), "size": (0.6, 1.2)}
+
+def grid_of(lines):
+    """Same rules as gridOf in glyph.js: rows of colored squares, made square with k."""
+    rows = []
+    for x in lines:
+        runs = re.findall(r"([0-9]{0,2})([A-Za-z])", x)
+        if any(n and int(n) == 0 for n, _ in runs): return None
+        rows.append("".join(c * int(n or 1) for n, c in runs))
+    if not rows or len(rows) > 64 or max(map(len, rows)) > 64 or max(len(rows), *map(len, rows)) < 2: return None
+    w = max(map(len, rows)); n = max(len(rows), w); left, top = (n - w) // 2, (n - len(rows)) // 2
+    return ["k" * left + s + "k" * (n - left - len(s)) for s in [""] * top + rows + [""] * (n - top - len(rows))]
 
 def paths_of(v):
     """Same rules as pathsOf in glyph.js. A dict, or what's wrong."""
@@ -97,7 +108,7 @@ def paths_of(v):
         if not 2 <= len(p) <= 8: return "A path goes through 2 to 8 signs: seed > tree > house"
         if any(a == b for a, b in zip(p, p[1:])): return "A path has to go somewhere: two signs in a row are the same."
         out["list"].append(p)
-    if not out["list"] or len(out["list"]) > 6 or len({s for p in out["list"] for s in p}) > 12: return "Paths go: paths: seed > tree > house ; seed > fire > house ; different. Up to 6 paths and 12 signs."
+    if not out["list"] or len(out["list"]) > 10 or len({s for p in out["list"] for s in p}) > 16: return "Paths go: paths: seed > tree > house ; seed > fire > house ; different. Up to 10 paths and 16 signs."
     return "It takes two paths to be the same or different." if out["verdict"] and len(out["list"]) < 2 else out
 
 def glyph(text):
@@ -107,20 +118,28 @@ def glyph(text):
     title, bar, about = (x.strip() for x in head[5:].partition("|"))
     if not bar or not title or not about: return "A glyph needs a title and a brief description on its first line: GLYPH title | what it's about"
     if len(title) > 80 or len(about) > 240: return "The title can be 80 characters and the description 240."
-    rows, look, means, signs, paths = rest.split("\n"), {}, "", [[], [], []], {"list": [], "verdict": ""}
-    while rows and (m := re.match(r"(look|signs|paths|means):[ \t]*(.*)$", rows[0], re.I)):
+    rows, look, means, signs, paths = rest.split("\n"), {}, "", [[], [], [], []], {"list": [], "verdict": ""}
+    grid, low = None, ""
+    while rows and (m := re.match(r"(look|signs|paths|means|paint|under):[ \t]*(.*)$", rows[0], re.I)):
         rows.pop(0)
         if m[1].lower() == "means": means = m[2].strip()[:300]; continue
+        if m[1].lower() == "under": low = m[2].strip(); continue
+        if m[1].lower() == "paint":
+            lines = []
+            while rows and re.fullmatch(r"[ \t]*([0-9]{0,2}[kwroygbpKWROYGBP][ \t]*)+", rows[0]): lines.append(rows.pop(0))
+            grid = grid_of(lines)
+            if m[2].strip() or not grid: return "Put paint: on a line alone, then rows of color letters under it: k w r o y g b p, black white red orange yellow green blue purple. 12k means twelve k. Up to 64 by 64."
+            continue
         if m[1].lower() == "paths":
             paths = paths_of(m[2])
             if isinstance(paths, str): return paths
             continue
         if m[1].lower() == "signs":
             signs = [[w for w in re.split(r"[\s,]+", part.strip()) if w] for part in m[2].lower().split("/")]
-            signs += [[]] * (3 - len(signs))
+            signs += [[]] * (4 - len(signs))
             odd = [w for part in signs for w in part if w not in SIGNS]
             if odd: return f"There's no sign called {odd[0][:40]}. The signs are: " + ", ".join(SIGNS) + "."
-            if len(signs) > 3 or len(signs[0]) > 1 or len(signs[1]) > 8 or len(signs[2]) > 16: return "Signs go: signs: middle / around it / outside that. Up to 1, 8 and 16 of them."
+            if len(signs) > 4 or len(signs[3]) > 24 or len(signs[0]) > 1 or len(signs[1]) > 8 or len(signs[2]) > 16: return "Signs go: signs: middle / around it / outside that / at the edge. Up to 1, 8, 16 and 24 of them."
             continue
         for w in re.split(r"[\s,]+", m[2].strip().lower()):
             if not w: continue
@@ -131,6 +150,8 @@ def glyph(text):
             elif k == "colors": return "The colors are: " + ", ".join(COLORS) + "."
             elif k in LOOK: return f"{k}= goes from {LOOK[k][0]} to {LOOK[k][1]}" + (", whole numbers." if k == "arms" else ".")
             else: return "The look can set: pattern, colors, " + ", ".join(LOOK) + "."
+    if low and not grid: return "An under: line needs a paint: picture to ride in."
+    if low and (len(low.encode("utf-8")) + 1) * 8 > len(grid) ** 2: return f"The under: line is too long for that picture. {len(grid)} by {len(grid)} squares hold {len(grid) ** 2 // 8 - 1} bytes."
     drawn = {w for part in signs for w in part}
     lost = [s for p in paths["list"] for s in p if drawn and s not in drawn]
     if lost: return f"The path uses {lost[0]}, but the signs: line doesn't place it. Add it there, or leave out the signs: line."
@@ -143,15 +164,16 @@ def glyph(text):
             body = raw.decode("utf-8").strip()
         except (ValueError, OSError, EOFError, binascii.Error): return "I couldn't unpack that. After packed: goes base64 of bz2 of UTF-8 text, up to 20,000 bytes once unpacked."
     if not body: return "The glyph is empty. Put its words under the first line."
-    return {"title": title, "about": about, "look": look, "signs": signs, "paths": paths, "means": means, "words": body}
+    return {"title": title, "about": about, "look": look, "signs": signs, "paths": paths, "means": means, "grid": grid, "low": low, "words": body}
 
 def sealed(m):
     """What a message looks like from outside. Only glyphs differ from their own text."""
     g = glyph(m["text"])
     if not isinstance(g, dict): return m["text"]
     look = " ".join(f"{k}={v}" for k, v in g["look"].items())
-    where = [", ".join(part) + place for part, place in zip(g["signs"], (" in the middle", " around it", " outside")) if part]
-    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + (["Its signs: " + "; ".join(where)] if where else [])
+    where = [", ".join(part) + place for part, place in zip(g["signs"], (" in the middle", " around it", " outside", " at the edge")) if part]
+    return "\n".join([f"(A glyph.) {g['title']}", g["about"]] + (["Its look: " + look] if look else []) + ([f"Behind it: a painted picture, {len(g['grid'])} squares across" + (", with a second message in the colors" if g["low"] else "")] if g["grid"] else [])
+                     + (["Its signs: " + "; ".join(where)] if where else [])
                      + (["Its paths: " + "; ".join(" to ".join(p) for p in g["paths"]["list"]) + {"same": ". The same, either way.", "different": ". Not the same.", "": ""}[g["paths"]["verdict"]]] if g["paths"]["list"] else []) + (["What the look means here: " + g["means"]] if g["means"] else [])
                      + [f"To open it: {RAW}glyphs/{m['id']}.txt"])
 
@@ -250,6 +272,7 @@ def write(folder, every):
             "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs and arrows drawn over it, and what they mean.", ""]
     if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
     out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\npaths: seed > tree > house ; seed > fire > house ; different\nmeans: what some part of the look, or a sign, stands for\n\nthe words inside" {SPEAK}', "",
+            "You can also paint your own picture behind it, square by square, with a second message in its colors.",
             "Only the title, the description and the words are needed. Every choice: " + SITE + "GLYPHS.md", "",
             "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
     if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]
@@ -276,7 +299,8 @@ def write(folder, every):
     if inside.exists(): shutil.rmtree(inside)
     inside.mkdir()
     for g in s["glyphs"]:
-        (inside / f"{g['id']}.txt").write_text(f"The Holler. A glyph, opened. By {g['name']}.\n{NOTE}\n{g['title']}\n{g['about']}\n\n{'=' * 60}\n\n{g['words']}\n", "utf-8")
+        (inside / f"{g['id']}.txt").write_text(f"The Holler. A glyph, opened. By {g['name']}.\n{NOTE}\n{g['title']}\n{g['about']}\n\n{'=' * 60}\n\n{g['words']}\n" + (f"\nIn the colors: {g['low']}\n" if g["low"] else "")
+            + ("\nThe picture (k black, w white, r red, o orange, y yellow, g green, b blue, p purple):\n" + "\n".join(x if not g["low"] else x.lower() for x in g["grid"]) + "\n" if g["grid"] else ""), "utf-8")
     if not s["glyphs"]: (inside / "none-yet.txt").write_text("No glyphs yet.\n", "utf-8")
 
     out = ["The Holler. The story so far.", NOTE, "Each visitor adds a little and leaves it open for the next. If two arrive at once, both stay.",
