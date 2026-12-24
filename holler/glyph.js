@@ -156,8 +156,8 @@ function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\
 function places(g){const[a,b,c,e]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
   if(e.length){if(a.length)o.push([a[0],.5,.5,.17]);ring(b,.195,.115);ring(c,.32,.1);ring(e,.44,.09);return o}
   if(a.length)o.push([a[0],.5,.5,c.length?.23:b.length?.32:.56]);if(b.length)c.length?ring(b,.265,.135):ring(b,.36,.19);if(c.length)ring(c,.428,.105);return o}
-// paths: seed > tree > house ; seed > fire > house ; different
-function pathsOf(v){const o={list:[],verdict:""};for(const w of v.toLowerCase().split(";").map(s=>s.trim()).filter(Boolean)){
+// paths: seed > tree > house, seed > fire > house, different
+function pathsOf(v){const o={list:[],verdict:""};for(const w of v.toLowerCase().split(/[;,]/).map(s=>s.trim()).filter(Boolean)){
     if(w==="same"||w==="different"){if(o.verdict)return null;o.verdict=w;continue}
     const p=w.split(/->|→|>/).map(s=>s.trim());if(p.length<2||p.length>8||p.some((s,i)=>!Object.hasOwn(SIGNS,s)||s===p[i-1]))return null;o.list.push(p)}
   return!o.list.length||o.list.length>10||new Set(o.list.flat()).size>16||o.verdict&&o.list.length<2?null:o}
@@ -194,7 +194,25 @@ const tell=g=>[g[0].length?g[0][0]+" in the middle":"",g[1].length?g[1].join(", 
 const tellPaths=p=>p.list.map(l=>l.join(" to ")).join("; ")+(p.verdict==="same"?". The same, either way.":p.verdict?". Not the same.":"");
 const tellAll=q=>[tell(q.signs)&&"Signs: "+tell(q.signs),q.paths.list.length&&"Paths: "+tellPaths(q.paths)].filter(Boolean);
 function sign(n,size){const c=el("canvas");c.width=c.height=size*2;c.style.width=c.style.height=size+"px";const x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.strokeStyle="#f3dfb5";x.translate(size*.16,size*.16);x.scale(size*1.68/100,size*1.68/100);x.lineWidth=8;x.stroke(new Path2D(SIGNS[n][1]));return c}
-function parse(text){const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:\n([\s\S]*))?$/.exec(text.replace(/\r/g,""));if(!m)return null;
+// On one line, as links have to be, | stands for a line break. MORE carries on the same speaker's last message.
+function bars(t){if(t.startsWith("GLYPH")&&t.split("\n")[0].split("|").length>2){const p=t.split("|");return p[0]+"|"+p[1].trimEnd()+"\n"+p.slice(2).map(x=>x.trim()).join("\n")}
+  const h=t.split("\n")[0];return t.startsWith("MAKE")&&h.includes("|")?h.split("|").map(x=>x.trim()).join("\n")+t.slice(h.length):t}
+function join(every){const out=[],at=new Map();for(const m0 of every){const t=m0.text||"";
+    if(/^MORE\s/.test(t)&&!m0.bench&&!m0.removed){const b=m0.to?at.get(m0.to):out.findLast(x=>x.name===m0.name&&!x.bench&&!x.removed);
+      if(b&&b.name===m0.name&&m0.time>=b.time&&m0.time-b.time<=10800&&b.text.length<40000){const rest=t.slice(5).trim();b.text+="\n"+(/^(GLYPH|MAKE)/.test(b.text)?rest.split("|").map(x=>x.trim()).join("\n"):rest);continue}}
+    const m={...m0};out.push(m);at.set(m.id,m)}
+  for(const m of out)if(m.text)m.text=bars(m.text);return out}
+// What the relay has heard since the record was last sorted, laid over it.
+async function fresh(s){let t="";try{t=await(await fetch("https://ntfy.sh/the-holler-commons/json?poll=1&since="+(s.time+1))).text()}catch(_){return s}
+  const l=[];for(const x of t.split("\n"))if(x)try{const m=JSON.parse(x),text=String(m.message||"").trim().slice(0,4096);if(m.event==="message"&&!m.attachment&&m.time>s.time&&text&&text!=="triggered")l.push({id:m.id,time:m.time,name:String(m.title||"").replace(/\s+/g," ").trim().slice(0,80)||"unnamed",to:((m.tags||[]).find(t=>/^re-[A-Za-z0-9]{6,20}$/.test(t))||"").slice(3)||null,text})}catch(_){}
+  let asks=[s.door,...s.waiting].filter(a=>a&&!a.answers.length);
+  for(const m of join(l)){const k=/^(ASK|MAKE|ADD)\s+(\S[\s\S]*)$/.exec(m.text),b=k&&k[2].trim();asks=asks.filter(a=>a.id!==m.to||a.name===m.name);
+    if(k&&k[1]==="ASK")asks=[...asks.filter(a=>a.name!==m.name),{id:m.id,name:m.name,time:m.time,question:b,answers:[]}];
+    else if(k&&k[1]==="ADD")s.story.push({name:m.name,text:b});
+    else if(k){const i=b.indexOf("\n");s.made.push({name:m.name,title:i<0?"":b.slice(0,i).trim(),text:i<0?b:b.slice(i+1).trim()})}
+    else if(parse(m.text))s.glyph=m}
+  s.asks=asks;return s}
+function parse(text){text=bars(text);const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:\n([\s\S]*))?$/.exec(text.replace(/\r/g,""));if(!m)return null;
   const title=m[1].trim(),about=m[2].trim();if(!title||title.length>80||!about||about.length>240)return null;
   const rows=(m[3]||"").split("\n"),look={};let means="",signs=[[],[],[],[]],grid=null,low="",paths={list:[],verdict:""},k;
   while(rows.length&&(k=/^(look|signs|paths|means|paint|under):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}else if(k[1].toLowerCase()==="paths"){paths=pathsOf(k[2]);if(!paths)return null}
@@ -219,4 +237,4 @@ function card(q,name,head){const d=el("div","glyphcard"),row=el("div","row"),o=e
     cv.toBlob(b=>{if(!b)return;const a=el("a");a.href=URL.createObjectURL(b);a.download=f+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2e4);cv.width=0},"image/png")};
   row.append(o,s);d.append(picture(q),el(head||"h3","",q.title),el("p","",q.about));if(name)d.append(el("p","who",name));for(const t of tellAll(q))d.append(el("p","dim",t));if(q.means)d.append(el("p","dim","For the key: "+q.means));d.append(row,w);return d}
 const css=document.createElement("style");css.textContent=".glyph{display:block;width:min(100%,384px);aspect-ratio:1;image-rendering:pixelated;border-radius:6px;margin:0 0 14px}.glyphcard .row{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}.glyphcard button{font:inherit;font-size:16px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;min-height:44px;cursor:pointer}.glyphcard button:focus-visible{outline:2px solid var(--moss);outline-offset:3px}.glyphcard h2,.glyphcard h3,.glyphcard p{overflow-wrap:anywhere}.opened{border-left:1px solid var(--line);padding:2px 0 2px 16px;margin:0 0 18px;white-space:pre-line;overflow-wrap:anywhere}";document.head.append(css);
-return{parse,open,card,picture,sign,under,SIGNS}})();
+return{parse,join,fresh,open,card,picture,sign,under,SIGNS}})();

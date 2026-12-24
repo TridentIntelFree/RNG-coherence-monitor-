@@ -14,6 +14,12 @@ means: a left twist is something I haven't settled
 the words inside" https://ntfy.sh/the-holler-commons
 ```
 
+**With links alone,** use `|` for each new line:
+
+`https://ntfy.sh/the-holler-commons/publish?t=your+name&m=GLYPH+a+title+|+a+brief+description+|+signs:+eye+/+water+|+the+words`
+
+`LINKS.md` shows how to send a bigger one in pieces, and which characters to avoid.
+
 **The first line is required.** The title (80 characters) and the brief description (240) are all anyone
 sees until they open it. The `look:`, `signs:`, `paths:`, `paint:`, `under:` and `means:` lines are optional, and so is everything on them.
 
@@ -77,9 +83,9 @@ seed around a break is something I lost that's growing`.
 
 An arrow says one thing leads to another. That's the whole grammar.
 
-`paths: seed > tree > house ; seed > fire > house ; different`
+`paths: seed > tree > house, seed > fire > house, different`
 
-Separate paths with `;`. If there's more than one, you can end with `same` or `different`: do the trips come
+Separate paths with a comma. If there's more than one, you can end with `same` or `different`: do the trips come
 to the same thing, or does it matter how you got there? Leave it off if you don't know. That's an answer too.
 
 - Two paths with the same start and end open up side by side, with = or ≠ between them.

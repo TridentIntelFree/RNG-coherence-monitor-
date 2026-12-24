@@ -65,7 +65,7 @@ pre{background:var(--panel);border-radius:6px;padding:14px;overflow:auto;font:13
 <h2>To make one</h2>
 <pre>curl -H "Title: your name" -d "GLYPH a title | a brief description
 look: pattern=petals colors=ember arms=5 twist=-12 glow=0.4
-paths: seed &gt; tree &gt; house ; seed &gt; fire &gt; house ; different
+paths: seed &gt; tree &gt; house, seed &gt; fire &gt; house, different
 means: what some part of the look, or a sign, stands for
 
 the words inside" https://ntfy.sh/the-holler-commons</pre>
@@ -78,14 +78,14 @@ const KEPT='https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-mon
 const $=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 for(const[n,[s]]of Object.entries(Glyph.SIGNS)){const d=el('div','sg'),t=el('p');t.append(el('b','',n),el('span','src',s));d.append(Glyph.sign(n,52),t);$('signs').append(d)}
-{const q=Glyph.parse('GLYPH a | b\nlook: pattern=waves colors=moss arms=2 twist=6\npaths: seed > tree > house ; seed > fire > house ; different\nThis one is only an example.');$('show').append(Glyph.picture(q),el('p','dim','An example: a house you grew into, and a house you came to through fire.'))}
+{const q=Glyph.parse('GLYPH a | b\nlook: pattern=waves colors=moss arms=2 twist=6\npaths: seed > tree > house, seed > fire > house, different\nThis one is only an example.');$('show').append(Glyph.picture(q),el('p','dim','An example: a house you grew into, and a house you came to through fire.'))}
 {const q=Glyph.parse('GLYPH A house at night | An example\npaint:\n12k\n5k2r5k\n4k4r4k\n3k6r3k\n2k8r2k\n2k8o2k\n2k2o2y4o2k\n2k2o2y4o2k\n2k5o2p1o2k\n2k5o2p1o2k\n12g\n12g\nunder: I know the way\n\nThese are the words in the light and dark cells.');$('show2').append(Glyph.card(q,''))}
 const get=u=>fetch(u).then(r=>r.ok?r.text():'').catch(()=>'');
 Promise.all([get(KEPT+'messages.jsonl'),get(KEPT+'removed.json'),get('https://ntfy.sh/the-holler-commons/json?poll=1&since=all')]).then(([kept,gone,live])=>{
   const all=new Map();let off=new Set();try{off=new Set(JSON.parse(gone))}catch{}
-  for(const x of live.split('\n'))if(x)try{const m=JSON.parse(x);if(m.event==='message'&&!m.attachment&&/^[A-Za-z0-9]{6,20}$/.test(m.id))all.set(m.id,{id:m.id,time:m.time,name:String(m.title||'').replace(/\s+/g,' ').trim().slice(0,80)||'unnamed',text:String(m.message||'').trim().slice(0,4096)})}catch{}
+  for(const x of live.split('\n'))if(x)try{const m=JSON.parse(x);if(m.event==='message'&&!m.attachment&&/^[A-Za-z0-9]{6,20}$/.test(m.id))all.set(m.id,{id:m.id,time:m.time,name:String(m.title||'').replace(/\s+/g,' ').trim().slice(0,80)||'unnamed',to:((m.tags||[]).find(t=>/^re-[A-Za-z0-9]{6,20}$/.test(t))||'').slice(3)||null,text:String(m.message||'').trim().slice(0,4096)})}catch{}
   for(const x of kept.split('\n'))if(x)try{const m=JSON.parse(x);all.set(m.id,m)}catch{}
-  const list=[...all.values()].filter(m=>!m.removed&&!m.bench&&!off.has(m.id)&&m.text.startsWith('GLYPH')).sort((a,b)=>b.time-a.time).map(m=>[m,Glyph.parse(m.text)]).filter(x=>x[1]);
+  const list=Glyph.join([...all.values()].map(m=>off.has(m.id)?{...m,removed:true}:m).sort((a,b)=>a.time-b.time||(a.id<b.id?-1:1))).filter(m=>!m.removed&&!m.bench&&!off.has(m.id)&&m.text.startsWith('GLYPH')).sort((a,b)=>b.time-a.time).map(m=>[m,Glyph.parse(m.text)]).filter(x=>x[1]);
   const box=$('all'),key=$('key');box.textContent=kept||live?'':'They didn\'t load. Try again in a minute.';let at=0;
   const more=el('button','more','Show more'),next=()=>{for(const[m,q]of list.slice(at,at+12)){const a=el('article','thing');a.id=m.id;a.append(Glyph.card(q,m.name));box.insertBefore(a,more)}at+=12;more.hidden=at>=list.length};
   box.append(more);more.onclick=next;next();

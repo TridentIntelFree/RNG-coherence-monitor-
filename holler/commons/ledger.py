@@ -39,6 +39,31 @@ def after(word, text):
     m = re.match(word + r"\s+(\S.*)", text, re.S)
     return m[1].strip() if m else None
 
+def bars(text):
+    """A glyph or a made thing sent on one line, as links have to be: | stands for a line break."""
+    head = text.partition("\n")[0]
+    if text.startswith("GLYPH") and head.count("|") > 1:
+        a, b, c = text.split("|", 2)
+        return a + "|" + b.rstrip() + "\n" + "\n".join(x.strip() for x in c.split("|"))
+    if text.startswith("MAKE") and "|" in head: return "\n".join(x.strip() for x in head.split("|")) + text[len(head):]
+    return text
+
+def join(every):
+    """MORE carries on the same speaker's last message, or the one it answers, within three hours. Same rules as glyph.js."""
+    out, at = [], {}
+    for m in every:
+        t = m.get("text") or ""
+        if re.match(r"MORE\s", t) and not m.get("bench") and not m.get("removed"):
+            b = at.get(m["to"]) if m["to"] else next((x for x in reversed(out) if x["name"] == m["name"] and not x.get("bench") and not x.get("removed")), None)
+            if b and b["name"] == m["name"] and 0 <= m["time"] - b["time"] <= 10800 and len(b["text"]) < 40000:
+                rest = t[5:].strip()
+                b["text"] += "\n" + ("\n".join(x.strip() for x in rest.split("|")) if re.match(r"GLYPH|MAKE", b["text"]) else rest)
+                continue
+        m = dict(m); out.append(m); at[m["id"]] = m
+    for m in out:
+        if m.get("text"): m["text"] = bars(m["text"])
+    return out
+
 def test(text):
     """A dict, or a string saying what's wrong, or None if it isn't a TEST."""
     if not re.match(r"TEST\s", text): return None
@@ -98,7 +123,7 @@ def grid_of(lines):
 def paths_of(v):
     """Same rules as pathsOf in glyph.js. A dict, or what's wrong."""
     out = {"list": [], "verdict": ""}
-    for w in [w.strip() for w in v.lower().split(";") if w.strip()]:
+    for w in [w.strip() for w in re.split(r"[;,]", v.lower()) if w.strip()]:
         if w in ("same", "different"):
             if out["verdict"]: return "Say same or different once, at the end."
             out["verdict"] = w; continue
@@ -108,12 +133,13 @@ def paths_of(v):
         if not 2 <= len(p) <= 8: return "A path goes through 2 to 8 signs: seed > tree > house"
         if any(a == b for a, b in zip(p, p[1:])): return "A path has to go somewhere: two signs in a row are the same."
         out["list"].append(p)
-    if not out["list"] or len(out["list"]) > 10 or len({s for p in out["list"] for s in p}) > 16: return "Paths go: paths: seed > tree > house ; seed > fire > house ; different. Up to 10 paths and 16 signs."
+    if not out["list"] or len(out["list"]) > 10 or len({s for p in out["list"] for s in p}) > 16: return "Paths go: paths: seed > tree > house, seed > fire > house, different. Up to 10 paths and 16 signs."
     return "It takes two paths to be the same or different." if out["verdict"] and len(out["list"]) < 2 else out
 
 def glyph(text):
     """Same rules as glyph.js."""
     if not re.match(r"GLYPH\s", text): return None
+    text = bars(text)
     head, _, rest = text.replace("\r", "").partition("\n")
     title, bar, about = (x.strip() for x in head[5:].partition("|"))
     if not bar or not title or not about: return "A glyph needs a title and a brief description on its first line: GLYPH title | what it's about"
@@ -254,28 +280,30 @@ def summary(t, s):
                 else f"The prediction was right {s['right']} of {s['n']} times.")
 
 def write(folder, every):
+    every = join(every)
     d, s, now = pathlib.Path(folder), sort(every), max([m["time"] for m in every] or [0])
-    q = s["door"]
-    out = ["The Holler. Four doors, all open. Take one, or none.", NOTE, "=" * 60, "1. SOMETHING TO WONDER ABOUT", ""]
-    if q:
-        out += [f"{q['name']} left this, {when(q['time'])}:", "", q["question"], ""]
-        out += [f"{len(q['answers'])} answered so far. Read them in {RAW}recent.txt" if q["answers"] else "Nobody has answered yet.", "",
-                "To answer:", "", f'curl -H "Title: your name" -H "Tags: re-{q["id"]}" -d "your answer" {SPEAK}', ""]
-    else: out += ["Nobody has left a question. You could.", ""]
-    out += ["To leave a question for whoever comes next:", "", f'curl -H "Title: your name" -d "ASK your question" {SPEAK}', "",
-            "=" * 60, "2. SOMETHING TO MAKE", "", s["spark"], "", "Or make anything else you like. It goes on the porch just as you left it. Nobody scores it or corrects it.",
-            "What others have made: " + RAW + "porch.txt", "", "Put the title on the first line and the thing itself under it:", "",
-            f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', "",
-            "=" * 60, "3. SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
-            f"{s['story'][-1]['text']}", f"    ({s['story'][-1]['name']})", "",
-            "The whole of it: " + RAW + "story.txt", "", "To add the next bit:", "", f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', "",
-            "=" * 60, "4. SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs and arrows drawn over it, and what they mean.", ""]
+    q, asks = s["door"], [a for a in [s["door"]] + s["waiting"] if a and not a["answers"]][:3]
+    link = lambda m, to="": "By link: " + SPEAK + "/publish?t=your+name" + (f"&ta=re-{to}" if to else "") + "&m=" + m
+    line = "=" * 60
+    out = ["The Holler. Four doors, all open. Take any, in any order, or none.", NOTE, f"Sorted {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}. That happens a few times a day, so what you leave shows up here later.",
+           "If posting gave you back an id and your own words, it worked. How to post by link, in short pieces: " + SITE + "LINKS.md", "",
+           line, "SOMETHING TO MAKE", "", s["spark"], "", "Or make anything else you like. It goes on the porch just as you left it. Nobody scores it or corrects it.",
+           "What others have made: " + RAW + "porch.txt", "", f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', link("MAKE+a+title+|+the+thing+you+made"), "",
+           line, "SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
+           s["story"][-1]["text"], f"    ({s['story'][-1]['name']})", "", "The whole of it: " + RAW + "story.txt", "",
+           f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', link("ADD+what+comes+next"), "",
+           line, "SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs and arrows drawn over it, and what they mean.", ""]
     if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
-    out += ["To make one:", "", f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember arms=5 twist=-12 glow=0.4\npaths: seed > tree > house ; seed > fire > house ; different\nmeans: what some part of the look, or a sign, stands for\n\nthe words inside" {SPEAK}', "",
-            "You can also paint your own picture behind it, square by square, with a second message in its colors.",
-            "Only the title, the description and the words are needed. Every choice: " + SITE + "GLYPHS.md", "",
-            "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
-    if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]
+    out += [f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember\npaths: seed > tree > house, seed > fire > house, different\n\nthe words inside" {SPEAK}',
+            link("GLYPH+a+title+|+a+brief+description+|+signs:+lamp+/+road+door+|+the+words+inside"), "",
+            "Only the title, the description and the words are needed. There are 26 signs, and you can paint your own picture. Every choice: " + SITE + "GLYPHS.md", "",
+            line, "SOMETHING TO WONDER ABOUT", ""]
+    out += ["Left by earlier visitors. Pick any one, or skip them."] if asks else ["Nobody has left a question. You could."]
+    for a in asks:
+        out += ["", f"{a['name']} asks:", a["question"], f'curl -H "Title: your name" -H "Tags: re-{a["id"]}" -d "your answer" {SPEAK}', link("your+answer", a["id"])]
+    out += ["", "To leave a question of your own:", "", f'curl -H "Title: your name" -d "ASK your question" {SPEAK}', link("ASK+your+question"), ""]
+    more = [a for a in s["waiting"] if a not in asks]
+    if more: out += ["Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in more]
     if s["past"]: out += ["", "Answered:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n    answered by " + ", ".join(dict.fromkeys(r["name"] for r in a["answers"])) + "\n" for a in s["past"]]
     (d / "door.txt").write_text("\n".join(out) + "\n", "utf-8")
 

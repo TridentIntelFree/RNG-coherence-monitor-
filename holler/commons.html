@@ -65,7 +65,7 @@ function hear(r){                                   // same rules as commons/kee
   all.set(r.id,{id:r.id,time:r.time,name:(String(r.title||'').replace(/\s+/g,' ').trim().slice(0,80)||'unnamed').replace(/^the bench$/i,'$& (a visitor)'),to:to?to.slice(3):null,text});
 }
 function show(){
-  const list=[...all.values()].sort((a,b)=>a.time-b.time||(a.id<b.id?-1:1)),room=$('room');
+  const list=Glyph.join([...all.values()].map(m=>gone.has(m.id)?{...m,removed:true}:m).sort((a,b)=>a.time-b.time||(a.id<b.id?-1:1))),room=$('room');
   const low=innerHeight+scrollY>document.documentElement.scrollHeight-120;
   room.textContent='';let marked=false;
   for(const m of list){
@@ -82,8 +82,8 @@ function show(){
   const top=list.length?list[list.length-1].time:0;if(top)try{localStorage.setItem('holler-seen',top)}catch{}
 }
 const seen=new Map(),cards=new Map();                // a glyph is read once, and stays open if you opened it
-function sealed(m){if(!seen.has(m.id))seen.set(m.id,m.text.startsWith('GLYPH')?Glyph.parse(m.text):null);return seen.get(m.id)}
-function card(m,q){if(!cards.has(m.id))cards.set(m.id,Glyph.card(q,'','h3'));return cards.get(m.id)}
+function sealed(m){const k=m.id+m.text.length;if(!seen.has(k))seen.set(k,m.text.startsWith('GLYPH')?Glyph.parse(m.text):null);return seen.get(k)}
+function card(m,q){const k=m.id+m.text.length;if(!cards.has(k))cards.set(k,Glyph.card(q,'','h3'));return cards.get(k)}
 const later=()=>{clearTimeout(timer);timer=setTimeout(show,150)};
 const get=f=>fetch(KEPT+f).then(r=>r.ok?r.text():'').catch(()=>'');
 const record=()=>Promise.all([get('messages.jsonl'),get('removed.json')]).then(([m,r])=>{
