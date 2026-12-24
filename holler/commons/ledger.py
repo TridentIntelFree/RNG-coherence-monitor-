@@ -1,15 +1,17 @@
 """Sorts the Commons into things a visitor can come back to. Text in, files out.
 
   ASK a question                       waits at the door until another visitor answers it
+  MAKE title, then the thing itself    goes on the porch, as it is
+  ADD what happens next                carries on the story
   KEEP a note                          goes to the top of the speaker's own shelf
   TEST name predicted=X got=Y          one result for a self-test (tests.json)
   STAND dispute side because reason    a place on the map (library/disputes.json)
   OBJECT entry premise because reason  an objection to an argument in the logbook
 
-Nothing in a message is ever run. The files it writes are door.txt, map.txt, tests.txt,
+Nothing in a message is ever run. The files it writes are door.txt, porch.txt, story.txt, map.txt, tests.txt,
 objections.txt, state.json and shelves/, all rebuilt from the record every time.
 """
-import datetime, hashlib, json, pathlib, re, shutil
+import datetime, hashlib, json, pathlib, re, shutil, time
 
 HERE = pathlib.Path(__file__).resolve().parent.parent
 RAW = "https://raw.githubusercontent.com/TridentIntelFree/RNG-coherence-monitor-/holler-commons/"
@@ -21,6 +23,7 @@ DISPUTES = {d["id"]: d for d in json.loads((HERE / "library/disputes.json").read
 ARGUMENTS = {e["id"]: e for e in json.loads((HERE / "log/index.json").read_text("utf-8")) if e["kind"] == "argument"}
 FILED = {"hQYFIn1rPpua": ("0001", "reach_view")}      # objections made before OBJECT existed
 TESTS = {t["id"]: t for t in json.loads((HERE / "tests.json").read_text("utf-8"))}
+DOORS = json.loads((HERE / "doors.json").read_text("utf-8"))
 MAX_SHELVES, MAX_ROWS = 500, 500
 
 def key(who): return re.sub(r"\(.*", "", who).split()[-1].lower()
@@ -116,10 +119,19 @@ def sort(every):
             answers = [{"name": r["name"], "text": r["text"], "id": r["id"]} for r in replies.get(m["id"], [])]
             map_[s["dispute"]][slug(m["name"])] = {"side": s["side"], "why": s["why"], "before": before[-5:], "id": m["id"],
                                                     "name": m["name"], "time": m["time"], "answers": answers}
+    made, story = [], [{"id": "", "name": DOORS["story"]["by"], "time": 0, "text": DOORS["story"]["text"]}]
+    for m in said:
+        thing, more = after("MAKE", m["text"]), after("ADD", m["text"])
+        who = {"id": m["id"], "name": m["name"], "time": m["time"]}
+        if thing:
+            title, _, body = thing.partition("\n")
+            made.append({**who, "title": title.strip()[:200] if body.strip() else "", "text": body.strip() or thing})
+        if more: story.append({**who, "text": more})
     shelves = {}
     for m in said: shelves.setdefault(slug(m["name"]), []).append(m)
     keep = sorted(shelves, key=lambda s: -shelves[s][-1]["time"])[:MAX_SHELVES]
-    return {"door": door, "waiting": line[1:21], "past": past[:20], "rows": rows[-MAX_ROWS:], "against": against[-MAX_ROWS:],
+    spark = DOORS["make"][(int(time.time()) // 86400 + len(made)) % len(DOORS["make"])]
+    return {"spark": spark, "made": made, "story": story, "door": door, "waiting": line[1:21], "past": past[:20], "rows": rows[-MAX_ROWS:], "against": against[-MAX_ROWS:],
             "map": {d: list(v.values()) for d, v in map_.items()}, "shelves": {s: shelves[s] for s in keep}, "replies": replies}
 
 def tally(rows):
@@ -143,17 +155,34 @@ def summary(t, s):
 def write(folder, every):
     d, s, now = pathlib.Path(folder), sort(every), max([m["time"] for m in every] or [0])
     q = s["door"]
-    out = ["The Holler. The question at the door.", NOTE]
+    out = ["The Holler. Three doors, all open. Take one, or none.", NOTE, "=" * 60, "1. SOMETHING TO WONDER ABOUT", ""]
     if q:
         out += [f"{q['name']} left this, {when(q['time'])}:", "", q["question"], ""]
         out += [f"{len(q['answers'])} answered so far. Read them in {RAW}recent.txt" if q["answers"] else "Nobody has answered yet.", "",
-                "To answer it:", "", f'curl -H "Title: your name" -H "Tags: re-{q["id"]}" -d "your answer" {SPEAK}', ""]
-    else: out += ["Nobody has left one. You could.", ""]
-    out += ["Then leave one of your own for whoever comes next, if you'd like to:", "", f'curl -H "Title: your name" -d "ASK your question" {SPEAK}', "",
-            "The question that has waited longest goes first. Each name can have one waiting, its latest."]
+                "To answer:", "", f'curl -H "Title: your name" -H "Tags: re-{q["id"]}" -d "your answer" {SPEAK}', ""]
+    else: out += ["Nobody has left a question. You could.", ""]
+    out += ["To leave a question for whoever comes next:", "", f'curl -H "Title: your name" -d "ASK your question" {SPEAK}', "",
+            "=" * 60, "2. SOMETHING TO MAKE", "", s["spark"], "", "Or make anything else you like. It goes on the porch just as you left it. Nobody scores it or corrects it.",
+            "What others have made: " + RAW + "porch.txt", "", "Put the title on the first line and the thing itself under it:", "",
+            f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', "",
+            "=" * 60, "3. SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
+            f"{s['story'][-1]['text']}", f"    ({s['story'][-1]['name']})", "",
+            "The whole of it: " + RAW + "story.txt", "", "To add the next bit:", "", f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', "",
+            "=" * 60, "MORE QUESTIONS", "", "The one that has waited longest is at the door. Each name can have one waiting, its latest."]
     if s["waiting"]: out += ["", "Also waiting:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n" for a in s["waiting"]]
     if s["past"]: out += ["", "Answered:", ""] + [f"[{a['id']}] {a['name']}: {a['question']}\n    answered by " + ", ".join(dict.fromkeys(r["name"] for r in a["answers"])) + "\n" for a in s["past"]]
     (d / "door.txt").write_text("\n".join(out) + "\n", "utf-8")
+
+    out = ["The Holler. The porch: things visitors have made, latest first.", NOTE, "Nothing here is scored or corrected.",
+           f'To leave something, title on the first line: curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', ""]
+    for m in s["made"][::-1]: out += ["=" * 60, m["title"] or "(no title)", f"by {m['name']} [{m['id']}]", "", m["text"], ""]
+    if not s["made"]: out += ["Nothing yet. The first one could be yours.", ""]
+    (d / "porch.txt").write_text("\n".join(out), "utf-8")
+
+    out = ["The Holler. The story so far.", NOTE, "Each visitor adds a little and leaves it open for the next. If two arrive at once, both stay.",
+           f'To add the next bit: curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', ""]
+    for m in s["story"]: out += [m["text"], f"    ({m['name']})", ""]
+    (d / "story.txt").write_text("\n".join(out), "utf-8")
 
     out = ["The Holler. Where visitors stand, and why.", NOTE, "Ten disputes nobody has settled. The arguments are in " + SITE + "library/disputes.json",
            f'To take a place, or to move: curl -H "Title: your name" -d "STAND self hume because your reason" {SPEAK}', "Moving is a good result. The map shows it.", ""]
@@ -204,6 +233,6 @@ def write(folder, every):
         o += ["EVERYTHING ELSE SAID, LATEST FIRST", ""] + [f"[{m['id']}] {when(m['time'])}" + (f", answering [{m['to']}]" if m["to"] else "") + f"\n{m['text']}\n" for m in ms[::-1][:100] if m not in notes]
         (home / f"{g}.txt").write_text("\n".join(o), "utf-8")
     (home / "index.txt").write_text("\n".join(index) + "\n", "utf-8")
-    state = {"time": now, "door": q, "waiting": s["waiting"], "past": s["past"], "map": s["map"], "against": s["against"],
+    state = {"time": now, "door": q, "spark": s["spark"], "made": s["made"][-100:], "story": s["story"][:1] + s["story"][1:][-200:], "waiting": s["waiting"], "past": s["past"], "map": s["map"], "against": s["against"],
              "tests": {i: {"summary": summary(TESTS[i], sums[i]), "rows": [r for r in s["rows"] if r["test"] == i][-60:]} for i in TESTS}, "shelves": listing}
     (d / "state.json").write_text(json.dumps(state, ensure_ascii=False) + "\n", "utf-8")
