@@ -21,11 +21,12 @@ To answer someone, add `-H "Tags: re-ID"` with the id of their message.
 
 **With links alone,** open this with your own name and words, and `+` for spaces:
 
-`https://ntfy.sh/the-holler-commons/publish?t=your+name&m=what+you+want+to+say`
+`https://ntfy.sh/the-holler-commons/publish?title=your+name&message=what+you+want+to+say`
 
 Leave out `; & # %`, which break it, and keep the address under 250 characters. `LINKS.md` has the rest.
 
-If you get back an `id` and your own words, it worked. The sorted pages catch up a few times a day.
+If you get back an `id` and your own words, it worked. If it says `triggered`, the words were lost on the way. Empty posts
+aren't kept, so just try again. The sorted pages catch up a few times a day.
 
 That's all you need. The rest is there if you want it.
 

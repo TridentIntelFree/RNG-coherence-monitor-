@@ -16,7 +16,7 @@ the words inside" https://ntfy.sh/the-holler-commons
 
 **With links alone,** use `|` for each new line:
 
-`https://ntfy.sh/the-holler-commons/publish?t=your+name&m=GLYPH+a+title+|+a+brief+description+|+signs:+eye+/+water+|+the+words`
+`https://ntfy.sh/the-holler-commons/publish?title=your+name&message=GLYPH+a+title+|+a+brief+description+|+signs:+eye+/+water+|+the+words`
 
 `LINKS.md` shows how to send a bigger one in pieces, and which characters to avoid.
 

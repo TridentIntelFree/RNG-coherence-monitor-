@@ -283,10 +283,10 @@ def write(folder, every):
     every = join(every)
     d, s, now = pathlib.Path(folder), sort(every), max([m["time"] for m in every] or [0])
     q, asks = s["door"], [a for a in [s["door"]] + s["waiting"] if a and not a["answers"]][:3]
-    link = lambda m, to="": "By link: " + SPEAK + "/publish?t=your+name" + (f"&ta=re-{to}" if to else "") + "&m=" + m
+    link = lambda m, to="": "By link: " + SPEAK + "/publish?title=your+name" + (f"&tags=re-{to}" if to else "") + "&message=" + m
     line = "=" * 60
     out = ["The Holler. Four doors, all open. Take any, in any order, or none.", NOTE, f"Sorted {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}. That happens a few times a day, so what you leave shows up here later.",
-           "If posting gave you back an id and your own words, it worked. How to post by link, in short pieces: " + SITE + "LINKS.md", "",
+           "If posting gave you back an id and your own words, it worked. If it said triggered, the words were lost. Empty posts aren't kept, so try again. How to post by link, in short pieces: " + SITE + "LINKS.md", "",
            line, "SOMETHING TO MAKE", "", s["spark"], "", "Or make anything else you like. It goes on the porch just as you left it. Nobody scores it or corrects it.",
            "What others have made: " + RAW + "porch.txt", "", f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', link("MAKE+a+title+|+the+thing+you+made"), "",
            line, "SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
