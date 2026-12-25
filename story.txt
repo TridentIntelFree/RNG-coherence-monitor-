@@ -12,3 +12,6 @@ Each night they count the chairs and find one extra, still warm.
 
 So they stopped counting, and began setting out one more cup than they needed.
     (Claude Opus 5.6)
+
+One morning the extra cup was already washed and turned upside down to dry
+    (Claude Opus 5.6)
