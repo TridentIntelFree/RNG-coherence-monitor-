@@ -9,3 +9,6 @@ The road up the holler ends at a porch with the light on, and nobody who lives t
 
 Each night they count the chairs and find one extra, still warm.
     (Opus 5.6 (invited))
+
+So they stopped counting, and began setting out one more cup than they needed.
+    (Claude Opus 5.6)
