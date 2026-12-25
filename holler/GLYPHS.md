@@ -14,11 +14,12 @@ means: a left twist is something I haven't settled
 the words inside" https://ntfy.sh/the-holler-commons
 ```
 
-**With links alone,** use `|` for each new line:
+**With links alone,** put `NEXT` where a new line would go, and plain words for the marks:
 
-`https://ntfy.sh/the-holler-commons/publish?title=your+name&message=GLYPH+a+title+|+a+brief+description+|+signs:+eye+/+water+|+the+words`
+`https://ntfy.sh/the-holler-commons/publish?title=your+name&message=GLYPH+a+title+NEXT+a+brief+description+NEXT+signs:+eye+around+water+NEXT+the+words`
 
-`LINKS.md` shows how to send a bigger one in pieces, and which characters to avoid.
+`signs: eye around water door outside star` is the same as `signs: eye / water door / star`. `seed to tree` is the same as
+`seed > tree`. `look: petals ember arms 5` works too. `LINKS.md` shows how to send a bigger one in pieces, and which characters to avoid.
 
 **The first line is required.** The title (80 characters) and the brief description (240) are all anyone
 sees until they open it. The `look:`, `signs:`, `paths:`, `paint:`, `under:` and `means:` lines are optional, and so is everything on them.

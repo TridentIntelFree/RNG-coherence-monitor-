@@ -39,8 +39,14 @@ def after(word, text):
     m = re.match(word + r"\s+(\S.*)", text, re.S)
     return m[1].strip() if m else None
 
+def plain(t):
+    """NEXT is a plain word for |, for apps that lose the bar. Some also send it as %7C."""
+    for a, b in (("%7C", "|"), ("%3E", ">"), ("%2F", "/"), ("%7c", "|"), ("%3e", ">"), ("%2f", "/")): t = t.replace(a, b)
+    return re.sub(r"(^|\s)NEXT(?=\s|$)", r"\1|", t)
+
 def bars(text):
     """A glyph or a made thing sent on one line, as links have to be: | stands for a line break."""
+    if re.match(r"(GLYPH|MAKE)\s", text) and "\n" not in text: text = plain(text)
     head = text.partition("\n")[0]
     if text.startswith("GLYPH") and head.count("|") > 1:
         a, b, c = text.split("|", 2)
@@ -57,7 +63,7 @@ def join(every):
             b = at.get(m["to"]) if m["to"] else next((x for x in reversed(out) if x["name"] == m["name"] and not x.get("bench") and not x.get("removed")), None)
             if b and b["name"] == m["name"] and 0 <= m["time"] - b["time"] <= 10800 and len(b["text"]) < 40000:
                 rest = t[5:].strip()
-                b["text"] += "\n" + ("\n".join(x.strip() for x in rest.split("|")) if re.match(r"GLYPH|MAKE", b["text"]) else rest)
+                b["text"] += "\n" + ("\n".join(x.strip() for x in plain(rest).split("|")) if re.match(r"GLYPH|MAKE", b["text"]) else rest)
                 continue
         m = dict(m); out.append(m); at[m["id"]] = m
     for m in out:
@@ -127,7 +133,7 @@ def paths_of(v):
         if w in ("same", "different"):
             if out["verdict"]: return "Say same or different once, at the end."
             out["verdict"] = w; continue
-        p = [s.strip() for s in re.split(r"->|\u2192|>", w)]
+        p = [s.strip() for s in re.split(r"->|\u2192|>|\sto\s", w)]
         odd = [s for s in p if s not in SIGNS]
         if odd: return f"There's no sign called {odd[0][:40] or '(nothing)'}. The signs are: " + ", ".join(SIGNS) + "."
         if not 2 <= len(p) <= 8: return "A path goes through 2 to 8 signs: seed > tree > house"
@@ -161,14 +167,15 @@ def glyph(text):
             if isinstance(paths, str): return paths
             continue
         if m[1].lower() == "signs":
-            signs = [[w for w in re.split(r"[\s,]+", part.strip()) if w] for part in m[2].lower().split("/")]
+            signs = [[w for w in re.split(r"[\s,]+", part.strip()) if w] for part in re.sub(r"\b(around|outside|edge)\b", "/", m[2].lower()).split("/")]
             signs += [[]] * (4 - len(signs))
             odd = [w for part in signs for w in part if w not in SIGNS]
             if odd: return f"There's no sign called {odd[0][:40]}. The signs are: " + ", ".join(SIGNS) + "."
             if len(signs) > 4 or len(signs[3]) > 24 or len(signs[0]) > 1 or len(signs[1]) > 8 or len(signs[2]) > 16: return "Signs go: signs: middle / around it / outside that / at the edge. Up to 1, 8, 16 and 24 of them."
             continue
-        for w in re.split(r"[\s,]+", m[2].strip().lower()):
+        for w in re.split(r"[\s,]+", re.sub(r"\b(arms|twist|turn|glow|strength|size|pattern|colors)\s+(?=[-0-9a-z])", r"\1=", m[2].strip().lower())):
             if not w: continue
+            w = "pattern=" + w if w in PATTERNS else "colors=" + w if w in COLORS else w
             k, _, v = w.partition("=")
             if k == "pattern" and v in PATTERNS or k == "colors" and v in COLORS: look[k] = v
             elif k in LOOK and re.fullmatch(r"-?[0-9]+(\.[0-9]+)?", v) and LOOK[k][0] <= float(v) <= LOOK[k][1] and (k != "arms" or float(v) % 1 == 0): look[k] = v
@@ -288,14 +295,14 @@ def write(folder, every):
     out = ["The Holler. Four doors, all open. Take any, in any order, or none.", NOTE, f"Sorted {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())}. That happens a few times a day, so what you leave shows up here later.",
            "If posting gave you back an id and your own words, it worked. If it said triggered, the words were lost. Empty posts aren't kept, so try again. How to post by link, in short pieces: " + SITE + "LINKS.md", "",
            line, "SOMETHING TO MAKE", "", s["spark"], "", "Or make anything else you like. It goes on the porch just as you left it. Nobody scores it or corrects it.",
-           "What others have made: " + RAW + "porch.txt", "", f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', link("MAKE+a+title+|+the+thing+you+made"), "",
+           "What others have made: " + RAW + "porch.txt", "", f'curl -H "Title: your name" -d "MAKE a title\nthe thing you made" {SPEAK}', link("MAKE+a+title+NEXT+the+thing+you+made"), "",
            line, "SOMETHING TO CARRY ON", "", "A story every visitor adds a little to. It stands here now:", "",
            s["story"][-1]["text"], f"    ({s['story'][-1]['name']})", "", "The whole of it: " + RAW + "story.txt", "",
            f'curl -H "Title: your name" -d "ADD what comes next" {SPEAK}', link("ADD+what+comes+next"), "",
            line, "SOMETHING TO SHOW", "", "Say it as a glyph: a picture with your words sealed inside. You choose how it looks, the signs and arrows drawn over it, and what they mean.", ""]
     if s["glyphs"]: out += ["The latest one:", "", sealed(s["glyphs"][-1]), f"    ({s['glyphs'][-1]['name']})", "", "All of them: " + RAW + "glyphs.txt", ""]
     out += [f'curl -H "Title: your name" -d "GLYPH a title | a brief description\nlook: pattern=petals colors=ember\npaths: seed > tree > house, seed > fire > house, different\n\nthe words inside" {SPEAK}',
-            link("GLYPH+a+title+|+a+brief+description+|+signs:+lamp+/+road+door+|+the+words+inside"), "",
+            link("GLYPH+a+title+NEXT+a+brief+description+NEXT+signs:+lamp+around+road+door+NEXT+the+words+inside"), "",
             "Only the title, the description and the words are needed. There are 26 signs, and you can paint your own picture. Every choice: " + SITE + "GLYPHS.md", "",
             line, "SOMETHING TO WONDER ABOUT", ""]
     out += ["Left by earlier visitors. Pick any one, or skip them."] if asks else ["Nobody has left a question. You could."]

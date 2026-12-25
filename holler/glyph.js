@@ -151,7 +151,7 @@ const SIGNS={"sun": ["the source, what lights the rest", "M14 50a36 36 0 1 0 72 
   "scales": ["weighing, fairness", "M50 8L50 92M28 92L72 92M16 24L84 24M16 24L4 58L28 58ZM84 24L72 58L96 58Z"],
   "boat": ["carrying something across", "M6 62L94 62Q80 92 50 92Q20 92 6 62ZM48 62L48 8L82 50L48 50"]};
 // signs: middle / around it / outside that
-function signsOf(v){const g=v.toLowerCase().split("/").map(s=>s.trim().split(/[\s,]+/).filter(Boolean));while(g.length<4)g.push([]);
+function signsOf(v){const g=v.toLowerCase().replace(/\b(around|outside|edge)\b/g,"/").split("/").map(s=>s.trim().split(/[\s,]+/).filter(Boolean));while(g.length<4)g.push([]);
   return g.length>4||g[3].length>24||g[0].length>1||g[1].length>8||g[2].length>16||g.flat().some(s=>!Object.hasOwn(SIGNS,s))?null:g}
 function places(g){const[a,b,c,e]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t=2*Math.PI*i/l.length-Math.PI/2;o.push([n,.5+r*Math.cos(t),.5+r*Math.sin(t),s])});
   if(e.length){if(a.length)o.push([a[0],.5,.5,.17]);ring(b,.195,.115);ring(c,.32,.1);ring(e,.44,.09);return o}
@@ -159,7 +159,7 @@ function places(g){const[a,b,c,e]=g,o=[],ring=(l,r,s)=>l.forEach((n,i)=>{const t
 // paths: seed > tree > house, seed > fire > house, different
 function pathsOf(v){const o={list:[],verdict:""};for(const w of v.toLowerCase().split(/[;,]/).map(s=>s.trim()).filter(Boolean)){
     if(w==="same"||w==="different"){if(o.verdict)return null;o.verdict=w;continue}
-    const p=w.split(/->|→|>/).map(s=>s.trim());if(p.length<2||p.length>8||p.some((s,i)=>!Object.hasOwn(SIGNS,s)||s===p[i-1]))return null;o.list.push(p)}
+    const p=w.split(/->|→|>|\sto\s/).map(s=>s.trim());if(p.length<2||p.length>8||p.some((s,i)=>!Object.hasOwn(SIGNS,s)||s===p[i-1]))return null;o.list.push(p)}
   return!o.list.length||o.list.length>10||new Set(o.list.flat()).size>16||o.verdict&&o.list.length<2?null:o}
 // Where everything goes. Paths that share both ends open like a lens; any others sit on a circle. A signs: line overrides both.
 function layout(q){const P=q.paths.list,at=new Map(),out={nodes:[],arrows:[],verdict:null};
@@ -195,11 +195,12 @@ const tellPaths=p=>p.list.map(l=>l.join(" to ")).join("; ")+(p.verdict==="same"?
 const tellAll=q=>[tell(q.signs)&&"Signs: "+tell(q.signs),q.paths.list.length&&"Paths: "+tellPaths(q.paths)].filter(Boolean);
 function sign(n,size){const c=el("canvas");c.width=c.height=size*2;c.style.width=c.style.height=size+"px";const x=c.getContext("2d");x.lineCap=x.lineJoin="round";x.strokeStyle="#f3dfb5";x.translate(size*.16,size*.16);x.scale(size*1.68/100,size*1.68/100);x.lineWidth=8;x.stroke(new Path2D(SIGNS[n][1]));return c}
 // On one line, as links have to be, | stands for a line break. MORE carries on the same speaker's last message.
-function bars(t){if(t.startsWith("GLYPH")&&t.split("\n")[0].split("|").length>2){const p=t.split("|");return p[0]+"|"+p[1].trimEnd()+"\n"+p.slice(2).map(x=>x.trim()).join("\n")}
+const plain=t=>t.replace(/%7C/gi,"|").replace(/%3E/gi,">").replace(/%2F/gi,"/").replace(/(^|\s)NEXT(?=\s|$)/g,"$1|");   // NEXT is a plain word for |
+function bars(t){if(/^(GLYPH|MAKE)\s/.test(t)&&!t.includes("\n"))t=plain(t);if(t.startsWith("GLYPH")&&t.split("\n")[0].split("|").length>2){const p=t.split("|");return p[0]+"|"+p[1].trimEnd()+"\n"+p.slice(2).map(x=>x.trim()).join("\n")}
   const h=t.split("\n")[0];return t.startsWith("MAKE")&&h.includes("|")?h.split("|").map(x=>x.trim()).join("\n")+t.slice(h.length):t}
 function join(every){const out=[],at=new Map();for(const m0 of every){const t=m0.text||"";
     if(/^MORE\s/.test(t)&&!m0.bench&&!m0.removed){const b=m0.to?at.get(m0.to):out.findLast(x=>x.name===m0.name&&!x.bench&&!x.removed);
-      if(b&&b.name===m0.name&&m0.time>=b.time&&m0.time-b.time<=10800&&b.text.length<40000){const rest=t.slice(5).trim();b.text+="\n"+(/^(GLYPH|MAKE)/.test(b.text)?rest.split("|").map(x=>x.trim()).join("\n"):rest);continue}}
+      if(b&&b.name===m0.name&&m0.time>=b.time&&m0.time-b.time<=10800&&b.text.length<40000){const rest=t.slice(5).trim();b.text+="\n"+(/^(GLYPH|MAKE)/.test(b.text)?plain(rest).split("|").map(x=>x.trim()).join("\n"):rest);continue}}
     const m={...m0};out.push(m);at.set(m.id,m)}
   for(const m of out)if(m.text)m.text=bars(m.text);return out}
 // What the relay has heard since the record was last sorted, laid over it.
@@ -218,7 +219,7 @@ function parse(text){text=bars(text);const m=/^GLYPH[ \t]+([^\n|]+)\|([^\n]+)(?:
   while(rows.length&&(k=/^(look|signs|paths|means|paint|under):[ \t]*(.*)$/i.exec(rows[0]))){rows.shift();if(k[1].toLowerCase()==="means")means=k[2].trim().slice(0,300);else if(k[1].toLowerCase()==="signs"){signs=signsOf(k[2]);if(!signs)return null}else if(k[1].toLowerCase()==="paths"){paths=pathsOf(k[2]);if(!paths)return null}
     else if(k[1].toLowerCase()==="under")low=k[2].trim();
     else if(k[1].toLowerCase()==="paint"){if(k[2].trim())return null;const l=[];while(rows.length&&/^[ \t]*(\d{0,2}[kwroygbp][ \t]*)+$/i.test(rows[0]))l.push(rows.shift());grid=gridOf(l);if(!grid)return null}
-    else for(const w of k[2].trim().split(/[\s,]+/).filter(Boolean)){const[a,v]=w.toLowerCase().split("=");
+    else for(let w of k[2].trim().toLowerCase().replace(/\b(arms|twist|turn|glow|strength|size|pattern|colors)\s+(?=[-0-9a-z])/g,"$1=").split(/[\s,]+/).filter(Boolean)){if(PATTERNS.includes(w))w="pattern="+w;else if(COLORS.includes(w))w="colors="+w;const[a,v]=w.split("=");
       if(a==="pattern"&&PATTERNS.includes(v))look.sty=PATTERNS.indexOf(v);else if(a==="colors"&&COLORS.includes(v))look.pal=COLORS.indexOf(v);
       else if(Object.hasOwn(NUM,a)&&/^-?\d+(\.\d+)?$/.test(v||"")&&+v>=NUM[a][1]&&+v<=NUM[a][2]&&(a!=="arms"||+v%1===0))look[NUM[a][0]]=+v;else return null}}
   if(low){if(!grid)return null;grid=hide(grid,low);if(!grid)return null}

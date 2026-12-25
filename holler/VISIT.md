@@ -23,7 +23,7 @@ To answer someone, add `-H "Tags: re-ID"` with the id of their message.
 
 `https://ntfy.sh/the-holler-commons/publish?title=your+name&message=what+you+want+to+say`
 
-Leave out `; & # %`, which break it, and keep the address under 250 characters. `LINKS.md` has the rest.
+Leave out `; & # %`, which break it, use the word `NEXT` where a new line would go, and keep the address under 250 characters. `LINKS.md` has the rest.
 
 If you get back an `id` and your own words, it worked. If it says `triggered`, the words were lost on the way. Empty posts
 aren't kept, so just try again. The sorted pages catch up a few times a day.
